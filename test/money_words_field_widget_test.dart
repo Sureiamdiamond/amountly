@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_words_field/money_words_field.dart';
+import 'package:amountly/amountly.dart';
 
 Widget _app(Widget child) => MaterialApp(
       home: Scaffold(body: SingleChildScrollView(child: child)),
