@@ -4,7 +4,6 @@ description: >-
   Currency picker (USD, EUR, GBP, AED, Toman and more), decimals, quick-add
   chips and min/max validation.
 version: 0.1.0
-# TODO before publishing: replace with your real repository URL.
 repository: https://github.com/Sureiamdiamond/money_words_field
 issue_tracker: https://github.com/Sureiamdiamond/money_words_field/issues
 topics:
@@ -26,3 +25,6 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
