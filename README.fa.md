@@ -36,6 +36,8 @@
 - اعشار واقعی برای هر ارز: ۲ رقم برای دلار، ۰ برای ین و تومان، ۳ برای دینار کویت.
 - مبلغ به صورت عدد صحیح از **کوچک‌ترین واحد** ذخیره می‌شه، پس خطای اعشاری نداری.
 - جداکننده‌ی هزارگان، ارقام فارسی اختیاری و مکان‌نمایی که کنار همون رقم می‌مونه.
+- **رقم فارسی تو UI، رقم انگلیسی برای API**: `controller.apiValue` و
+  `Money.toApiString()` و فرمتر ارقام برای هر فیلد متنی.
 - چیپ‌های افزودن سریع، اعتبارسنجی اجباری و حداقل و حداکثر، نرخ تبدیل زنده‌ی
   خودت و پیام‌های قابل ترجمه.
 - توابع خالص دارت `NumberToWords` و `Money` و `AmountFormat` برای استفاده‌ی مستقل.
@@ -79,6 +81,44 @@ controller.currency = Currency.irr;  // تبدیل دقیق تومان به ری
 const m = Money(12345, Currency.usd);
 m.toWords(language: WordsLanguage.fa); // صد و بیست و سه دلار و چهل و پنج سنت
 m.toWords(language: WordsLanguage.en); // one hundred twenty-three dollars and forty-five cents
+```
+
+## ارقام فارسی در UI، ارقام انگلیسی برای API
+
+بیشتر بک‌اندها `۱٬۲۵۰٬۰۰۰` رو نمی‌فهمن. فیلد می‌تونه ارقام و جداکننده‌ی فارسی رو
+نشون بده و تو متن تمیز انگلیسی بفرستی:
+
+```dart
+final controller = MoneyFieldController(currency: Currency.irt);
+
+MoneyWordsField(controller: controller, language: WordsLanguage.fa);
+// کاربر می‌بینه: ۱,۲۵۰,۰۰۰   تومان
+
+controller.apiValue;   // "1250000"   رقم انگلیسی، بدون جداکننده
+controller.toJson();   // {amount: 1250000, minor: 1250000, currency: IRT, decimals: 0}
+controller.minor;      // 1250000     عدد صحیح، امن‌ترین چیز برای ارسال
+```
+
+`Money` هم همین توابع رو داره و `Money.tryParse` هر نوع رقمی رو می‌خونه:
+
+```dart
+Money(123450, Currency.usd).toApiString();   // "1234.50"
+Money.tryParse('۱٬۲۳۴٫۵', Currency.usd);      // 1234.50 USD
+```
+
+برای فیلدهای متنی معمولی (موبایل، کد ملی، کد تأیید) و هر رشته:
+
+```dart
+TextField(
+  controller: phone,
+  inputFormatters: const [PersianDigitsInputFormatter()], // نمایش ۰۹۱۲...
+);
+phone.latinText;               // "0912..." برای API
+
+LatinDigitsInputFormatter();   // یا همون موقع تایپ انگلیسی کن
+'۱۲۳'.latinDigits;             // "123"
+'123'.persianDigits;           // "۱۲۳"
+Digits.toLatin('۱٬۲۵۰٫۵۰');     // "1,250.50"
 ```
 
 ## تبدیل ارز

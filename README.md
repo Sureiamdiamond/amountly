@@ -32,7 +32,8 @@ payment.
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
   </tr>
 </table>
 
@@ -48,6 +49,8 @@ payment.
 - Money is stored as whole **minor units** – no floating-point errors.
 - Thousands separators, optional Persian digits, caret stays on the digit
   you were editing. Accepts Latin, Persian and Arabic-Indic digits.
+- **Persian digits on screen, Latin digits to the API**: `controller.apiValue`,
+  `Money.toApiString()` and digit formatters for any text field.
 - Quick-add chips, required / min / max validation, bring your own live
   exchange rates, fully translatable messages.
 - Pure-Dart `NumberToWords`, `Money` and `AmountFormat` you can use anywhere.
@@ -137,6 +140,44 @@ is available the limit is ignored for that currency.
 | `thousandsSeparator`, `decimalSeparator` | `,` and `.` | Single characters |
 | `maxDigits` | `12` | Integer digits, up to 14 (safe on web) |
 | `showWords`, `showCurrencyPicker` | `true` | |
+
+## Persian digits on screen, Latin digits to the API
+
+Most backends cannot parse `۱٬۲۵۰٬۰۰۰`. The field can show Persian digits and
+separators while you send clean Latin text:
+
+```dart
+final controller = MoneyFieldController(currency: Currency.irt);
+
+MoneyWordsField(controller: controller, language: WordsLanguage.fa);
+// the user sees: ۱,۲۵۰,۰۰۰   تومان
+
+controller.apiValue;   // "1250000"      Latin digits, no separators
+controller.toJson();   // {amount: 1250000, minor: 1250000, currency: IRT, decimals: 0}
+controller.minor;      // 1250000        int, the safest thing to send
+```
+
+`Money` has the same helpers, and `Money.tryParse` reads any digits back:
+
+```dart
+Money(123450, Currency.usd).toApiString();   // "1234.50"
+Money.tryParse('۱٬۲۳۴٫۵', Currency.usd);      // 1234.50 USD
+```
+
+For ordinary text fields (phone, national id, OTP) and any string:
+
+```dart
+TextField(
+  controller: phone,
+  inputFormatters: const [PersianDigitsInputFormatter()], // shows ۰۹۱۲...
+);
+phone.latinText;               // "0912..." for the API
+
+LatinDigitsInputFormatter();   // or force Latin digits while typing
+'۱۲۳'.latinDigits;             // "123"
+'123'.persianDigits;           // "۱۲۳"
+Digits.toLatin('۱٬۲۵۰٫۵۰');     // "1,250.50"
+```
 
 ## Notes
 
