@@ -80,7 +80,7 @@
 
 ```yaml
 dependencies:
-  amountly: ^1.1.0
+  amountly: ^1.1.1
 ```
 
 ## استفاده

@@ -1,3 +1,8 @@
+## 1.1.1
+
+- Silence the Flutter `material.dart` deprecation notice (Material moved to
+  the `material_ui` package) so static analysis stays clean. No behaviour change.
+
 ## 1.1.0
 
 - **Exact on every platform:** amounts are now held as `BigInt` internally.
