@@ -793,8 +793,8 @@ class _PlainDemoState extends State<_PlainDemo> {
   @override
   Widget build(BuildContext context) {
     final fa = widget.lang == WordsLanguage.fa;
-    final a = const Money(1050, Currency.usd);
-    final b = const Money(250, Currency.usd);
+    const a = Money(1050, Currency.usd);
+    const b = Money(250, Currency.usd);
     final total = a + b;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
