@@ -50,6 +50,38 @@ class Money {
         trimZeros: trimZeros,
       );
 
+  /// The amount as plain text for a backend: Latin digits, `.` as the
+  /// decimal point and no thousands separator. `1234.5 USD` → `"1234.50"`,
+  /// `1500000 Toman` → `"1500000"`.
+  ///
+  /// This never contains Persian digits, whatever the field displays. With
+  /// [trimZeros] a trailing `.00` is dropped (`"1234.5"`).
+  String toApiString({bool trimZeros = false}) => AmountFormat.format(
+        minor,
+        decimals: currency.decimals,
+        persianDigits: false,
+        thousandsSeparator: '',
+        decimalSeparator: '.',
+        trimZeros: trimZeros,
+      );
+
+  /// A JSON-friendly map with Latin digits only:
+  /// `{amount: "1234.50", minor: 123450, currency: "USD", decimals: 2}`.
+  Map<String, Object> toJson() => {
+        'amount': toApiString(),
+        'minor': minor,
+        'currency': currency.code,
+        'decimals': currency.decimals,
+      };
+
+  /// Parses text typed in any digits (Latin, Persian or Arabic-Indic), with or
+  /// without thousands separators, e.g. `"۱٬۲۳۴٫۵"`. Returns `null` when the
+  /// text has no number.
+  static Money? tryParse(String text, Currency currency) {
+    final minor = AmountFormat.parseMinor(text, decimals: currency.decimals);
+    return minor == null ? null : Money(minor, currency);
+  }
+
   /// Converts to [target] using [rate] (see [convertMinor] for the rules).
   Money convertTo(Currency target, {ExchangeRate? rate}) =>
       Money(convertMinor(minor, currency, target, rate: rate), target);
