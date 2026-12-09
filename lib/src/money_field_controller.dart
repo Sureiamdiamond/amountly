@@ -20,13 +20,13 @@ class MoneyFieldController extends ChangeNotifier {
   /// [exchangeRate] is used when the user switches currency; see
   /// [convertMinor] for what happens without it.
   MoneyFieldController({Money? value, Currency? currency, this.exchangeRate})
-    : assert(
-        value == null || currency == null || value.currency == currency,
-        'value and currency must agree',
-      ),
-      assert(value == null || value.minor >= 0, 'value must not be negative'),
-      _currency = value?.currency ?? currency ?? Currency.usd,
-      _minor = value?.minor;
+      : assert(
+          value == null || currency == null || value.currency == currency,
+          'value and currency must agree',
+        ),
+        assert(value == null || value.minor >= 0, 'value must not be negative'),
+        _currency = value?.currency ?? currency ?? Currency.usd,
+        _minor = value?.minor;
 
   /// Supplies live rates for currency switches and min/max limits.
   ExchangeRate? exchangeRate;

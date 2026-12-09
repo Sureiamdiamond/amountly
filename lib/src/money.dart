@@ -40,14 +40,15 @@ class Money {
     String thousandsSeparator = ',',
     String decimalSeparator = '.',
     bool trimZeros = false,
-  }) => AmountFormat.format(
-    minor,
-    decimals: currency.decimals,
-    persianDigits: persianDigits,
-    thousandsSeparator: thousandsSeparator,
-    decimalSeparator: decimalSeparator,
-    trimZeros: trimZeros,
-  );
+  }) =>
+      AmountFormat.format(
+        minor,
+        decimals: currency.decimals,
+        persianDigits: persianDigits,
+        thousandsSeparator: thousandsSeparator,
+        decimalSeparator: decimalSeparator,
+        trimZeros: trimZeros,
+      );
 
   /// Converts to [target] using [rate] (see [convertMinor] for the rules).
   Money convertTo(Currency target, {ExchangeRate? rate}) =>
