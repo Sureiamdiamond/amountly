@@ -62,11 +62,11 @@ class MoneyWordsField extends StatefulWidget {
     this.autofocus = false,
     this.focusNode,
     this.textDirection,
-  }) : assert(maxDigits > 0 && maxDigits <= 14),
-       assert(
-         controller == null || initialValue == null,
-         'Provide either controller or initialValue, not both.',
-       );
+  })  : assert(maxDigits > 0 && maxDigits <= 14),
+        assert(
+          controller == null || initialValue == null,
+          'Provide either controller or initialValue, not both.',
+        );
 
   /// Controls the value and currency from outside. Optional.
   final MoneyFieldController? controller;
@@ -214,8 +214,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   void _attachController() {
     final external = widget.controller;
     _ownsController = external == null;
-    _controller =
-        external ??
+    _controller = external ??
         MoneyFieldController(
           value: widget.initialValue,
           currency: widget.initialValue == null ? widget.initialCurrency : null,
@@ -259,11 +258,11 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
       '$_persian|${widget.thousandsSeparator}|${widget.decimalSeparator}';
 
   int? _parse(String text) => AmountFormat.parseMinor(
-    text,
-    decimals: _decimals,
-    thousandsSeparator: widget.thousandsSeparator,
-    decimalSeparator: widget.decimalSeparator,
-  );
+        text,
+        decimals: _decimals,
+        thousandsSeparator: widget.thousandsSeparator,
+        decimalSeparator: widget.decimalSeparator,
+      );
 
   String _formatMinor(int? minor, {bool trimZeros = true}) =>
       AmountFormat.format(
@@ -395,8 +394,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
     final money = _controller.money;
     final messages = _messages;
 
-    final base =
-        widget.decoration ??
+    final base = widget.decoration ??
         const InputDecoration(border: OutlineInputBorder());
     final decoration = base.copyWith(
       labelText: base.labelText ?? messages.label,
@@ -413,8 +411,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
       suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
     );
 
-    final wordsStyle =
-        widget.wordsStyle ??
+    final wordsStyle = widget.wordsStyle ??
         theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary);
     final chips = widget.quickAmounts ?? currency.quickAmounts;
 

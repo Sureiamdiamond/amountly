@@ -184,8 +184,7 @@ final class AmountFormat {
     );
     if (s.intDigits.isEmpty) return const AmountEdit('', 0);
 
-    final raw =
-        group(s.intDigits, separator: thousandsSeparator) +
+    final raw = group(s.intDigits, separator: thousandsSeparator) +
         (s.hasDot ? decimalSeparator + s.fracDigits : '');
     final display = persianDigits ? toPersianDigits(raw) : raw;
 
@@ -245,16 +244,14 @@ final class AmountFormat {
     }
     final abs = minor.abs();
     final intPart = (abs ~/ factor).toString();
-    var frac = decimals == 0
-        ? ''
-        : (abs % factor).toString().padLeft(decimals, '0');
+    var frac =
+        decimals == 0 ? '' : (abs % factor).toString().padLeft(decimals, '0');
     if (trimZeros) {
       while (frac.endsWith('0')) {
         frac = frac.substring(0, frac.length - 1);
       }
     }
-    final raw =
-        (minor < 0 ? '-' : '') +
+    final raw = (minor < 0 ? '-' : '') +
         group(intPart, separator: thousandsSeparator) +
         (frac.isEmpty ? '' : decimalSeparator + frac);
     return persianDigits ? toPersianDigits(raw) : raw;

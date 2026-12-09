@@ -166,11 +166,11 @@ final class NumberToWords {
     final frac = abs % c.minorFactor;
 
     String words(int n) => convert(
-      n,
-      language: language,
-      omitOneBeforeThousand: omitOneBeforeThousand,
-      britishAnd: britishAnd,
-    );
+          n,
+          language: language,
+          omitOneBeforeThousand: omitOneBeforeThousand,
+          britishAnd: britishAnd,
+        );
 
     final parts = <String>[];
     if (major > 0 || frac == 0) {
@@ -277,12 +277,13 @@ extension MoneyWords on Money {
     WordsLanguage language = WordsLanguage.fa,
     bool omitOneBeforeThousand = true,
     bool britishAnd = false,
-  }) => NumberToWords.money(
-    this,
-    language: language,
-    omitOneBeforeThousand: omitOneBeforeThousand,
-    britishAnd: britishAnd,
-  );
+  }) =>
+      NumberToWords.money(
+        this,
+        language: language,
+        omitOneBeforeThousand: omitOneBeforeThousand,
+        britishAnd: britishAnd,
+      );
 }
 
 /// Convenience: `Currency.usd.of(1234)` is `Money(1234, Currency.usd)`.
