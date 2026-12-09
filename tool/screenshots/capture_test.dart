@@ -1,6 +1,7 @@
 // Generates the images in doc/screenshots. Run with:
 //   flutter test --update-goldens tool/screenshots/capture_test.dart
 // (the "Screenshots" GitHub workflow does this and builds the GIFs).
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -165,6 +166,59 @@ void main() {
     await expectLater(
       find.byKey(key),
       matchesGoldenFile('../../doc/screenshots/pound_pence.png'),
+    );
+  });
+
+  testWidgets('api payload', (t) async {
+    size(t, 400, 480);
+    final key = GlobalKey();
+    final controller = MoneyFieldController(currency: Currency.irt);
+    await t.pumpWidget(
+      _card(
+        key,
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MoneyWordsField(
+              language: WordsLanguage.fa,
+              controller: controller,
+            ),
+            const SizedBox(height: 16),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: ListenableBuilder(
+                listenable: controller,
+                builder: (context, _) => Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1E2430),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'POST /transfer\n'
+                    '${const JsonEncoder.withIndent('  ').convert(controller.toJson())}',
+                    style: const TextStyle(
+                      color: Color(0xFF9BE39B),
+                      fontFamily: 'Courier',
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+        rtl: true,
+        title: 'ارسال به API',
+      ),
+    );
+    await t.enterText(find.byType(TextFormField), '۱۲۵۰۰۰۰');
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile('../../doc/screenshots/api_payload.png'),
     );
   });
 
