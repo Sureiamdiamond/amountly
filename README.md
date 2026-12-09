@@ -1,19 +1,24 @@
-# money_words_field
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/icon/icon-512.png" alt="Amountly" width="120">
+</p>
+
+<h1 align="center">Amountly</h1>
+<p align="center"><i>Money input that says the amount out loud, in words.</i></p>
 
 [فارسی](README.fa.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_en.gif" alt="Typing an amount and watching it spelled out" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="Typing an amount and watching it spelled out" width="330">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_fa.gif" alt="Persian: Toman amount spelled out in Persian words" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="Persian: Toman amount spelled out in Persian words" width="330">
 </p>
 
 <p align="center">
-  <a href="https://sureiamdiamond.github.io/money_words_field/"><b>▶ Live demo (runs in your browser)</b></a>
+  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ Live demo (runs in your browser)</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
   <img src="https://img.shields.io/badge/currencies-23-brightgreen" alt="23 currencies">
@@ -29,16 +34,16 @@ payment.
 
 <table>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/english_usd.png" width="260"><br><sub>English / USD</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/persian_toman.png" width="260"><br><sub>Persian / Toman</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/english_usd.png" width="260"><br><sub>English / USD</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/persian_toman.png" width="260"><br><sub>Persian / Toman</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/pound_pence.png" width="260"><br><sub>GBP with pence</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pound_pence.png" width="260"><br><sub>GBP with pence</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
   </tr>
 </table>
 
@@ -64,13 +69,13 @@ payment.
 
 ```yaml
 dependencies:
-  money_words_field: ^0.1.0
+  amountly: ^1.0.0
 ```
 
 ## Usage
 
 ```dart
-import 'package:money_words_field/money_words_field.dart';
+import 'package:amountly/amountly.dart';
 
 MoneyWordsField(
   initialCurrency: Currency.usd,

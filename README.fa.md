@@ -1,15 +1,20 @@
-# money_words_field
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/icon/icon-512.png" alt="Amountly" width="120">
+</p>
+
+<h1 align="center">Amountly</h1>
+<p align="center"><i>ورودی مبلغ که مبلغ رو به حروف می‌نویسه.</i></p>
 
 [English](README.md)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_fa.gif" alt="مبلغ تومان به حروف فارسی" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="مبلغ تومان به حروف فارسی" width="330">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
 </p>
 
 <p align="center">
-  <a href="https://sureiamdiamond.github.io/money_words_field/"><b>▶ دموی زنده (توی مرورگر اجرا می‌شه)</b></a>
+  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ دموی زنده (توی مرورگر اجرا می‌شه)</b></a>
 </p>
 
 ورودی مبلغ که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
@@ -20,12 +25,12 @@
 
 <table>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/persian_toman.png" width="260"><br><sub>فارسی / تومان</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/english_usd.png" width="260"><br><sub>انگلیسی / دلار</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/persian_toman.png" width="260"><br><sub>فارسی / تومان</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/english_usd.png" width="260"><br><sub>انگلیسی / دلار</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/validation.png" width="260"><br><sub>اعتبارسنجی حداقل و حداکثر</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>انتخاب ارز با جستجو</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.png" width="260"><br><sub>اعتبارسنجی حداقل و حداکثر</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>انتخاب ارز با جستجو</sub></td>
   </tr>
 </table>
 
@@ -50,13 +55,13 @@
 
 ```yaml
 dependencies:
-  money_words_field: ^0.1.0
+  amountly: ^1.0.0
 ```
 
 ## استفاده
 
 ```dart
-import 'package:money_words_field/money_words_field.dart';
+import 'package:amountly/amountly.dart';
 
 MoneyWordsField(
   initialCurrency: Currency.irt,
