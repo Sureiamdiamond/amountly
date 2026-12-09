@@ -76,11 +76,103 @@
   خودت و پیام‌های قابل ترجمه.
 - توابع خالص دارت `NumberToWords` و `Money` و `AmountFormat` برای استفاده‌ی مستقل.
 
+## مثال‌ها
+
+هر قابلیت با گیف و کدش. در [دموی زنده](https://sureiamdiamond.github.io/amountly/) همه را یک‌جا امتحان کن.
+
+### ۱. تایپ کن، به حروف ببین
+
+مبلغ هنگام تایپ زیر عدد به حروف نوشته می‌شود.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="۱. تایپ کن، به حروف ببین" width="330"></p>
+
+```dart
+MoneyWordsField(
+  language: WordsLanguage.en,
+  onChanged: (money) => print(money),
+)
+```
+
+### ۲. حروف فارسی و تومان
+
+حروف و ارقام فارسی، راست‌به‌چپ، با تومان و ریال.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="۲. حروف فارسی و تومان" width="330"></p>
+
+```dart
+MoneyWordsField(
+  language: WordsLanguage.fa,
+  initialCurrency: Currency.irt,
+)
+```
+
+### ۳. تغییر ارز
+
+مبلغ با نرخ‌های خودت تبدیل می‌شود.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency.gif" alt="۳. تغییر ارز" width="330"></p>
+
+```dart
+final controller = MoneyFieldController(
+  exchangeRate: (from, to) => myRates.lookup(from.code, to.code),
+);
+MoneyWordsField(controller: controller)
+```
+
+### ۴. اعتبارسنجی
+
+اجباری، حداقل، حداکثر و قانون‌های خودت.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.gif" alt="۴. اعتبارسنجی" width="330"></p>
+
+```dart
+MoneyWordsField(
+  isRequired: true,
+  min: Currency.usd.of(10),
+  max: Currency.usd.of(5000),
+  validator: MoneyValidators.multipleOf(500, 'مضرب ۵ دلار'),
+)
+```
+
+### ۵. فارسی روی صفحه، لاتین برای API
+
+کنترلر همیشه مقدار لاتین تمیز می‌دهد.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api.gif" alt="۵. فارسی روی صفحه، لاتین برای API" width="330"></p>
+
+```dart
+controller.apiValue; // "1250000"
+controller.toJson();
+```
+
+### ۶. مبلغ‌های خیلی بزرگ
+
+پیش‌فرض `maxDigits` برابر ۱۲ است و تا ۳۶ می‌رود؛ داخل پکیج `BigInt` است.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large.gif" alt="۶. مبلغ‌های خیلی بزرگ" width="330"></p>
+
+```dart
+MoneyWordsField(maxDigits: 20)
+controller.minorBig; // BigInt, exact on web and mobile
+```
+
+### ۷. ارقام فارسی هنگام تایپ
+
+ارقام لاتین روی هر کیبورد به ارقام فارسی تبدیل می‌شوند.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits.gif" alt="۷. ارقام فارسی هنگام تایپ" width="330"></p>
+
+```dart
+MoneyWordsField(language: WordsLanguage.fa)
+// or on any TextField:
+TextField(inputFormatters: const [PersianDigitsInputFormatter()])
+```
+
 ## نصب
 
 ```yaml
 dependencies:
-  amountly: ^1.1.1
+  amountly: ^1.1.2
 ```
 
 ## استفاده
