@@ -9,10 +9,15 @@
 </p>
 
 <p align="center">
+  <a href="https://sureiamdiamond.github.io/money_words_field/"><b>▶ Live demo (runs in your browser)</b></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
   <img src="https://img.shields.io/badge/currencies-23-brightgreen" alt="23 currencies">
+  <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20desktop-lightgrey" alt="platforms">
 </p>
 
 A money input that **spells the amount out as you type**, in English or

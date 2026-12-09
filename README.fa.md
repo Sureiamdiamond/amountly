@@ -8,6 +8,10 @@
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
 </p>
 
+<p align="center">
+  <a href="https://sureiamdiamond.github.io/money_words_field/"><b>▶ دموی زنده (توی مرورگر اجرا می‌شه)</b></a>
+</p>
+
 ورودی مبلغ که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
 کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
 کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
