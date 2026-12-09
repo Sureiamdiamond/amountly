@@ -215,7 +215,7 @@ MoneyWordsField(
 
 ## Notes
 
-- Words support values up to 10^18 − 1.
+- Words support values up to 2^53 − 1 (9,007,199,254,740,991), the largest integer every platform, including the web, represents exactly.
 - English currency names follow common usage (`one Kuwaiti dinar`,
   `two reais`). Open an issue if a name should change.
 - The example app bundles the Vazirmatn font (SIL OFL 1.1). Use a good

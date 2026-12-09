@@ -7,6 +7,9 @@
   without the widget.
 - `MoneyValidators`: `required`, `min`, `max`, `range`, `multipleOf`,
   `positive` and `all([...])` for the field's `validator`.
+- **Web support fix:** the package now compiles for the web. The largest
+  amount that can be spelled out is now 2^53 − 1 (9,007,199,254,740,991)
+  instead of 10^18 − 1, which JavaScript cannot represent exactly.
 - Fixed the preview image of the API example (the JSON was drawn as boxes).
 - Lint clean-ups.
 
