@@ -179,6 +179,40 @@ LatinDigitsInputFormatter();   // or force Latin digits while typing
 Digits.toLatin('۱٬۲۵۰٫۵۰');     // "1,250.50"
 ```
 
+## Use it without the widget
+
+`Money` also works for receipts, PDFs and SMS, and does arithmetic safely in
+minor units (no floating point):
+
+```dart
+final total = Money(1050, Currency.usd) + Money(250, Currency.usd);
+total.toWords(language: WordsLanguage.en);
+// thirteen dollars
+
+Money(2500000, Currency.irt).toWords();
+// دو میلیون و پانصد هزار تومان
+```
+
+Comparisons (`<`, `>=`, `compareTo`) and `+`, `-`, `* int` need the same
+currency; mixing currencies throws, so use `convertTo` first.
+
+### Validators
+
+```dart
+MoneyWordsField(
+  initialCurrency: Currency.irt,
+  validator: MoneyValidators.all([
+    MoneyValidators.required('Enter an amount'),
+    MoneyValidators.multipleOf(1000, 'Use a multiple of 1,000'),
+    MoneyValidators.range(
+      Money(10000, Currency.irt),
+      Money(5000000, Currency.irt),
+      'Between 10,000 and 5,000,000',
+    ),
+  ]),
+)
+```
+
 ## Notes
 
 - Words support values up to 10^18 − 1.

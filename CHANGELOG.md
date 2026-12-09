@@ -1,3 +1,15 @@
+## 0.3.0
+
+- `Money` arithmetic and comparison: `+`, `-`, `*` (whole factor), unary `-`,
+  `<`, `<=`, `>`, `>=`, `compareTo`, `abs()`, `isZero`, `isNegative` and
+  `Money.zero(currency)`. Mixing currencies throws an `ArgumentError`.
+- `Money.toWords()`: spell an amount out anywhere (receipts, PDFs, SMS),
+  without the widget.
+- `MoneyValidators`: `required`, `min`, `max`, `range`, `multipleOf`,
+  `positive` and `all([...])` for the field's `validator`.
+- Fixed the preview image of the API example (the JSON was drawn as boxes).
+- Lint clean-ups.
+
 ## 0.2.0
 
 - Persian digits for the UI, Latin digits for the API:
