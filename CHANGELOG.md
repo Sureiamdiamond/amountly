@@ -1,3 +1,19 @@
+## 1.1.0
+
+- **Exact on every platform:** amounts are now held as `BigInt` internally.
+  Dart's `int` is only exact up to 2^53 - 1 on the web, so large amounts could
+  differ between web and Android/iOS. They no longer do.
+- `maxDigits` can be raised up to 36 (default stays 12). Words are spelled out
+  up to 36 digits (decillions).
+- New `BigInt` APIs: `Money.fromBigInt`, `Money.minorBig`, `Money.majorBig`,
+  `MoneyFieldController.minorBig` / `addBig`, `NumberToWords.convertBig`,
+  `AmountFormat.parseMinorBig` / `formatBig`, `convertMinorBig`,
+  `Currency.ofMinorBig`.
+- Existing `int` APIs still work. `Money.minor` and `controller.minor` throw a
+  `StateError` for amounts beyond 2^53 - 1 (use `minorBig`); `toJson()['minor']`
+  is a string for such amounts.
+- `NumberToWords.maxSupported` is deprecated (see `maxSupportedBig`).
+
 ## 1.0.1
 
 - New package page: banner, badges, feature table and gallery in the README

@@ -78,7 +78,7 @@ it becomes a wrong payment.
 
 ```yaml
 dependencies:
-  amountly: ^1.0.1
+  amountly: ^1.1.0
 ```
 
 ### Usage
@@ -157,7 +157,7 @@ is available the limit is ignored for that currency.
 | `isRequired` | `false` | |
 | `messages` | `MoneyFieldMessages.fa/en` | Translate everything |
 | `thousandsSeparator`, `decimalSeparator` | `,` and `.` | Single characters |
-| `maxDigits` | `12` | Integer digits, up to 14 (safe on web) |
+| `maxDigits` | `12` | Integer digits the user can type; raise it up to 36 |
 | `showWords`, `showCurrencyPicker` | `true` | |
 
 ## Persian digits on screen, Latin digits to the API
@@ -232,9 +232,26 @@ MoneyWordsField(
 )
 ```
 
+## Large amounts
+
+`Money` and the field never lose a digit, even beyond 2^53 − 1 (the largest
+integer JavaScript represents exactly). Use the `BigInt` accessors for huge
+values; the `int` ones keep working for everyday amounts:
+
+```dart
+MoneyWordsField(maxDigits: 20, controller: controller);   // default is 12
+
+controller.minorBig;                  // BigInt, always exact
+controller.minor;                     // int; throws StateError beyond 2^53 - 1
+Money.fromBigInt(BigInt.parse('1234567890123456789012'), Currency.usd);
+NumberToWords.convertBig(BigInt.parse('1000000000000000000000'),
+    language: WordsLanguage.en);      // one sextillion
+```
+
 ## Notes
 
-- Words support values up to 2^53 − 1 (9,007,199,254,740,991), the largest integer every platform, including the web, represents exactly.
+- Amounts are held as `BigInt` internally, so they stay exact on every platform. Dart's `int` is 64-bit on Android, iOS and desktop but only exact up to 2^53 − 1 on the web (it is a JavaScript number there), so a plain `int` would give different results for huge amounts.
+- Words go up to 36 digits (decillions). `maxDigits` defaults to 12; set `maxDigits: 20` (up to 36) when you need more.
 - English currency names follow common usage (`one Kuwaiti dinar`,
   `two reais`). Open an issue if a name should change.
 - The example app bundles the Vazirmatn font (SIL OFL 1.1). Use a good
