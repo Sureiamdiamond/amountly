@@ -65,7 +65,7 @@ class _DemoPageState extends State<DemoPage> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
+              constraints: const BoxConstraints(maxWidth: 1180),
               child: ListView(
                 padding: EdgeInsets.zero,
                 children: [
@@ -73,149 +73,186 @@ class _DemoPageState extends State<DemoPage> {
                     lang: _lang,
                     onLang: (l) => setState(() => _lang = l),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _Section(
-                          icon: Icons.keyboard_alt_outlined,
-                          title: t('Type, see it spelled out',
-                              'تایپ کن، به حروف ببین'),
-                          subtitle: t(
-                            'The amount is written in words under the number, '
-                                'with quick-add chips and a currency picker.',
-                            'مبلغ زیر عدد به حروف نوشته می‌شود؛ با چیپ‌های '
-                                'افزودن سریع و انتخاب ارز.',
-                          ),
-                          code: "MoneyWordsField(\n"
-                              "  language: WordsLanguage.en,\n"
-                              "  onChanged: (money) => print(money),\n"
-                              ")",
-                          child: _BasicDemo(lang: _lang),
+                  _Grid(
+                    footer: _Footer(lang: _lang),
+                    children: [
+                      _Section(
+                        icon: Icons.keyboard_alt_outlined,
+                        title: t('Type, see it spelled out',
+                            'تایپ کن، به حروف ببین'),
+                        subtitle: t(
+                          'The amount is written in words under the number, '
+                              'with quick-add chips and a currency picker.',
+                          'مبلغ زیر عدد به حروف نوشته می‌شود؛ با چیپ‌های '
+                              'افزودن سریع و انتخاب ارز.',
                         ),
-                        _Section(
-                          icon: Icons.translate,
-                          title: t('Persian words & Toman', 'فارسی و تومان'),
-                          subtitle: t(
-                            'Persian words and digits, right-to-left, with '
-                                'Toman and Rial.',
-                            'حروف و ارقام فارسی، راست‌به‌چپ، با تومان و ریال.',
-                          ),
-                          code: "MoneyWordsField(\n"
-                              "  language: WordsLanguage.fa,\n"
-                              "  initialCurrency: Currency.irt,\n"
-                              ")",
-                          child: const _PersianDemo(),
+                        code: "MoneyWordsField(\n"
+                            "  language: WordsLanguage.en,\n"
+                            "  onChanged: (money) => print(money),\n"
+                            ")",
+                        child: _BasicDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.translate,
+                        title: t('Persian words & Toman', 'فارسی و تومان'),
+                        subtitle: t(
+                          'Persian words and digits, right-to-left, with '
+                              'Toman and Rial.',
+                          'حروف و ارقام فارسی، راست‌به‌چپ، با تومان و ریال.',
                         ),
-                        _Section(
-                          icon: Icons.currency_exchange,
-                          title: t('Switch currency, keep it exact',
-                              'تغییر ارز، با تبدیل دقیق'),
-                          subtitle: t(
-                            'Pick another currency and the amount converts '
-                                'with your own rates (demo rates here).',
-                            'ارز را عوض کن و مبلغ با نرخ خودت تبدیل می‌شود '
-                                '(نرخ‌های این‌جا آزمایشی‌اند).',
-                          ),
-                          code: "MoneyWordsField(\n"
-                              "  exchangeRate: (from, to) =>\n"
-                              "      myRates.lookup(from.code, to.code),\n"
-                              ")",
-                          child: _ConvertDemo(lang: _lang),
+                        code: "MoneyWordsField(\n"
+                            "  language: WordsLanguage.fa,\n"
+                            "  initialCurrency: Currency.irt,\n"
+                            ")",
+                        child: const _PersianDemo(),
+                      ),
+                      _Section(
+                        icon: Icons.currency_exchange,
+                        title: t('Switch currency, keep it exact',
+                            'تغییر ارز، با تبدیل دقیق'),
+                        subtitle: t(
+                          'Pick another currency and the amount converts '
+                              'with your own rates (demo rates here).',
+                          'ارز را عوض کن و مبلغ با نرخ خودت تبدیل می‌شود '
+                              '(نرخ‌های این‌جا آزمایشی‌اند).',
                         ),
-                        _Section(
-                          icon: Icons.rule,
-                          title: t('Validation', 'اعتبارسنجی'),
-                          subtitle: t(
-                            'Required, min, max and your own rules. Try 2, '
-                                '12 or 99999.',
-                            'اجباری، حداقل، حداکثر و قانون‌های خودت. '
-                                '۲ و ۱۲ و ۹۹۹۹۹ را امتحان کن.',
-                          ),
-                          code: "MoneyWordsField(\n"
-                              "  isRequired: true,\n"
-                              "  min: Currency.usd.of(10),\n"
-                              "  max: Currency.usd.of(5000),\n"
-                              "  validator: MoneyValidators.multipleOf(\n"
-                              "    500, 'Use a multiple of 5'),\n"
-                              ")",
-                          child: _ValidationDemo(lang: _lang),
+                        code: "MoneyWordsField(\n"
+                            "  exchangeRate: (from, to) =>\n"
+                            "      myRates.lookup(from.code, to.code),\n"
+                            ")",
+                        child: _ConvertDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.rule,
+                        title: t('Validation', 'اعتبارسنجی'),
+                        subtitle: t(
+                          'Required, min, max and your own rules. Try 2, '
+                              '12 or 99999.',
+                          'اجباری، حداقل، حداکثر و قانون‌های خودت. '
+                              '۲ و ۱۲ و ۹۹۹۹۹ را امتحان کن.',
                         ),
-                        _Section(
-                          icon: Icons.api,
-                          title: t('Persian on screen, Latin to the API',
-                              'فارسی روی صفحه، لاتین برای API'),
-                          subtitle: t(
-                            'Backends cannot parse Persian digits. The '
-                                'controller always gives clean Latin values.',
-                            'بک‌اند ارقام فارسی را نمی‌خواند. کنترلر همیشه '
-                                'مقدار لاتین تمیز می‌دهد.',
-                          ),
-                          code: "controller.apiValue;  // \"1250000\"\n"
-                              "controller.toJson();\n"
-                              "// {amount: 1250000, minor: 1250000,\n"
-                              "//  currency: IRT, decimals: 0}",
-                          child: const _ApiDemo(),
+                        code: "MoneyWordsField(\n"
+                            "  isRequired: true,\n"
+                            "  min: Currency.usd.of(10),\n"
+                            "  max: Currency.usd.of(5000),\n"
+                            "  validator: MoneyValidators.multipleOf(\n"
+                            "    500, 'Use a multiple of 5'),\n"
+                            ")",
+                        child: _ValidationDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.api,
+                        title: t('Persian on screen, Latin to the API',
+                            'فارسی روی صفحه، لاتین برای API'),
+                        subtitle: t(
+                          'Backends cannot parse Persian digits. The '
+                              'controller always gives clean Latin values.',
+                          'بک‌اند ارقام فارسی را نمی‌خواند. کنترلر همیشه '
+                              'مقدار لاتین تمیز می‌دهد.',
                         ),
-                        _Section(
-                          icon: Icons.all_inclusive,
-                          title: t('Huge amounts stay exact',
-                              'مبلغ‌های خیلی بزرگ هم دقیق می‌مانند'),
-                          subtitle: t(
-                            'maxDigits defaults to 12; raise it up to 36. '
-                                'Amounts are BigInt inside, so web and mobile '
-                                'agree.',
-                            'پیش‌فرض maxDigits برابر ۱۲ است؛ تا ۳۶ بالا ببر. '
-                                'مبلغ داخل پکیج BigInt است، پس وب و موبایل '
-                                'یکی‌اند.',
-                          ),
-                          code: "MoneyWordsField(maxDigits: 20)\n"
-                              "controller.minorBig; // BigInt, exact",
-                          child: _BigDemo(lang: _lang),
+                        code: "controller.apiValue;  // \"1250000\"\n"
+                            "controller.toJson();\n"
+                            "// {amount: 1250000, minor: 1250000,\n"
+                            "//  currency: IRT, decimals: 0}",
+                        child: const _ApiDemo(),
+                      ),
+                      _Section(
+                        icon: Icons.all_inclusive,
+                        title: t('Huge amounts stay exact',
+                            'مبلغ‌های خیلی بزرگ هم دقیق می‌مانند'),
+                        subtitle: t(
+                          'maxDigits defaults to 12; raise it up to 36. '
+                              'Amounts are BigInt inside, so web and mobile '
+                              'agree.',
+                          'پیش‌فرض maxDigits برابر ۱۲ است؛ تا ۳۶ بالا ببر. '
+                              'مبلغ داخل پکیج BigInt است، پس وب و موبایل '
+                              'یکی‌اند.',
                         ),
-                        _Section(
-                          icon: Icons.pin_outlined,
-                          title: t('Use it without the widget',
-                              'بدون ویجت هم کار می‌کند'),
-                          subtitle: t(
-                            'Digit formatters for any TextField, and Money '
-                                'math + words for receipts, PDFs and SMS.',
-                            'فرمتر ارقام برای هر TextField، و حساب و حروف '
-                                'Money برای رسید و PDF و پیامک.',
-                          ),
-                          code: "TextField(inputFormatters: const [\n"
-                              "  PersianDigitsInputFormatter()]);\n"
-                              "phone.latinText;  // \"0912...\"\n"
-                              "(Money(1050, usd) + Money(250, usd))\n"
-                              "  .toWords();",
-                          child: _PlainDemo(lang: _lang),
+                        code: "MoneyWordsField(maxDigits: 20)\n"
+                            "controller.minorBig; // BigInt, exact",
+                        child: _BigDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.pin_outlined,
+                        title: t('Use it without the widget',
+                            'بدون ویجت هم کار می‌کند'),
+                        subtitle: t(
+                          'Digit formatters for any TextField, and Money '
+                              'math + words for receipts, PDFs and SMS.',
+                          'فرمتر ارقام برای هر TextField، و حساب و حروف '
+                              'Money برای رسید و PDF و پیامک.',
                         ),
-                        _Section(
-                          icon: Icons.account_balance,
-                          title:
-                              t('Pounds, pence & British "and"', 'پوند و پنس'),
-                          subtitle: t(
-                            'Real minor units and plurals: one penny, two '
-                                'pence.',
-                            'واحدهای کوچک و جمع واقعی: یک پنی، دو پنس.',
-                          ),
-                          code: "MoneyWordsField(\n"
-                              "  initialCurrency: Currency.gbp,\n"
-                              "  britishAnd: true,\n"
-                              ")",
-                          child: const _BritishDemo(),
+                        code: "TextField(inputFormatters: const [\n"
+                            "  PersianDigitsInputFormatter()]);\n"
+                            "phone.latinText;  // \"0912...\"\n"
+                            "(Money(1050, usd) + Money(250, usd))\n"
+                            "  .toWords();",
+                        child: _PlainDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.account_balance,
+                        title: t('Pounds, pence & British "and"', 'پوند و پنس'),
+                        subtitle: t(
+                          'Real minor units and plurals: one penny, two '
+                              'pence.',
+                          'واحدهای کوچک و جمع واقعی: یک پنی، دو پنس.',
                         ),
-                        const SizedBox(height: 8),
-                        _Footer(lang: _lang),
-                      ],
-                    ),
+                        code: "MoneyWordsField(\n"
+                            "  initialCurrency: Currency.gbp,\n"
+                            "  britishAnd: true,\n"
+                            ")",
+                        child: const _BritishDemo(),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Lays the cards out in 1, 2 or 3 columns depending on the width.
+class _Grid extends StatelessWidget {
+  const _Grid({required this.children, required this.footer});
+
+  final List<Widget> children;
+  final Widget footer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final cols = box.maxWidth >= 1000
+              ? 3
+              : box.maxWidth >= 640
+                  ? 2
+                  : 1;
+          final columns = List.generate(cols, (_) => <Widget>[]);
+          for (var i = 0; i < children.length; i++) {
+            columns[i % cols].add(children[i]);
+          }
+          return Column(
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var c = 0; c < cols; c++) ...[
+                    if (c > 0) const SizedBox(width: 16),
+                    Expanded(child: Column(children: columns[c])),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 24),
+              footer,
+            ],
+          );
+        },
       ),
     );
   }
@@ -257,16 +294,13 @@ class _Hero extends StatelessWidget {
                 height: 52,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Text(
-                  '123',
-                  style: TextStyle(
-                    color: _green,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 18,
-                  ),
+                clipBehavior: Clip.antiAlias,
+                child: Image.asset(
+                  'assets/icon.png',
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                 ),
               ),
               const SizedBox(width: 12),
