@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:money_words_field/money_words_field.dart';
+import 'package:amountly/amountly.dart';
 
 int? parse(String s, {int decimals = 2}) =>
     AmountFormat.parseMinor(s, decimals: decimals);
