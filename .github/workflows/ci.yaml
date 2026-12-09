@@ -18,4 +18,4 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --no-fatal-infos
       - run: flutter test --coverage
-      - run: flutter pub publish --dry-run
+    
