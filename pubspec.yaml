@@ -2,7 +2,7 @@ name: money_words_field
 description: >-
   Money input that spells the amount in words as you type (English and Persian).
   23 currencies, currency picker, decimals and min/max validation.
-version: 0.2.0
+version: 0.3.0
 repository: https://github.com/Sureiamdiamond/money_words_field
 issue_tracker: https://github.com/Sureiamdiamond/money_words_field/issues
 topics:

@@ -132,6 +132,40 @@ Digits.toLatin('۱٬۲۵۰٫۵۰');     // "1,250.50"
 `min` و `max` هم اگه به ارز دیگه‌ای باشن همین‌طور تبدیل می‌شن. اگه نرخی نباشه، اون
 محدودیت برای اون ارز نادیده گرفته می‌شه.
 
+## بدون ویجت هم کار می‌کند
+
+`Money` برای رسید، PDF و پیامک هم کاربرد دارد و حساب‌وکتاب را امن و روی کوچک‌ترین
+واحد (بدون اعشار شناور) انجام می‌دهد:
+
+```dart
+final total = Money(1050, Currency.usd) + Money(250, Currency.usd);
+total.toWords(language: WordsLanguage.en);
+// thirteen dollars
+
+Money(2500000, Currency.irt).toWords();
+// دو میلیون و پانصد هزار تومان
+```
+
+مقایسه (`<`، `>=`، `compareTo`) و `+`، `-`، `* int` فقط بین یک ارز مجازند؛
+برای ارزهای مختلف اول `convertTo` را بزنید، وگرنه خطا می‌دهد.
+
+### ولیدیتورها
+
+```dart
+MoneyWordsField(
+  initialCurrency: Currency.irt,
+  validator: MoneyValidators.all([
+    MoneyValidators.required('مبلغ را وارد کنید'),
+    MoneyValidators.multipleOf(1000, 'مبلغ باید مضربی از ۱٬۰۰۰ باشد'),
+    MoneyValidators.range(
+      Money(10000, Currency.irt),
+      Money(5000000, Currency.irt),
+      'بین ۱۰٬۰۰۰ تا ۵٬۰۰۰٬۰۰۰ تومان',
+    ),
+  ]),
+)
+```
+
 ## نکته‌ها
 
 - حروف تا ۱۰^۱۸ − ۱ پشتیبانی می‌شه.
