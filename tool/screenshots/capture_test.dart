@@ -1,0 +1,221 @@
+// Generates the images in doc/screenshots. Run with:
+//   flutter test --update-goldens tool/screenshots/capture_test.dart
+// (the "Screenshots" GitHub workflow does this and builds the GIFs).
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:money_words_field/money_words_field.dart';
+
+const _bg = Color(0xFFF2F5FB);
+
+Future<void> _loadFonts() async {
+  final loader = FontLoader('Vazirmatn');
+  for (final name in ['Regular', 'Bold']) {
+    final bytes =
+        File('example/assets/fonts/Vazirmatn-$name.ttf').readAsBytesSync();
+    loader
+        .addFont(Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)));
+  }
+  await loader.load();
+}
+
+ThemeData get _theme => ThemeData(
+      useMaterial3: true,
+      fontFamily: 'Vazirmatn',
+      colorSchemeSeed: const Color(0xFF1B6EF3),
+    );
+
+Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: _theme,
+    home: Scaffold(
+      backgroundColor: _bg,
+      body: Directionality(
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: RepaintBoundary(
+            key: key,
+            child: Container(
+              width: 360,
+              color: _bg,
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (title != null) ...[
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
+                  field,
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+void main() {
+  setUpAll(_loadFonts);
+
+  void size(WidgetTester t, double w, double h) {
+    t.view.physicalSize = Size(w * 3, h * 3);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+  }
+
+  testWidgets('english usd', (t) async {
+    size(t, 400, 340);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(
+      key,
+      const MoneyWordsField(language: WordsLanguage.en),
+      title: 'Send money',
+    ));
+    await t.enterText(find.byType(TextFormField), '1234567.89');
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile('../../doc/screenshots/english_usd.png'),
+    );
+  });
+
+  testWidgets('persian toman', (t) async {
+    size(t, 400, 340);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(
+      key,
+      const MoneyWordsField(
+        language: WordsLanguage.fa,
+        initialCurrency: Currency.irt,
+      ),
+      rtl: true,
+      title: 'انتقال وجه',
+    ));
+    await t.enterText(find.byType(TextFormField), '2350000');
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile('../../doc/screenshots/persian_toman.png'),
+    );
+  });
+
+  testWidgets('pound pence', (t) async {
+    size(t, 400, 340);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(
+      key,
+      const MoneyWordsField(
+        language: WordsLanguage.en,
+        initialCurrency: Currency.gbp,
+        britishAnd: true,
+      ),
+      title: 'Pay in pounds',
+    ));
+    await t.enterText(find.byType(TextFormField), '2.02');
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile('../../doc/screenshots/pound_pence.png'),
+    );
+  });
+
+  testWidgets('validation', (t) async {
+    size(t, 400, 340);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(
+      key,
+      MoneyWordsField(
+        language: WordsLanguage.en,
+        isRequired: true,
+        min: Currency.usd.of(10),
+        max: Currency.usd.of(5000),
+        autovalidateMode: AutovalidateMode.always,
+      ),
+      title: 'Transfer limit',
+    ));
+    await t.enterText(find.byType(TextFormField), '2');
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byKey(key),
+      matchesGoldenFile('../../doc/screenshots/validation.png'),
+    );
+  });
+
+  testWidgets('currency picker', (t) async {
+    size(t, 400, 760);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(
+      key,
+      const MoneyWordsField(language: WordsLanguage.en),
+      title: 'Choose a currency',
+    ));
+    await t.tap(find.byIcon(Icons.arrow_drop_down));
+    await t.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../doc/screenshots/currency_picker.png'),
+    );
+  });
+
+  Future<void> typing(
+    WidgetTester t,
+    String prefix,
+    String digits,
+    Widget field, {
+    bool rtl = false,
+    String? title,
+  }) async {
+    size(t, 400, 340);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(key, field, rtl: rtl, title: title));
+    await t.pumpAndSettle();
+    for (var i = 0; i <= digits.length; i++) {
+      await t.enterText(find.byType(TextFormField), digits.substring(0, i));
+      await t.pumpAndSettle();
+      final n = i.toString().padLeft(2, '0');
+      await expectLater(
+        find.byKey(key),
+        matchesGoldenFile('../../doc/frames/${prefix}_$n.png'),
+      );
+    }
+  }
+
+  testWidgets('frames english', (t) async {
+    await typing(
+      t,
+      'en',
+      '1250000.75',
+      const MoneyWordsField(language: WordsLanguage.en),
+      title: 'Send money',
+    );
+  });
+
+  testWidgets('frames persian', (t) async {
+    await typing(
+      t,
+      'fa',
+      '14500000',
+      const MoneyWordsField(
+        language: WordsLanguage.fa,
+        initialCurrency: Currency.irt,
+      ),
+      rtl: true,
+      title: 'انتقال وجه',
+    );
+  });
+}
