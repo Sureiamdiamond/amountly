@@ -40,9 +40,9 @@ void main() {
     test('largest supported value', () {
       expect(
         en(NumberToWords.maxSupported),
-        'nine hundred ninety-nine quadrillion nine hundred ninety-nine '
-        'trillion nine hundred ninety-nine billion nine hundred ninety-nine '
-        'million nine hundred ninety-nine thousand nine hundred ninety-nine',
+        'nine quadrillion seven trillion one hundred ninety-nine billion '
+        'two hundred fifty-four million seven hundred forty thousand '
+        'nine hundred ninety-one',
       );
       expect(
         () => NumberToWords.convert(NumberToWords.maxSupported + 1),
