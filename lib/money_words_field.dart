@@ -10,6 +10,7 @@ export 'src/digits.dart';
 export 'src/money.dart';
 export 'src/money_field_controller.dart';
 export 'src/money_field_messages.dart';
+export 'src/money_validators.dart';
 export 'src/money_words_field.dart';
 export 'src/number_to_words.dart';
 export 'src/words_language.dart';
