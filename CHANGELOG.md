@@ -1,4 +1,21 @@
-## 0.3.0
+## 1.0.0
+
+Amountly is the new name of `money_words_field` (pub.dev packages cannot be
+renamed, so this is a new package). It contains everything from
+`money_words_field` 0.3.0 below. Migrate with:
+
+```yaml
+dependencies:
+  amountly: ^1.0.0
+```
+
+```dart
+import 'package:amountly/amountly.dart';
+```
+
+The classes keep their names (`MoneyWordsField`, `Money`, `Currency` ...).
+
+## 0.3.0 (as money_words_field)
 
 - `Money` arithmetic and comparison: `+`, `-`, `*` (whole factor), unary `-`,
   `<`, `<=`, `>`, `>=`, `compareTo`, `abs()`, `isZero`, `isNegative` and
@@ -11,10 +28,10 @@
   amount that can be spelled out is now 2^53 − 1 (9,007,199,254,740,991)
   instead of 10^18 − 1, which JavaScript cannot represent exactly.
 - Fixed the preview image of the API example (the JSON was drawn as boxes).
-- Live web demo on GitHub Pages: https://sureiamdiamond.github.io/money_words_field/
+- Live web demo on GitHub Pages: https://sureiamdiamond.github.io/amountly/
 - Lint clean-ups.
 
-## 0.2.0
+## 0.2.0 (as money_words_field)
 
 - Persian digits for the UI, Latin digits for the API:
   - `Money.toApiString()`, `Money.toJson()` and `Money.tryParse()`.
@@ -25,7 +42,7 @@
   - `LatinDigitsInputFormatter`, `PersianDigitsInputFormatter` and
     `TextEditingController.latinText` for ordinary text fields.
 
-## 0.1.0
+## 0.1.0 (as money_words_field)
 
 - Initial release.
 - `MoneyWordsField`: amount in words (English/Persian), currency picker,
