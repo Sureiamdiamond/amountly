@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:amountly/amountly.dart';
 
 const _green = Color(0xFF14804A);
@@ -410,24 +411,154 @@ class _Section extends StatelessWidget {
                     ),
                   ),
                   children: [
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF14211A),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: SelectableText(
-                        code,
-                        style: const TextStyle(
-                          color: Color(0xFF9BE39B),
-                          fontSize: 12,
-                          height: 1.45,
-                        ),
-                      ),
-                    ),
+                    _CodeBlock(code: code),
                   ],
                 ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------ code block
+
+const _monoFonts = ['SF Mono', 'Menlo', 'Consolas', 'Roboto Mono', 'monospace'];
+
+/// A small code viewer: window dots, a "Dart" label, a copy button and a
+/// light Dart syntax highlight. No packages needed.
+class _CodeBlock extends StatefulWidget {
+  const _CodeBlock({required this.code});
+
+  final String code;
+
+  @override
+  State<_CodeBlock> createState() => _CodeBlockState();
+}
+
+class _CodeBlockState extends State<_CodeBlock> {
+  bool _copied = false;
+
+  static final _token = RegExp(
+    r'(//[^\n]*)'
+    r"|('(?:[^'\\]|\\.)*')"
+    r'|(\b\d+(?:\.\d+)?\b)'
+    r'|(\b(?:final|const|var|new|true|false|null|await|async|return)\b)'
+    r'|(\b[A-Z][A-Za-z0-9_]*\b)'
+    r'|(\b[a-z][A-Za-z0-9_]*)(?=\s*:)'
+    r'|(\b[a-z][A-Za-z0-9_]*)(?=\()',
+  );
+
+  List<TextSpan> _highlight(String code) {
+    const base = TextStyle(color: Color(0xFFE6EDE8));
+    final spans = <TextSpan>[];
+    var last = 0;
+    for (final m in _token.allMatches(code)) {
+      if (m.start > last) {
+        spans.add(TextSpan(text: code.substring(last, m.start), style: base));
+      }
+      final Color color;
+      if (m.group(1) != null) {
+        color = const Color(0xFF7C8F84); // comment
+      } else if (m.group(2) != null) {
+        color = const Color(0xFFF5C26B); // string
+      } else if (m.group(3) != null) {
+        color = const Color(0xFFF08D6B); // number
+      } else if (m.group(4) != null) {
+        color = const Color(0xFFD59BF6); // keyword
+      } else if (m.group(5) != null) {
+        color = const Color(0xFF6CD9A0); // type / class
+      } else if (m.group(6) != null) {
+        color = const Color(0xFF8CC8FF); // named argument
+      } else {
+        color = const Color(0xFFFFE08A); // function call
+      }
+      spans.add(TextSpan(text: m.group(0), style: TextStyle(color: color)));
+      last = m.end;
+    }
+    if (last < code.length) {
+      spans.add(TextSpan(text: code.substring(last), style: base));
+    }
+    return spans;
+  }
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.code));
+    if (!mounted) return;
+    setState(() => _copied = true);
+    await Future<void>.delayed(const Duration(seconds: 2));
+    if (mounted) setState(() => _copied = false);
+  }
+
+  Widget _dot(Color c) => Container(
+        width: 10,
+        height: 10,
+        margin: const EdgeInsetsDirectional.only(end: 6),
+        decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: const Color(0xFF111A15),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFF24362C)),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+            color: const Color(0xFF18251D),
+            child: Row(
+              children: [
+                _dot(const Color(0xFFFF6B63)),
+                _dot(const Color(0xFFFFBD3D)),
+                _dot(const Color(0xFF3DD16F)),
+                const SizedBox(width: 6),
+                const Text(
+                  'Dart',
+                  style: TextStyle(
+                    color: Color(0xFF7C8F84),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  onPressed: _copy,
+                  style: TextButton.styleFrom(
+                    foregroundColor:
+                        _copied ? const Color(0xFF6CD9A0) : Colors.white70,
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    textStyle: const TextStyle(fontSize: 11),
+                  ),
+                  icon: Icon(
+                    _copied ? Icons.check : Icons.copy_rounded,
+                    size: 14,
+                  ),
+                  label: Text(_copied ? 'Copied' : 'Copy'),
+                ),
+              ],
+            ),
+          ),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.all(14),
+            child: SelectableText.rich(
+              TextSpan(
+                style: const TextStyle(
+                  fontFamilyFallback: _monoFonts,
+                  fontSize: 12.5,
+                  height: 1.6,
+                ),
+                children: _highlight(widget.code),
               ),
             ),
           ),
