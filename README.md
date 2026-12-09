@@ -1,11 +1,32 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/icon/icon-512.png" alt="Amountly" width="120">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/banner.png" alt="Amountly: Money, in words. Type an amount, see it spelled out." width="100%">
 </p>
 
-<h1 align="center">Amountly</h1>
-<p align="center"><i>Money input that says the amount out loud, in words.</i></p>
+<p align="center">
+  <a href="https://pub.dev/packages/amountly"><img src="https://img.shields.io/pub/v/amountly?logo=dart&color=0175C2" alt="pub version"></a>
+  <a href="https://pub.dev/packages/amountly/score"><img src="https://img.shields.io/pub/points/amountly?logo=dart&color=0175C2" alt="pub points"></a>
+  <a href="https://pub.dev/packages/amountly"><img src="https://img.shields.io/pub/likes/amountly?logo=dart&color=0175C2" alt="likes"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/stargazers"><img src="https://img.shields.io/github/stars/Sureiamdiamond/amountly?style=flat&logo=github" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
+  <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20desktop-lightgrey" alt="platforms">
+</p>
 
-[فارسی](README.fa.md)
+<p align="center">
+  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ Live demo</b></a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#features">Features</a> &nbsp;·&nbsp;
+  <a href="https://pub.dev/documentation/amountly/latest/">API docs</a> &nbsp;·&nbsp;
+  <a href="README.fa.md">فارسی</a>
+</p>
+
+---
+
+**Amountly** is a money input for Flutter that **spells the amount out as you
+type**, in English or Persian. Under the number the user reads "one million two
+hundred fifty thousand dollars", so a typo like an extra zero is caught before
+it becomes a wrong payment.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="Typing an amount and watching it spelled out" width="330">
@@ -13,66 +34,54 @@
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="Persian: Toman amount spelled out in Persian words" width="330">
 </p>
 
-<p align="center">
-  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ Live demo (runs in your browser)</b></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
-  <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
-  <img src="https://img.shields.io/badge/currencies-23-brightgreen" alt="23 currencies">
-  <img src="https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20web%20%7C%20desktop-lightgrey" alt="platforms">
-</p>
-
-A money input that **spells the amount out as you type**, in English or
-Persian. Users see "one million two hundred fifty thousand dollars" right under
-the number, so a typo like an extra zero is caught before it becomes a wrong
-payment.
-
-## Screenshots
+## Why Amountly
 
 <table>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/english_usd.png" width="260"><br><sub>English / USD</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/persian_toman.png" width="260"><br><sub>Persian / Toman</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pound_pence.png" width="260"><br><sub>GBP with pence</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
+    <td width="33%" valign="top"><b>🛡 Fewer costly typos</b><br>The amount in words sits right under the number, the same safety net banks print on cheques.</td>
+    <td width="33%" valign="top"><b>🔢 No float errors</b><br>Money is stored as whole minor units (cents, fils, rials), so sums are always exact.</td>
+    <td width="33%" valign="top"><b>🌍 Persian ready</b><br>Persian words and digits on screen, clean Latin digits to your API.</td>
   </tr>
 </table>
 
 ## Features
 
-- 23 built-in currencies: USD, EUR, GBP, AED, TRY, CAD, AUD, CHF, JPY, CNY,
-  INR, SAR, QAR, KWD, IQD, RUB, AFN, PKR, BRL, KRW, SEK and the Iranian
-  Toman/Rial. Add your own with `Currency(...)`.
-- Amount in words in **English or Persian**, with the right minor units
-  (cents, pence, fils, kuruş...) and plurals (`one penny`, `two pence`).
-- Currency picker (bottom sheet with search) inside the field.
-- Real decimals per currency: 2 for USD, 0 for JPY and Toman, 3 for KWD.
-- Money is stored as whole **minor units** – no floating-point errors.
-- Thousands separators, optional Persian digits, caret stays on the digit
-  you were editing. Accepts Latin, Persian and Arabic-Indic digits.
-- **Persian digits on screen, Latin digits to the API**: `controller.apiValue`,
-  `Money.toApiString()` and digit formatters for any text field.
-- Quick-add chips, required / min / max validation, bring your own live
-  exchange rates, fully translatable messages.
-- Pure-Dart `NumberToWords`, `Money` and `AmountFormat` you can use anywhere.
+| | |
+| --- | --- |
+| **23 currencies** | USD, EUR, GBP, AED, TRY, CAD, AUD, CHF, JPY, CNY, INR, SAR, QAR, KWD, IQD, RUB, AFN, PKR, BRL, KRW, SEK and Iranian Toman/Rial. Add your own with `Currency(...)`. |
+| **Words in 2 languages** | English or Persian, with the right minor units (cents, pence, fils, kuruş...) and plurals (`one penny`, `two pence`). |
+| **Currency picker** | Bottom sheet with search, built into the field. |
+| **Real decimals** | 2 for USD, 0 for JPY and Toman, 3 for KWD. |
+| **Smart typing** | Thousands separators, caret stays on the digit you edit, accepts Latin, Persian and Arabic-Indic digits. |
+| **Latin to the API** | `controller.apiValue`, `Money.toApiString()` and digit formatters for any text field. |
+| **Validation** | required / min / max, `MoneyValidators`, quick-add chips, translatable messages. |
+| **Pure Dart core** | `Money`, `NumberToWords` and `AmountFormat` work anywhere: receipts, PDFs, SMS. |
 
-## Install
+## Gallery
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/english_usd.png" width="260"><br><sub>English / USD</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/persian_toman.png" width="260"><br><sub>Persian / Toman</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pound_pence.png" width="260"><br><sub>GBP with pence</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
+  </tr>
+</table>
+
+## Quick start
+
+### Install
 
 ```yaml
 dependencies:
-  amountly: ^1.0.0
+  amountly: ^1.0.1
 ```
 
-## Usage
+### Usage
 
 ```dart
 import 'package:amountly/amountly.dart';
@@ -231,6 +240,12 @@ MoneyWordsField(
 - The example app bundles the Vazirmatn font (SIL OFL 1.1). Use a good
   Persian font in your own app, too.
 
+## Contributing
+
+Issues and pull requests are welcome: [open an issue](https://github.com/Sureiamdiamond/amountly/issues).
+If Amountly saves you time, a ⭐ on [GitHub](https://github.com/Sureiamdiamond/amountly) or a 👍 on
+[pub.dev](https://pub.dev/packages/amountly) helps other developers find it.
+
 ## License
 
-MIT.
+MIT © Seyed Parsa Banitaba

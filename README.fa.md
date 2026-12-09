@@ -1,11 +1,32 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/icon/icon-512.png" alt="Amountly" width="120">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/banner.png" alt="Amountly: Money, in words" width="100%">
 </p>
 
-<h1 align="center">Amountly</h1>
-<p align="center"><i>ورودی مبلغ که مبلغ رو به حروف می‌نویسه.</i></p>
+<p align="center">
+  <a href="https://pub.dev/packages/amountly"><img src="https://img.shields.io/pub/v/amountly?logo=dart&color=0175C2" alt="pub version"></a>
+  <a href="https://pub.dev/packages/amountly/score"><img src="https://img.shields.io/pub/points/amountly?logo=dart&color=0175C2" alt="pub points"></a>
+  <a href="https://pub.dev/packages/amountly"><img src="https://img.shields.io/pub/likes/amountly?logo=dart&color=0175C2" alt="likes"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/stargazers"><img src="https://img.shields.io/github/stars/Sureiamdiamond/amountly?style=flat&logo=github" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
+</p>
 
-[English](README.md)
+<p align="center">
+  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ دموی زنده</b></a> &nbsp;·&nbsp;
+  <a href="https://pub.dev/documentation/amountly/latest/">مستندات API</a> &nbsp;·&nbsp;
+  <a href="README.md">English</a>
+</p>
+
+---
+
+<div dir="rtl">
+
+**Amountly** یه ورودی مبلغ برای فلاتره که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
+کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
+کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
+
+</div>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="مبلغ تومان به حروف فارسی" width="330">
@@ -13,13 +34,15 @@
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
 </p>
 
-<p align="center">
-  <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ دموی زنده (توی مرورگر اجرا می‌شه)</b></a>
-</p>
+## چرا Amountly
 
-ورودی مبلغ که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
-کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
-کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
+<table>
+  <tr>
+    <td width="33%" valign="top" dir="rtl"><b>🛡 اشتباه تایپی کمتر</b><br>مبلغ به حروف درست زیر عدده؛ همون اطمینانی که روی چک می‌گیری.</td>
+    <td width="33%" valign="top" dir="rtl"><b>🔢 بدون خطای اعشار</b><br>مبلغ به‌صورت عدد صحیح (کوچک‌ترین واحد) نگه داشته می‌شه و جمع‌ها همیشه دقیقن.</td>
+    <td width="33%" valign="top" dir="rtl"><b>🌍 فارسی‌محور</b><br>حروف و ارقام فارسی روی صفحه، ارقام لاتین برای API.</td>
+  </tr>
+</table>
 
 ## تصاویر
 
@@ -27,10 +50,12 @@
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/persian_toman.png" width="260"><br><sub>فارسی / تومان</sub></td>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/english_usd.png" width="260"><br><sub>انگلیسی / دلار</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_payload.png" width="260"><br><sub>ارقام فارسی، API لاتین</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.png" width="260"><br><sub>اعتبارسنجی حداقل و حداکثر</sub></td>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>انتخاب ارز با جستجو</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pound_pence.png" width="260"><br><sub>پوند و پنس</sub></td>
   </tr>
 </table>
 
@@ -55,7 +80,7 @@
 
 ```yaml
 dependencies:
-  amountly: ^1.0.0
+  amountly: ^1.0.1
 ```
 
 ## استفاده
@@ -184,4 +209,4 @@ MoneyWordsField(
 
 ## مجوز
 
-MIT.
+MIT © سید پارسا بنی‌طبا
