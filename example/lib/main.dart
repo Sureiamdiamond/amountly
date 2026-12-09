@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_words_field/money_words_field.dart';
+import 'package:amountly/amountly.dart';
 
 void main() => runApp(const DemoApp());
 
@@ -9,7 +9,7 @@ class DemoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'money_words_field',
+      title: 'Amountly',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
