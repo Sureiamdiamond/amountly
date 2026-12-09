@@ -196,11 +196,12 @@ void main() {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
+                    textDirection: TextDirection.ltr,
                     'POST /transfer\n'
                     '${const JsonEncoder.withIndent('  ').convert(controller.toJson())}',
                     style: const TextStyle(
                       color: Color(0xFF9BE39B),
-                      fontFamily: 'Courier',
+                      fontFamily: 'Vazirmatn',
                       fontSize: 13,
                       height: 1.4,
                     ),
