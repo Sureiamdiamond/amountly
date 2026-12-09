@@ -1,5 +1,5 @@
-name: money_words_field_example
-description: Demo app for the money_words_field package.
+name: amountly_example
+description: Demo app for the Amountly package.
 publish_to: none
 version: 1.0.0
 
@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  money_words_field:
+  amountly:
     path: ../
 
 dev_dependencies:
