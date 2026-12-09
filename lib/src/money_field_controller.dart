@@ -1,0 +1,92 @@
+import 'package:flutter/foundation.dart';
+
+import 'currency.dart';
+import 'money.dart';
+
+/// Holds the amount and the currency of a [MoneyWordsField].
+///
+/// The amount is kept in **minor units** (cents, fils...), so there are no
+/// floating-point errors.
+///
+/// ```dart
+/// final controller = MoneyFieldController(currency: Currency.usd);
+/// controller.money = Currency.usd.of(12.34);
+/// controller.minor;   // 1234
+/// controller.money;   // Money(1234, USD)
+/// ```
+class MoneyFieldController extends ChangeNotifier {
+  /// Creates a controller. Give an initial [value], or just a [currency].
+  ///
+  /// [exchangeRate] is used when the user switches currency; see
+  /// [convertMinor] for what happens without it.
+  MoneyFieldController({Money? value, Currency? currency, this.exchangeRate})
+    : assert(
+        value == null || currency == null || value.currency == currency,
+        'value and currency must agree',
+      ),
+      assert(value == null || value.minor >= 0, 'value must not be negative'),
+      _currency = value?.currency ?? currency ?? Currency.usd,
+      _minor = value?.minor;
+
+  /// Supplies live rates for currency switches and min/max limits.
+  ExchangeRate? exchangeRate;
+
+  int? _minor;
+  Currency _currency;
+
+  /// The amount in minor units, or `null` when the field is empty.
+  int? get minor => _minor;
+  set minor(int? newValue) {
+    assert(newValue == null || newValue >= 0, 'value must not be negative');
+    if (newValue == _minor) return;
+    _minor = newValue;
+    notifyListeners();
+  }
+
+  /// The selected currency.
+  Currency get currency => _currency;
+
+  /// Switches the currency and converts the amount (see [convertMinor]).
+  set currency(Currency newCurrency) {
+    if (newCurrency == _currency) return;
+    final current = _minor;
+    if (current != null) {
+      _minor = convertMinor(
+        current,
+        _currency,
+        newCurrency,
+        rate: exchangeRate,
+      );
+    }
+    _currency = newCurrency;
+    notifyListeners();
+  }
+
+  /// The amount as [Money], or `null` when empty.
+  Money? get money {
+    final m = _minor;
+    return m == null ? null : Money(m, _currency);
+  }
+
+  /// Sets the amount and the currency together, without converting.
+  set money(Money? value) {
+    assert(value == null || value.minor >= 0, 'value must not be negative');
+    final newCurrency = value?.currency ?? _currency;
+    if (value?.minor == _minor && newCurrency == _currency) return;
+    _minor = value?.minor;
+    _currency = newCurrency;
+    notifyListeners();
+  }
+
+  /// Adds [minorAmount] to the value (starting from 0 if empty).
+  ///
+  /// If [maxMinor] is given the result is clamped to it.
+  void add(int minorAmount, {int? maxMinor}) {
+    var next = (_minor ?? 0) + minorAmount;
+    if (maxMinor != null && next > maxMinor) next = maxMinor;
+    minor = next;
+  }
+
+  /// Empties the field.
+  void clear() => minor = null;
+}
