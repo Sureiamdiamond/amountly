@@ -68,6 +68,17 @@ class MoneyFieldController extends ChangeNotifier {
     return m == null ? null : Money(m, _currency);
   }
 
+  /// The amount as plain text for an API call: Latin digits, `.` decimal point,
+  /// no separators (`"1250000"`, `"12.34"`). `null` when the field is empty.
+  ///
+  /// The field may show Persian digits and thousands separators; this value
+  /// never does. See [Money.toApiString].
+  String? get apiValue => money?.toApiString();
+
+  /// The amount as a JSON-friendly map with Latin digits, or `null` when
+  /// empty. See [Money.toJson].
+  Map<String, Object>? toJson() => money?.toJson();
+
   /// Sets the amount and the currency together, without converting.
   set money(Money? value) {
     assert(value == null || value.minor >= 0, 'value must not be negative');
