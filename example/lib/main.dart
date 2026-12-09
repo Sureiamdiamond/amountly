@@ -1,11 +1,20 @@
 // ignore_for_file: deprecated_member_use
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:amountly/amountly.dart';
 
+const _green = Color(0xFF14804A);
+const _deepGreen = Color(0xFF0B4A2C);
+const _amber = Color(0xFFF5B800);
+const _paper = Color(0xFFF1F7F3);
+
 void main() => runApp(const DemoApp());
 
+/// The live demo: every feature of Amountly on one mobile-sized page.
 class DemoApp extends StatelessWidget {
+  /// Creates the demo app.
   const DemoApp({super.key});
 
   @override
@@ -16,14 +25,17 @@ class DemoApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Vazirmatn',
-        colorSchemeSeed: const Color(0xFF1B6EF3),
+        colorSchemeSeed: _green,
+        scaffoldBackgroundColor: _paper,
       ),
       home: const DemoPage(),
     );
   }
 }
 
+/// The single demo page.
 class DemoPage extends StatefulWidget {
+  /// Creates the page.
   const DemoPage({super.key});
 
   @override
@@ -31,9 +43,568 @@ class DemoPage extends StatefulWidget {
 }
 
 class _DemoPageState extends State<DemoPage> {
+  WordsLanguage _lang = WordsLanguage.en;
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = _lang == WordsLanguage.fa;
+    String t(String en, String faText) => fa ? faText : en;
+
+    return Directionality(
+      textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFDDEFE4), _paper],
+            ),
+          ),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  _Hero(
+                    lang: _lang,
+                    onLang: (l) => setState(() => _lang = l),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Section(
+                          icon: Icons.keyboard_alt_outlined,
+                          title: t('Type, see it spelled out',
+                              'تایپ کن، به حروف ببین'),
+                          subtitle: t(
+                            'The amount is written in words under the number, '
+                                'with quick-add chips and a currency picker.',
+                            'مبلغ زیر عدد به حروف نوشته می‌شود؛ با چیپ‌های '
+                                'افزودن سریع و انتخاب ارز.',
+                          ),
+                          code: "MoneyWordsField(\n"
+                              "  language: WordsLanguage.en,\n"
+                              "  onChanged: (money) => print(money),\n"
+                              ")",
+                          child: _BasicDemo(lang: _lang),
+                        ),
+                        _Section(
+                          icon: Icons.translate,
+                          title: t('Persian words & Toman', 'فارسی و تومان'),
+                          subtitle: t(
+                            'Persian words and digits, right-to-left, with '
+                                'Toman and Rial.',
+                            'حروف و ارقام فارسی، راست‌به‌چپ، با تومان و ریال.',
+                          ),
+                          code: "MoneyWordsField(\n"
+                              "  language: WordsLanguage.fa,\n"
+                              "  initialCurrency: Currency.irt,\n"
+                              ")",
+                          child: const _PersianDemo(),
+                        ),
+                        _Section(
+                          icon: Icons.currency_exchange,
+                          title: t('Switch currency, keep it exact',
+                              'تغییر ارز، با تبدیل دقیق'),
+                          subtitle: t(
+                            'Pick another currency and the amount converts '
+                                'with your own rates (demo rates here).',
+                            'ارز را عوض کن و مبلغ با نرخ خودت تبدیل می‌شود '
+                                '(نرخ‌های این‌جا آزمایشی‌اند).',
+                          ),
+                          code: "MoneyWordsField(\n"
+                              "  exchangeRate: (from, to) =>\n"
+                              "      myRates.lookup(from.code, to.code),\n"
+                              ")",
+                          child: _ConvertDemo(lang: _lang),
+                        ),
+                        _Section(
+                          icon: Icons.rule,
+                          title: t('Validation', 'اعتبارسنجی'),
+                          subtitle: t(
+                            'Required, min, max and your own rules. Try 2, '
+                                '12 or 99999.',
+                            'اجباری، حداقل، حداکثر و قانون‌های خودت. '
+                                '۲ و ۱۲ و ۹۹۹۹۹ را امتحان کن.',
+                          ),
+                          code: "MoneyWordsField(\n"
+                              "  isRequired: true,\n"
+                              "  min: Currency.usd.of(10),\n"
+                              "  max: Currency.usd.of(5000),\n"
+                              "  validator: MoneyValidators.multipleOf(\n"
+                              "    500, 'Use a multiple of 5'),\n"
+                              ")",
+                          child: _ValidationDemo(lang: _lang),
+                        ),
+                        _Section(
+                          icon: Icons.api,
+                          title: t('Persian on screen, Latin to the API',
+                              'فارسی روی صفحه، لاتین برای API'),
+                          subtitle: t(
+                            'Backends cannot parse Persian digits. The '
+                                'controller always gives clean Latin values.',
+                            'بک‌اند ارقام فارسی را نمی‌خواند. کنترلر همیشه '
+                                'مقدار لاتین تمیز می‌دهد.',
+                          ),
+                          code: "controller.apiValue;  // \"1250000\"\n"
+                              "controller.toJson();\n"
+                              "// {amount: 1250000, minor: 1250000,\n"
+                              "//  currency: IRT, decimals: 0}",
+                          child: const _ApiDemo(),
+                        ),
+                        _Section(
+                          icon: Icons.all_inclusive,
+                          title: t('Huge amounts stay exact',
+                              'مبلغ‌های خیلی بزرگ هم دقیق می‌مانند'),
+                          subtitle: t(
+                            'maxDigits defaults to 12; raise it up to 36. '
+                                'Amounts are BigInt inside, so web and mobile '
+                                'agree.',
+                            'پیش‌فرض maxDigits برابر ۱۲ است؛ تا ۳۶ بالا ببر. '
+                                'مبلغ داخل پکیج BigInt است، پس وب و موبایل '
+                                'یکی‌اند.',
+                          ),
+                          code: "MoneyWordsField(maxDigits: 20)\n"
+                              "controller.minorBig; // BigInt, exact",
+                          child: _BigDemo(lang: _lang),
+                        ),
+                        _Section(
+                          icon: Icons.pin_outlined,
+                          title: t('Use it without the widget',
+                              'بدون ویجت هم کار می‌کند'),
+                          subtitle: t(
+                            'Digit formatters for any TextField, and Money '
+                                'math + words for receipts, PDFs and SMS.',
+                            'فرمتر ارقام برای هر TextField، و حساب و حروف '
+                                'Money برای رسید و PDF و پیامک.',
+                          ),
+                          code: "TextField(inputFormatters: const [\n"
+                              "  PersianDigitsInputFormatter()]);\n"
+                              "phone.latinText;  // \"0912...\"\n"
+                              "(Money(1050, usd) + Money(250, usd))\n"
+                              "  .toWords();",
+                          child: _PlainDemo(lang: _lang),
+                        ),
+                        _Section(
+                          icon: Icons.account_balance,
+                          title:
+                              t('Pounds, pence & British "and"', 'پوند و پنس'),
+                          subtitle: t(
+                            'Real minor units and plurals: one penny, two '
+                                'pence.',
+                            'واحدهای کوچک و جمع واقعی: یک پنی، دو پنس.',
+                          ),
+                          code: "MoneyWordsField(\n"
+                              "  initialCurrency: Currency.gbp,\n"
+                              "  britishAnd: true,\n"
+                              ")",
+                          child: const _BritishDemo(),
+                        ),
+                        const SizedBox(height: 8),
+                        _Footer(lang: _lang),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------- chrome
+
+class _Hero extends StatelessWidget {
+  const _Hero({required this.lang, required this.onLang});
+
+  final WordsLanguage lang;
+  final ValueChanged<WordsLanguage> onLang;
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = lang == WordsLanguage.fa;
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        MediaQuery.of(context).padding.top + 20,
+        20,
+        24,
+      ),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [_green, _deepGreen],
+        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: const Text(
+                  '123',
+                  style: TextStyle(
+                    color: _green,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Text(
+                  'Amountly',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            fa ? 'مبلغ، به حروف.' : 'Money, in words.',
+            style: const TextStyle(
+              color: _amber,
+              fontSize: 22,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            fa
+                ? 'یک ورودی مبلغ برای فلاتر که هنگام تایپ، مبلغ را به حروف '
+                    'می‌نویسد. همهٔ قابلیت‌ها را همین‌جا امتحان کن.'
+                : 'A Flutter money input that spells the amount as you type. '
+                    'Try every feature right here.',
+            style: const TextStyle(color: Colors.white, height: 1.5),
+          ),
+          const SizedBox(height: 16),
+          SegmentedButton<WordsLanguage>(
+            style: SegmentedButton.styleFrom(
+              backgroundColor: const Color(0x22FFFFFF),
+              foregroundColor: Colors.white,
+              selectedBackgroundColor: Colors.white,
+              selectedForegroundColor: _deepGreen,
+            ),
+            segments: const [
+              ButtonSegment(value: WordsLanguage.en, label: Text('English')),
+              ButtonSegment(value: WordsLanguage.fa, label: Text('فارسی')),
+            ],
+            selected: {lang},
+            onSelectionChanged: (s) => onLang(s.first),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.child,
+    required this.code,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String code;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFE2F3E9),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: _green, size: 20),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: _deepGreen,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.5,
+              color: Color(0xFF55635B),
+            ),
+          ),
+          const SizedBox(height: 14),
+          child,
+          const SizedBox(height: 8),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Theme(
+              data:
+                  Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                dense: true,
+                title: const Text(
+                  '</> Code',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: _green,
+                  ),
+                ),
+                children: [
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF14211A),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: SelectableText(
+                      code,
+                      style: const TextStyle(
+                        color: Color(0xFF9BE39B),
+                        fontSize: 12,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Footer extends StatelessWidget {
+  const _Footer({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = lang == WordsLanguage.fa;
+    return Column(
+      children: [
+        Text(
+          fa ? 'ساخته‌شده با Amountly' : 'Built with Amountly',
+          style: const TextStyle(
+            color: _deepGreen,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        const SizedBox(height: 6),
+        const Directionality(
+          textDirection: TextDirection.ltr,
+          child: SelectableText(
+            'pub.dev/packages/amountly\n'
+            'github.com/Sureiamdiamond/amountly',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Color(0xFF55635B), fontSize: 12),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ----------------------------------------------------------------- demos
+
+class _BasicDemo extends StatefulWidget {
+  const _BasicDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_BasicDemo> createState() => _BasicDemoState();
+}
+
+class _BasicDemoState extends State<_BasicDemo> {
+  final _controller = MoneyFieldController(
+    value: const Money(125050, Currency.usd),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MoneyWordsField(controller: _controller, language: widget.lang);
+  }
+}
+
+class _PersianDemo extends StatefulWidget {
+  const _PersianDemo();
+
+  @override
+  State<_PersianDemo> createState() => _PersianDemoState();
+}
+
+class _PersianDemoState extends State<_PersianDemo> {
+  final _controller = MoneyFieldController(
+    value: const Money(2350000, Currency.irt),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: MoneyWordsField(
+        controller: _controller,
+        language: WordsLanguage.fa,
+      ),
+    );
+  }
+}
+
+// Demo exchange rates, expressed in US dollars per unit. Not live.
+const _perUsd = <String, double>{
+  'USD': 1,
+  'EUR': 1.09,
+  'GBP': 1.27,
+  'AED': 0.272,
+  'TRY': 0.029,
+  'JPY': 0.0067,
+};
+
+double? _demoRate(Currency from, Currency to) {
+  final a = _perUsd[from.code];
+  final b = _perUsd[to.code];
+  if (a == null || b == null) return null;
+  return a / b;
+}
+
+class _ConvertDemo extends StatefulWidget {
+  const _ConvertDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_ConvertDemo> createState() => _ConvertDemoState();
+}
+
+class _ConvertDemoState extends State<_ConvertDemo> {
+  final _controller = MoneyFieldController(
+    value: const Money(100000, Currency.usd),
+    exchangeRate: _demoRate,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MoneyWordsField(
+          controller: _controller,
+          language: widget.lang,
+          currencies: const [
+            Currency.usd,
+            Currency.eur,
+            Currency.gbp,
+            Currency.aed,
+            Currency.tryLira,
+            Currency.jpy,
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          fa
+              ? 'تغییر ارز با بالای فیلد، مبلغ را با نرخ آزمایشی تبدیل می‌کند.'
+              : 'Change the currency in the field: the amount converts at '
+                  'demo rates.',
+          style: const TextStyle(fontSize: 12, color: Color(0xFF55635B)),
+        ),
+      ],
+    );
+  }
+}
+
+class _ValidationDemo extends StatefulWidget {
+  const _ValidationDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_ValidationDemo> createState() => _ValidationDemoState();
+}
+
+class _ValidationDemoState extends State<_ValidationDemo> {
   final _formKey = GlobalKey<FormState>();
   final _controller = MoneyFieldController(currency: Currency.usd);
-  WordsLanguage _language = WordsLanguage.en;
   String? _result;
 
   @override
@@ -42,66 +613,268 @@ class _DemoPageState extends State<DemoPage> {
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
-    final money = _controller.money!;
-    setState(() {
-      _result = '$money\n${money.toWords(language: _language)}\n'
-          'API: ${money.toApiString()} ${money.currency.code}';
-    });
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    return Form(
+      key: _formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MoneyWordsField(
+            controller: _controller,
+            language: widget.lang,
+            currencies: const [Currency.usd],
+            isRequired: true,
+            min: Currency.usd.of(10),
+            max: Currency.usd.of(5000),
+            validator: MoneyValidators.multipleOf(
+              500,
+              fa ? 'مضرب ۵ دلار وارد کن' : 'Use a multiple of 5',
+            ),
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () {
+              final ok = _formKey.currentState!.validate();
+              setState(
+                () => _result = ok
+                    ? '✓ ${_controller.money}'
+                    : (fa ? 'مبلغ معتبر نیست' : 'Not valid yet'),
+              );
+            },
+            child: Text(fa ? 'بررسی' : 'Validate'),
+          ),
+          if (_result != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _result!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: _green,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ApiDemo extends StatefulWidget {
+  const _ApiDemo();
+
+  @override
+  State<_ApiDemo> createState() => _ApiDemoState();
+}
+
+class _ApiDemoState extends State<_ApiDemo> {
+  final _controller = MoneyFieldController(
+    value: const Money(1250000, Currency.irt),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final fa = _language == WordsLanguage.fa;
-    return Directionality(
-      textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
-      child: Scaffold(
-        appBar: AppBar(title: Text(fa ? 'انتقال وجه' : 'Send money')),
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(16),
+    return Column(
+      children: [
+        Directionality(
+          textDirection: TextDirection.rtl,
+          child: MoneyWordsField(
+            controller: _controller,
+            language: WordsLanguage.fa,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: ListenableBuilder(
+            listenable: _controller,
+            builder: (context, _) => Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFF14211A),
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                'POST /transfer\n'
+                '${const JsonEncoder.withIndent('  ').convert(_controller.toJson() ?? {})}',
+                style: const TextStyle(
+                  color: Color(0xFF9BE39B),
+                  fontSize: 12.5,
+                  height: 1.45,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BigDemo extends StatefulWidget {
+  const _BigDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_BigDemo> createState() => _BigDemoState();
+}
+
+class _BigDemoState extends State<_BigDemo> {
+  final _controller = MoneyFieldController(
+    value: Money.fromBigInt(
+      BigInt.parse('1234567890123456789012'),
+      Currency.usd,
+    ),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MoneyWordsField(
+          controller: _controller,
+          language: widget.lang,
+          currencies: const [Currency.usd, Currency.irt],
+          maxDigits: 20,
+          quickAmounts: const [],
+        ),
+        const SizedBox(height: 8),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: ListenableBuilder(
+            listenable: _controller,
+            builder: (context, _) => Text(
+              'minorBig = ${_controller.minorBig ?? '-'}',
+              style: const TextStyle(fontSize: 12, color: Color(0xFF55635B)),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _PlainDemo extends StatefulWidget {
+  const _PlainDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_PlainDemo> createState() => _PlainDemoState();
+}
+
+class _PlainDemoState extends State<_PlainDemo> {
+  final _phone = TextEditingController(text: '۰۹۱۲۳۴۵۶۷۸۹');
+
+  @override
+  void dispose() {
+    _phone.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    final a = const Money(1050, Currency.usd);
+    final b = const Money(250, Currency.usd);
+    final total = a + b;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _phone,
+          keyboardType: TextInputType.number,
+          inputFormatters: const [PersianDigitsInputFormatter()],
+          decoration: InputDecoration(
+            labelText: fa ? 'شمارهٔ موبایل' : 'Phone number',
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 6),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Text(
+            'latinText = "${_phone.latinText}"',
+            style: const TextStyle(fontSize: 12, color: Color(0xFF55635B)),
+          ),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF1F7F3),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SegmentedButton<WordsLanguage>(
-                segments: const [
-                  ButtonSegment(
-                    value: WordsLanguage.en,
-                    label: Text('English'),
-                  ),
-                  ButtonSegment(value: WordsLanguage.fa, label: Text('فارسی')),
-                ],
-                selected: {_language},
-                onSelectionChanged: (s) => setState(() => _language = s.first),
-              ),
-              const SizedBox(height: 24),
-              Form(
-                key: _formKey,
-                child: MoneyWordsField(
-                  controller: _controller,
-                  language: _language,
-                  isRequired: true,
-                  min: Currency.usd.of(1),
-                  max: Currency.usd.of(100000),
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  '$a + $b = $total',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: _submit,
-                child: Text(fa ? 'تأیید' : 'Confirm'),
+              const SizedBox(height: 4),
+              Text(
+                total.toWords(language: widget.lang),
+                style: const TextStyle(color: _deepGreen),
               ),
-              if (_result != null) ...[
-                const SizedBox(height: 16),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Text(_result!),
-                  ),
-                ),
-              ],
             ],
           ),
         ),
+      ],
+    );
+  }
+}
+
+class _BritishDemo extends StatefulWidget {
+  const _BritishDemo();
+
+  @override
+  State<_BritishDemo> createState() => _BritishDemoState();
+}
+
+class _BritishDemoState extends State<_BritishDemo> {
+  final _controller = MoneyFieldController(
+    value: const Money(20002, Currency.gbp),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: MoneyWordsField(
+        controller: _controller,
+        language: WordsLanguage.en,
+        britishAnd: true,
+        currencies: const [Currency.gbp],
       ),
     );
   }
