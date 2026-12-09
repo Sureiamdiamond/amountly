@@ -1,3 +1,8 @@
+## 1.0.1
+
+- New package page: banner, badges, feature table and gallery in the README
+  (English and Persian). No code changes.
+
 ## 1.0.0
 
 Amountly is the new name of `money_words_field` (pub.dev packages cannot be
