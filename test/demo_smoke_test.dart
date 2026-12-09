@@ -22,5 +22,10 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+
+    // Wide screen: the cards sit side by side in a grid.
+    tester.view.physicalSize = const Size(3900, 3000);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }
