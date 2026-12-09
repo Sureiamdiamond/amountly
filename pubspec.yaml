@@ -1,0 +1,28 @@
+name: money_words_field
+description: >-
+  A money input that spells the amount out as you type, in Persian or English.
+  Currency picker (USD, EUR, GBP, AED, Toman and more), decimals, quick-add
+  chips and min/max validation.
+version: 0.1.0
+# TODO before publishing: replace with your real repository URL.
+repository: https://github.com/Sureiamdiamond/money_words_field
+issue_tracker: https://github.com/Sureiamdiamond/money_words_field/issues
+topics:
+  - currency
+  - money
+  - input
+  - persian
+  - widget
+
+environment:
+  sdk: ^3.3.0
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
