@@ -1,5 +1,7 @@
 import 'amount_format.dart';
 import 'currency.dart';
+import 'number_to_words.dart';
+import 'words_language.dart';
 
 /// An amount of money: a whole number of minor units plus a [Currency].
 ///
@@ -9,7 +11,7 @@ import 'currency.dart';
 /// const Money(1234, Currency.usd);          // $12.34
 /// Money.fromMajor(12.34, Currency.usd);     // the same
 /// ```
-class Money {
+class Money implements Comparable<Money> {
   /// Creates money from [minor] units (cents, fils...).
   const Money(this.minor, this.currency);
 
@@ -18,6 +20,80 @@ class Money {
   /// The value is rounded to the currency's decimals.
   factory Money.fromMajor(num amount, Currency currency) =>
       Money((amount * currency.minorFactor).round(), currency);
+
+  /// Zero in [currency].
+  factory Money.zero(Currency currency) => Money(0, currency);
+
+  /// `true` when the amount is zero.
+  bool get isZero => minor == 0;
+
+  /// `true` when the amount is below zero.
+  bool get isNegative => minor < 0;
+
+  /// The absolute value.
+  Money abs() => Money(minor.abs(), currency);
+
+  /// Spells the amount out, e.g. `twelve dollars and thirty-four cents`.
+  ///
+  /// Shortcut for [NumberToWords.money]; handy outside the widget (receipts,
+  /// PDFs, SMS).
+  String toWords({
+    WordsLanguage language = WordsLanguage.fa,
+    bool omitOneBeforeThousand = true,
+    bool britishAnd = false,
+  }) =>
+      NumberToWords.money(
+        this,
+        language: language,
+        omitOneBeforeThousand: omitOneBeforeThousand,
+        britishAnd: britishAnd,
+      );
+
+  void _sameCurrency(Money other) {
+    if (other.currency != currency) {
+      throw ArgumentError(
+        'Currencies differ: ${currency.code} and ${other.currency.code}. '
+        'Use convertTo first.',
+      );
+    }
+  }
+
+  /// Adds [other]. Both must be in the same currency.
+  Money operator +(Money other) {
+    _sameCurrency(other);
+    return Money(minor + other.minor, currency);
+  }
+
+  /// Subtracts [other]. Both must be in the same currency.
+  Money operator -(Money other) {
+    _sameCurrency(other);
+    return Money(minor - other.minor, currency);
+  }
+
+  /// Multiplies by a whole [factor].
+  Money operator *(int factor) => Money(minor * factor, currency);
+
+  /// The negated amount.
+  Money operator -() => Money(-minor, currency);
+
+  /// Whether this is smaller than [other] (same currency).
+  bool operator <(Money other) => compareTo(other) < 0;
+
+  /// Whether this is smaller than or equal to [other] (same currency).
+  bool operator <=(Money other) => compareTo(other) <= 0;
+
+  /// Whether this is larger than [other] (same currency).
+  bool operator >(Money other) => compareTo(other) > 0;
+
+  /// Whether this is larger than or equal to [other] (same currency).
+  bool operator >=(Money other) => compareTo(other) >= 0;
+
+  /// Compares with [other]; throws [ArgumentError] across currencies.
+  @override
+  int compareTo(Money other) {
+    _sameCurrency(other);
+    return minor.compareTo(other.minor);
+  }
 
   /// Minor units (cents, fils...). 12.34 USD → `1234`.
   final int minor;

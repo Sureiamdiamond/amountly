@@ -299,8 +299,9 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
     _refreshText(force: currencyChanged);
 
     if (currencyChanged) widget.onCurrencyChanged?.call(_controller.currency);
-    if (currencyChanged || valueChanged)
+    if (currencyChanged || valueChanged) {
       widget.onChanged?.call(_controller.money);
+    }
     if (mounted) setState(() {});
   }
 
@@ -331,14 +332,16 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
     final min = widget.min;
     if (min != null) {
       final lim = _limitInCurrent(min);
-      if (lim != null && money.minor < lim)
+      if (lim != null && money.minor < lim) {
         return _messages.min(_describe(lim));
+      }
     }
     final max = widget.max;
     if (max != null) {
       final lim = _limitInCurrent(max);
-      if (lim != null && money.minor > lim)
+      if (lim != null && money.minor > lim) {
         return _messages.max(_describe(lim));
+      }
     }
     return widget.validator?.call(money);
   }
