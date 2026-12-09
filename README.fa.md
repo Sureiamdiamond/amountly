@@ -2,13 +2,30 @@
 
 [English](README.md)
 
-ورودی مبلغ که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_fa.gif" alt="مبلغ تومان به حروف فارسی" width="330">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
+</p>
 
-```
-$ 1,234.5          ▾
-one thousand two hundred thirty-four dollars and fifty cents
-[+10] [+50] [+100]
-```
+ورودی مبلغ که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
+کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
+کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
+
+## تصاویر
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/persian_toman.png" width="260"><br><sub>فارسی / تومان</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/english_usd.png" width="260"><br><sub>انگلیسی / دلار</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/validation.png" width="260"><br><sub>اعتبارسنجی حداقل و حداکثر</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>انتخاب ارز با جستجو</sub></td>
+  </tr>
+</table>
+
+## ویژگی‌ها
 
 - ۲۳ ارز آماده: دلار، یورو، پوند، درهم، لیر، دلار کانادا و استرالیا، فرانک، ین،
   یوان، روپیه، ریال سعودی و قطر، دینار کویت و عراق، روبل، افغانی، رئال، وون،
@@ -22,6 +39,13 @@ one thousand two hundred thirty-four dollars and fifty cents
 - چیپ‌های افزودن سریع، اعتبارسنجی اجباری و حداقل و حداکثر، نرخ تبدیل زنده‌ی
   خودت و پیام‌های قابل ترجمه.
 - توابع خالص دارت `NumberToWords` و `Money` و `AmountFormat` برای استفاده‌ی مستقل.
+
+## نصب
+
+```yaml
+dependencies:
+  money_words_field: ^0.1.0
+```
 
 ## استفاده
 

@@ -1,8 +1,7 @@
 name: money_words_field
 description: >-
-  A money input that spells the amount out as you type, in Persian or English.
-  Currency picker (USD, EUR, GBP, AED, Toman and more), decimals, quick-add
-  chips and min/max validation.
+  Money input that spells the amount in words as you type (English and Persian).
+  23 currencies, currency picker, decimals and min/max validation.
 version: 0.1.0
 repository: https://github.com/Sureiamdiamond/money_words_field
 issue_tracker: https://github.com/Sureiamdiamond/money_words_field/issues
@@ -12,6 +11,16 @@ topics:
   - input
   - persian
   - widget
+
+screenshots:
+  - description: Typing an amount and watching it spelled out in English.
+    path: doc/screenshots/typing_en.gif
+  - description: Persian Toman amount spelled out in Persian words.
+    path: doc/screenshots/typing_fa.gif
+  - description: USD field with quick-add chips.
+    path: doc/screenshots/english_usd.png
+  - description: Currency picker with search.
+    path: doc/screenshots/currency_picker.png
 
 environment:
   sdk: ^3.3.0
