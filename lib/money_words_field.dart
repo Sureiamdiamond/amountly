@@ -5,6 +5,8 @@ library;
 export 'src/amount_format.dart';
 export 'src/amount_input_formatter.dart';
 export 'src/currency.dart';
+export 'src/digit_input_formatters.dart';
+export 'src/digits.dart';
 export 'src/money.dart';
 export 'src/money_field_controller.dart';
 export 'src/money_field_messages.dart';
