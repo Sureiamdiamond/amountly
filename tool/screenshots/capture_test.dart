@@ -9,8 +9,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_words_field/money_words_field.dart';
 
-const _bg = Color(0xFFF2F5FB);
-
 Future<void> _loadFonts() async {
   final loader = FontLoader('Vazirmatn');
   for (final name in ['Regular', 'Bold']) {
@@ -20,6 +18,22 @@ Future<void> _loadFonts() async {
         .addFont(Future.value(ByteData.view(Uint8List.fromList(bytes).buffer)));
   }
   await loader.load();
+
+  final root = Platform.environment['FLUTTER_ROOT'];
+  if (root != null) {
+    final icons = File(
+      '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    );
+    if (icons.existsSync()) {
+      final iconLoader = FontLoader('MaterialIcons')
+        ..addFont(
+          Future.value(
+            ByteData.view(Uint8List.fromList(icons.readAsBytesSync()).buffer),
+          ),
+        );
+      await iconLoader.load();
+    }
+  }
 }
 
 ThemeData get _theme => ThemeData(
@@ -33,7 +47,7 @@ Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
     debugShowCheckedModeBanner: false,
     theme: _theme,
     home: Scaffold(
-      backgroundColor: _bg,
+      backgroundColor: const Color(0xFF5B8DEF),
       body: Directionality(
         textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         child: Align(
@@ -41,25 +55,45 @@ Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
           child: RepaintBoundary(
             key: key,
             child: Container(
-              width: 360,
-              color: _bg,
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (title != null) ...[
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+              width: 400,
+              padding: const EdgeInsets.all(28),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF3B6FE0), Color(0xFF8E5CF0)],
+                ),
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x33000000),
+                      blurRadius: 24,
+                      offset: Offset(0, 10),
                     ),
-                    const SizedBox(height: 16),
                   ],
-                  field,
-                ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (title != null) ...[
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+                    field,
+                  ],
+                ),
               ),
             ),
           ),
@@ -79,7 +113,7 @@ void main() {
   }
 
   testWidgets('english usd', (t) async {
-    size(t, 400, 340);
+    size(t, 400, 420);
     final key = GlobalKey();
     await t.pumpWidget(_card(
       key,
@@ -95,7 +129,7 @@ void main() {
   });
 
   testWidgets('persian toman', (t) async {
-    size(t, 400, 340);
+    size(t, 400, 420);
     final key = GlobalKey();
     await t.pumpWidget(_card(
       key,
@@ -115,7 +149,7 @@ void main() {
   });
 
   testWidgets('pound pence', (t) async {
-    size(t, 400, 340);
+    size(t, 400, 420);
     final key = GlobalKey();
     await t.pumpWidget(_card(
       key,
@@ -135,7 +169,7 @@ void main() {
   });
 
   testWidgets('validation', (t) async {
-    size(t, 400, 340);
+    size(t, 400, 420);
     final key = GlobalKey();
     await t.pumpWidget(_card(
       key,
@@ -180,7 +214,7 @@ void main() {
     bool rtl = false,
     String? title,
   }) async {
-    size(t, 400, 340);
+    size(t, 400, 420);
     final key = GlobalKey();
     await t.pumpWidget(_card(key, field, rtl: rtl, title: title));
     await t.pumpAndSettle();
