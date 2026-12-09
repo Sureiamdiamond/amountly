@@ -37,15 +37,31 @@ void main() {
       expect(en(1000000, british: true), 'one million');
     });
 
-    test('largest supported value', () {
+    test('web-safe int limit and beyond (BigInt)', () {
       expect(
-        en(NumberToWords.maxSupported),
+        en(9007199254740991),
         'nine quadrillion seven trillion one hundred ninety-nine billion '
         'two hundred fifty-four million seven hundred forty thousand '
         'nine hundred ninety-one',
       );
       expect(
-        () => NumberToWords.convert(NumberToWords.maxSupported + 1),
+        NumberToWords.convertBig(
+          BigInt.parse('1000000000000000000000'),
+          language: WordsLanguage.en,
+        ),
+        'one sextillion',
+      );
+    });
+
+    test('largest supported value is 36 digits', () {
+      final max = NumberToWords.maxSupportedBig;
+      expect(max.toString().length, NumberToWords.maxDigits);
+      expect(
+        NumberToWords.convertBig(max, language: WordsLanguage.en),
+        startsWith('nine hundred ninety-nine decillion'),
+      );
+      expect(
+        () => NumberToWords.convertBig(max + BigInt.one),
         throwsRangeError,
       );
     });
