@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:money_words_field/money_words_field.dart';
 
 Widget _app(Widget child) => MaterialApp(
-  home: Scaffold(body: SingleChildScrollView(child: child)),
-);
+      home: Scaffold(body: SingleChildScrollView(child: child)),
+    );
 
 void main() {
   testWidgets('English: typing formats and spells the amount', (tester) async {

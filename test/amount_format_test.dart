@@ -9,12 +9,13 @@ String fmt(
   int decimals = 2,
   bool persian = false,
   bool trim = false,
-}) => AmountFormat.format(
-  v,
-  decimals: decimals,
-  persianDigits: persian,
-  trimZeros: trim,
-);
+}) =>
+    AmountFormat.format(
+      v,
+      decimals: decimals,
+      persianDigits: persian,
+      trimZeros: trim,
+    );
 
 AmountEdit edit(
   String text,
@@ -22,13 +23,14 @@ AmountEdit edit(
   int decimals = 2,
   bool persian = false,
   int max = 12,
-}) => AmountFormat.edit(
-  text,
-  cursor,
-  decimals: decimals,
-  persianDigits: persian,
-  maxDigits: max,
-);
+}) =>
+    AmountFormat.edit(
+      text,
+      cursor,
+      decimals: decimals,
+      persianDigits: persian,
+      maxDigits: max,
+    );
 
 void main() {
   group('parseMinor', () {
