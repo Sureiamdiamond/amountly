@@ -44,7 +44,8 @@ class _DemoPageState extends State<DemoPage> {
     if (!_formKey.currentState!.validate()) return;
     final money = _controller.money!;
     setState(() {
-      _result = '$money\n${money.toWords(language: _language)}';
+      _result = '$money\n${money.toWords(language: _language)}\n'
+          'API: ${money.toApiString()} ${money.currency.code}';
     });
   }
 
