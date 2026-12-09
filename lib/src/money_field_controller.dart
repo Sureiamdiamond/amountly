@@ -24,24 +24,39 @@ class MoneyFieldController extends ChangeNotifier {
           value == null || currency == null || value.currency == currency,
           'value and currency must agree',
         ),
-        assert(value == null || value.minor >= 0, 'value must not be negative'),
+        assert(
+          value == null || !value.isNegative,
+          'value must not be negative',
+        ),
         _currency = value?.currency ?? currency ?? Currency.usd,
-        _minor = value?.minor;
+        _minor = value?.minorBig;
 
   /// Supplies live rates for currency switches and min/max limits.
   ExchangeRate? exchangeRate;
 
-  int? _minor;
+  BigInt? _minor;
   Currency _currency;
 
-  /// The amount in minor units, or `null` when the field is empty.
-  int? get minor => _minor;
-  set minor(int? newValue) {
-    assert(newValue == null || newValue >= 0, 'value must not be negative');
+  /// The amount in minor units as a [BigInt] (exact on every platform and for
+  /// any size), or `null` when the field is empty.
+  BigInt? get minorBig => _minor;
+  set minorBig(BigInt? newValue) {
+    assert(
+      newValue == null || !newValue.isNegative,
+      'value must not be negative',
+    );
     if (newValue == _minor) return;
     _minor = newValue;
     notifyListeners();
   }
+
+  /// The amount in minor units as an `int`, or `null` when the field is empty.
+  ///
+  /// Throws [StateError] if the amount is beyond 2^53 - 1 (an `int` is not
+  /// exact beyond that on the web); read [minorBig] for large amounts.
+  int? get minor => money?.minor;
+  set minor(int? newValue) =>
+      minorBig = newValue == null ? null : BigInt.from(newValue);
 
   /// The selected currency.
   Currency get currency => _currency;
@@ -51,7 +66,7 @@ class MoneyFieldController extends ChangeNotifier {
     if (newCurrency == _currency) return;
     final current = _minor;
     if (current != null) {
-      _minor = convertMinor(
+      _minor = convertMinorBig(
         current,
         _currency,
         newCurrency,
@@ -65,7 +80,7 @@ class MoneyFieldController extends ChangeNotifier {
   /// The amount as [Money], or `null` when empty.
   Money? get money {
     final m = _minor;
-    return m == null ? null : Money(m, _currency);
+    return m == null ? null : Money.fromBigInt(m, _currency);
   }
 
   /// The amount as plain text for an API call: Latin digits, `.` decimal point,
@@ -81,10 +96,13 @@ class MoneyFieldController extends ChangeNotifier {
 
   /// Sets the amount and the currency together, without converting.
   set money(Money? value) {
-    assert(value == null || value.minor >= 0, 'value must not be negative');
+    assert(
+      value == null || !value.isNegative,
+      'value must not be negative',
+    );
     final newCurrency = value?.currency ?? _currency;
-    if (value?.minor == _minor && newCurrency == _currency) return;
-    _minor = value?.minor;
+    if (value?.minorBig == _minor && newCurrency == _currency) return;
+    _minor = value?.minorBig;
     _currency = newCurrency;
     notifyListeners();
   }
@@ -92,10 +110,16 @@ class MoneyFieldController extends ChangeNotifier {
   /// Adds [minorAmount] to the value (starting from 0 if empty).
   ///
   /// If [maxMinor] is given the result is clamped to it.
-  void add(int minorAmount, {int? maxMinor}) {
-    var next = (_minor ?? 0) + minorAmount;
+  void add(int minorAmount, {int? maxMinor}) => addBig(
+        BigInt.from(minorAmount),
+        maxMinor: maxMinor == null ? null : BigInt.from(maxMinor),
+      );
+
+  /// Like [add] but with [BigInt]s, for amounts beyond 2^53 - 1.
+  void addBig(BigInt minorAmount, {BigInt? maxMinor}) {
+    var next = (_minor ?? BigInt.zero) + minorAmount;
     if (maxMinor != null && next > maxMinor) next = maxMinor;
-    minor = next;
+    minorBig = next;
   }
 
   /// Empties the field.

@@ -47,12 +47,15 @@ abstract final class MoneyValidators {
   /// `multipleOf(1000, ...)` on Toman (no decimals) accepts 1,000 / 2,000 ...
   static String? Function(Money?) multipleOf(int step, String message) {
     if (step <= 0) throw ArgumentError.value(step, 'step', 'must be positive');
-    return (value) => value != null && value.minor % step != 0 ? message : null;
+    final stepBig = BigInt.from(step);
+    return (value) => value != null && value.minorBig % stepBig != BigInt.zero
+        ? message
+        : null;
   }
 
   /// Fails when the value is zero or negative.
-  static String? Function(Money?) positive(String message) =>
-      (value) => value != null && value.minor <= 0 ? message : null;
+  static String? Function(Money?) positive(String message) => (value) =>
+      value != null && (value.isZero || value.isNegative) ? message : null;
 
   /// Runs [validators] in order and returns the first message.
   static String? Function(Money?) all(

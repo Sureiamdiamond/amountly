@@ -472,11 +472,31 @@ bool _isIranianPair(Currency a, Currency b) =>
 /// * Toman ⇄ Rial: exact (1 Toman = 10 Rial; Rial → Toman rounds down)
 /// * otherwise: uses [rate]; if no rate is known the **numeric amount is kept**
 ///   (100 USD becomes 100 EUR) and only the decimals are re-scaled.
-int convertMinor(int minor, Currency from, Currency to, {ExchangeRate? rate}) {
+///
+/// Use [convertMinorBig] for amounts beyond 2^53 - 1.
+int convertMinor(int minor, Currency from, Currency to, {ExchangeRate? rate}) =>
+    convertMinorBig(BigInt.from(minor), from, to, rate: rate).toInt();
+
+/// Like [convertMinor] but with [BigInt]s: exact for any size on every
+/// platform. Rates are applied with 15 decimal digits of precision.
+BigInt convertMinorBig(
+  BigInt minor,
+  Currency from,
+  Currency to, {
+  ExchangeRate? rate,
+}) {
   if (from == to) return minor;
-  if (from == Currency.irt && to == Currency.irr) return minor * 10;
-  if (from == Currency.irr && to == Currency.irt) return minor ~/ 10;
+  if (from == Currency.irt && to == Currency.irr) return minor * _ten;
+  if (from == Currency.irr && to == Currency.irt) return minor ~/ _ten;
   final r = rate?.call(from, to) ?? 1.0;
-  final major = minor / from.minorFactor;
-  return (major * r * to.minorFactor).round();
+  final scale = BigInt.from(1000000000000000); // 1e15
+  final scaledRate = BigInt.from((r * 1e15).roundToDouble());
+  final numerator = minor.abs() * scaledRate * BigInt.from(to.minorFactor);
+  final denominator = BigInt.from(from.minorFactor) * scale;
+  // Round half away from zero, like num.round().
+  final rounded =
+      (numerator * BigInt.two + denominator) ~/ (denominator * BigInt.two);
+  return minor.isNegative ? -rounded : rounded;
 }
+
+final BigInt _ten = BigInt.from(10);

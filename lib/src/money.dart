@@ -13,7 +13,23 @@ import 'words_language.dart';
 /// ```
 class Money implements Comparable<Money> {
   /// Creates money from [minor] units (cents, fils...).
-  const Money(this.minor, this.currency);
+  ///
+  /// On the web an `int` is only exact up to 2^53 - 1; for larger amounts use
+  /// [Money.fromBigInt].
+  const Money(int minor, this.currency)
+      : _small = minor,
+        _large = null;
+
+  const Money._(this._small, this._large, this.currency);
+
+  /// Creates money from a [BigInt] number of minor units. No size limit and
+  /// exact on every platform.
+  factory Money.fromBigInt(BigInt minor, Currency currency) {
+    if (minor.abs() <= _safeMax) {
+      return Money(minor.toInt(), currency);
+    }
+    return Money._(0, minor, currency);
+  }
 
   /// Creates money from a major-unit number such as `12.34`.
   ///
@@ -24,14 +40,42 @@ class Money implements Comparable<Money> {
   /// Zero in [currency].
   factory Money.zero(Currency currency) => Money(0, currency);
 
+  /// Largest `int` that every platform, including the web, holds exactly.
+  static final BigInt _safeMax = BigInt.from(9007199254740991);
+
+  // Amounts that fit in a JS-safe int live in _small; bigger ones in _large.
+  final int _small;
+  final BigInt? _large;
+
+  /// The amount in minor units as a [BigInt]: exact on every platform and for
+  /// any size. 12.34 USD → `BigInt.from(1234)`.
+  BigInt get minorBig => _large ?? BigInt.from(_small);
+
+  /// Minor units (cents, fils...) as an `int`. 12.34 USD → `1234`.
+  ///
+  /// Throws [StateError] when the amount is beyond 2^53 - 1, because an `int`
+  /// cannot hold it exactly on the web. Use [minorBig] for such amounts.
+  int get minor {
+    if (_large != null) {
+      throw StateError(
+        'The amount $_large is too large for an int on every platform; '
+        'use minorBig instead.',
+      );
+    }
+    return _small;
+  }
+
+  /// `true` when [minor] can be read as an `int` on every platform.
+  bool get fitsInt => _large == null;
+
   /// `true` when the amount is zero.
-  bool get isZero => minor == 0;
+  bool get isZero => _large == null && _small == 0;
 
   /// `true` when the amount is below zero.
-  bool get isNegative => minor < 0;
+  bool get isNegative => minorBig.isNegative;
 
   /// The absolute value.
-  Money abs() => Money(minor.abs(), currency);
+  Money abs() => Money.fromBigInt(minorBig.abs(), currency);
 
   /// Spells the amount out, e.g. `twelve dollars and thirty-four cents`.
   ///
@@ -61,20 +105,21 @@ class Money implements Comparable<Money> {
   /// Adds [other]. Both must be in the same currency.
   Money operator +(Money other) {
     _sameCurrency(other);
-    return Money(minor + other.minor, currency);
+    return Money.fromBigInt(minorBig + other.minorBig, currency);
   }
 
   /// Subtracts [other]. Both must be in the same currency.
   Money operator -(Money other) {
     _sameCurrency(other);
-    return Money(minor - other.minor, currency);
+    return Money.fromBigInt(minorBig - other.minorBig, currency);
   }
 
   /// Multiplies by a whole [factor].
-  Money operator *(int factor) => Money(minor * factor, currency);
+  Money operator *(int factor) =>
+      Money.fromBigInt(minorBig * BigInt.from(factor), currency);
 
   /// The negated amount.
-  Money operator -() => Money(-minor, currency);
+  Money operator -() => Money.fromBigInt(-minorBig, currency);
 
   /// Whether this is smaller than [other] (same currency).
   bool operator <(Money other) => compareTo(other) < 0;
@@ -92,23 +137,34 @@ class Money implements Comparable<Money> {
   @override
   int compareTo(Money other) {
     _sameCurrency(other);
-    return minor.compareTo(other.minor);
+    return minorBig.compareTo(other.minorBig);
   }
-
-  /// Minor units (cents, fils...). 12.34 USD → `1234`.
-  final int minor;
 
   /// The currency.
   final Currency currency;
 
+  /// Whole major units, rounded toward zero, as a [BigInt].
+  BigInt get majorBig => minorBig ~/ BigInt.from(currency.minorFactor);
+
   /// Whole major units, rounded toward zero. 12.34 USD → `12`.
-  int get major => minor ~/ currency.minorFactor;
+  ///
+  /// Throws [StateError] when it does not fit an `int` on every platform; use
+  /// [majorBig] then.
+  int get major {
+    final m = majorBig;
+    if (m.abs() > _safeMax) {
+      throw StateError('The major amount $m is too large for an int; '
+          'use majorBig instead.');
+    }
+    return m.toInt();
+  }
 
   /// The remaining minor units. 12.34 USD → `34`.
-  int get fraction => minor.abs() % currency.minorFactor;
+  int get fraction =>
+      (minorBig.abs() % BigInt.from(currency.minorFactor)).toInt();
 
   /// The amount as a `double`. Fine for display, not for arithmetic.
-  double get asDouble => minor / currency.minorFactor;
+  double get asDouble => minorBig.toDouble() / currency.minorFactor;
 
   /// Formats the number (no currency label), e.g. `12,345.67`.
   String format({
@@ -117,8 +173,8 @@ class Money implements Comparable<Money> {
     String decimalSeparator = '.',
     bool trimZeros = false,
   }) =>
-      AmountFormat.format(
-        minor,
+      AmountFormat.formatBig(
+        minorBig,
         decimals: currency.decimals,
         persianDigits: persianDigits,
         thousandsSeparator: thousandsSeparator,
@@ -132,8 +188,8 @@ class Money implements Comparable<Money> {
   ///
   /// This never contains Persian digits, whatever the field displays. With
   /// [trimZeros] a trailing `.00` is dropped (`"1234.5"`).
-  String toApiString({bool trimZeros = false}) => AmountFormat.format(
-        minor,
+  String toApiString({bool trimZeros = false}) => AmountFormat.formatBig(
+        minorBig,
         decimals: currency.decimals,
         persianDigits: false,
         thousandsSeparator: '',
@@ -143,9 +199,12 @@ class Money implements Comparable<Money> {
 
   /// A JSON-friendly map with Latin digits only:
   /// `{amount: "1234.50", minor: 123450, currency: "USD", decimals: 2}`.
+  ///
+  /// `minor` is an `int`, except for amounts beyond 2^53 - 1 where it is a
+  /// string, so no digit is lost on the web.
   Map<String, Object> toJson() => {
         'amount': toApiString(),
-        'minor': minor,
+        'minor': fitsInt ? _small : minorBig.toString(),
         'currency': currency.code,
         'decimals': currency.decimals,
       };
@@ -154,20 +213,27 @@ class Money implements Comparable<Money> {
   /// without thousands separators, e.g. `"۱٬۲۳۴٫۵"`. Returns `null` when the
   /// text has no number.
   static Money? tryParse(String text, Currency currency) {
-    final minor = AmountFormat.parseMinor(text, decimals: currency.decimals);
-    return minor == null ? null : Money(minor, currency);
+    final minor = AmountFormat.parseMinorBig(
+      text,
+      decimals: currency.decimals,
+    );
+    return minor == null ? null : Money.fromBigInt(minor, currency);
   }
 
   /// Converts to [target] using [rate] (see [convertMinor] for the rules).
-  Money convertTo(Currency target, {ExchangeRate? rate}) =>
-      Money(convertMinor(minor, currency, target, rate: rate), target);
+  Money convertTo(Currency target, {ExchangeRate? rate}) => Money.fromBigInt(
+        convertMinorBig(minorBig, currency, target, rate: rate),
+        target,
+      );
 
   @override
   bool operator ==(Object other) =>
-      other is Money && other.minor == minor && other.currency == currency;
+      other is Money &&
+      other.currency == currency &&
+      other.minorBig == minorBig;
 
   @override
-  int get hashCode => Object.hash(minor, currency);
+  int get hashCode => Object.hash(minorBig, currency);
 
   @override
   String toString() => '${format()} ${currency.code}';
