@@ -8,14 +8,14 @@
   <a href="https://pub.dev/packages/amountly"><img src="https://img.shields.io/pub/likes/amountly?logo=dart&color=0175C2" alt="likes"></a>
   <a href="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/amountly/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
   <a href="https://github.com/Sureiamdiamond/amountly/stargazers"><img src="https://img.shields.io/github/stars/Sureiamdiamond/amountly?style=flat&logo=github" alt="GitHub stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+  <a href="https://github.com/Sureiamdiamond/amountly/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
   <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
 </p>
 
 <p align="center">
   <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ دموی زنده</b></a> &nbsp;·&nbsp;
   <a href="https://pub.dev/documentation/amountly/latest/">مستندات API</a> &nbsp;·&nbsp;
-  <a href="README.md">English</a>
+  <a href="https://github.com/Sureiamdiamond/amountly/blob/main/README.md">English</a>
 </p>
 
 ---
