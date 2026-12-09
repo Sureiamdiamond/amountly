@@ -2,6 +2,8 @@
 
 - Silence the Flutter `material.dart` deprecation notice (Material moved to
   the `material_ui` package) so static analysis stays clean. No behaviour change.
+- README links to the Persian README and the license are now absolute, so they
+  work on pub.dev too.
 
 ## 1.1.0
 
