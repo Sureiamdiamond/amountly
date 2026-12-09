@@ -11,6 +11,7 @@
   amount that can be spelled out is now 2^53 − 1 (9,007,199,254,740,991)
   instead of 10^18 − 1, which JavaScript cannot represent exactly.
 - Fixed the preview image of the API example (the JSON was drawn as boxes).
+- Live web demo on GitHub Pages: https://sureiamdiamond.github.io/money_words_field/
 - Lint clean-ups.
 
 ## 0.2.0
