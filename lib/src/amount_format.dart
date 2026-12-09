@@ -215,7 +215,7 @@ final class AmountFormat {
     final s = _scan(
       text,
       -1,
-      maxIntDigits: 18 - decimals,
+      maxIntDigits: 15 - decimals,
       decimals: decimals,
       thousands: thousandsSeparator,
       decimalSeparator: decimalSeparator,

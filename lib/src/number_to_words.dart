@@ -115,8 +115,10 @@ const _enScales = <String>[
 final class NumberToWords {
   NumberToWords._();
 
-  /// The largest absolute value that can be converted (10^18 - 1).
-  static const int maxSupported = 999999999999999999;
+  /// The largest absolute value that can be converted: 2^53 - 1
+  /// (9,007,199,254,740,991), the largest integer that every platform,
+  /// including the web, represents exactly.
+  static const int maxSupported = 9007199254740991;
 
   /// Converts [value] to words.
   ///
