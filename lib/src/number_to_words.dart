@@ -55,6 +55,12 @@ const _faScales = <String>[
   'میلیارد',
   'تریلیون',
   'کوادریلیون',
+  'کوینتیلیون',
+  'سکستیلیون',
+  'سپتیلیون',
+  'اکتیلیون',
+  'نونیلیون',
+  'دسیلیون',
 ];
 
 const _enOnes = <String>[
@@ -98,6 +104,12 @@ const _enScales = <String>[
   'billion',
   'trillion',
   'quadrillion',
+  'quintillion',
+  'sextillion',
+  'septillion',
+  'octillion',
+  'nonillion',
+  'decillion',
 ];
 
 /// Converts whole numbers and money to words in Persian or English.
@@ -115,9 +127,18 @@ const _enScales = <String>[
 final class NumberToWords {
   NumberToWords._();
 
-  /// The largest absolute value that can be converted: 2^53 - 1
-  /// (9,007,199,254,740,991), the largest integer that every platform,
-  /// including the web, represents exactly.
+  /// The most digits a number can have to be spelled out (36, up to
+  /// decillions).
+  static const int maxDigits = 36;
+
+  /// The largest absolute value that can be converted: 10^36 - 1.
+  static final BigInt maxSupportedBig =
+      BigInt.from(10).pow(maxDigits) - BigInt.one;
+
+  /// The largest integer every platform (including the web) represents
+  /// exactly: 2^53 - 1.
+  @Deprecated('Words now work up to maxSupportedBig; use convertBig for '
+      'numbers beyond this.')
   static const int maxSupported = 9007199254740991;
 
   /// Converts [value] to words.
@@ -126,20 +147,39 @@ final class NumberToWords {
   ///   `یک هزار`.
   /// * [britishAnd] (English) writes `one hundred and five`.
   ///
-  /// Throws [RangeError] if `value.abs()` exceeds [maxSupported].
+  /// On the web an `int` is only exact up to 2^53 - 1; pass a [BigInt] to
+  /// [convertBig] for anything larger.
   static String convert(
     int value, {
     WordsLanguage language = WordsLanguage.fa,
     bool omitOneBeforeThousand = true,
     bool britishAnd = false,
+  }) =>
+      convertBig(
+        BigInt.from(value),
+        language: language,
+        omitOneBeforeThousand: omitOneBeforeThousand,
+        britishAnd: britishAnd,
+      );
+
+  /// Like [convert] but for a [BigInt], with no platform limit.
+  ///
+  /// Throws [RangeError] if `value.abs()` exceeds [maxSupportedBig].
+  static String convertBig(
+    BigInt value, {
+    WordsLanguage language = WordsLanguage.fa,
+    bool omitOneBeforeThousand = true,
+    bool britishAnd = false,
   }) {
-    if (value < -maxSupported || value > maxSupported) {
-      throw RangeError.range(value, -maxSupported, maxSupported, 'value');
+    if (value.abs() > maxSupportedBig) {
+      throw RangeError(
+        'value $value must be between -$maxSupportedBig and $maxSupportedBig',
+      );
     }
     final fa = language == WordsLanguage.fa;
-    if (value == 0) return fa ? _faOnes[0] : _enOnes[0];
-    if (value < 0) {
-      final rest = convert(
+    if (value == BigInt.zero) return fa ? _faOnes[0] : _enOnes[0];
+    if (value.isNegative) {
+      final rest = convertBig(
         -value,
         language: language,
         omitOneBeforeThousand: omitOneBeforeThousand,
@@ -163,20 +203,22 @@ final class NumberToWords {
   }) {
     final fa = language == WordsLanguage.fa;
     final c = money.currency;
-    final abs = money.minor.abs();
-    final major = abs ~/ c.minorFactor;
-    final frac = abs % c.minorFactor;
+    final abs = money.minorBig.abs();
+    final factor = BigInt.from(c.minorFactor);
+    final major = abs ~/ factor;
+    final frac = (abs % factor).toInt();
 
-    String words(int n) => convert(
-          n,
+    String words(Object n) => convertBig(
+          n is BigInt ? n : BigInt.from(n as int),
           language: language,
           omitOneBeforeThousand: omitOneBeforeThousand,
           britishAnd: britishAnd,
         );
 
     final parts = <String>[];
-    if (major > 0 || frac == 0) {
-      final unit = fa ? c.unitFa : (major == 1 ? c.unitEn : c.unitPluralEn);
+    if (major > BigInt.zero || frac == 0) {
+      final unit =
+          fa ? c.unitFa : (major == BigInt.one ? c.unitEn : c.unitPluralEn);
       parts.add('${words(major)} $unit');
     }
     if (frac > 0) {
@@ -184,13 +226,13 @@ final class NumberToWords {
       parts.add('${words(frac)} $unit');
     }
     final text = parts.join(fa ? ' و ' : ' and ');
-    if (money.minor < 0) return fa ? 'منفی $text' : 'minus $text';
+    if (money.isNegative) return fa ? 'منفی $text' : 'minus $text';
     return text;
   }
 
   // ---------------------------------------------------------------- Persian
 
-  static String _persian(int value, bool omitOneBeforeThousand) {
+  static String _persian(BigInt value, bool omitOneBeforeThousand) {
     final groups = _groups(value);
     final parts = <String>[];
     for (var i = groups.length - 1; i >= 0; i--) {
@@ -226,7 +268,7 @@ final class NumberToWords {
 
   // ---------------------------------------------------------------- English
 
-  static String _english(int value, bool britishAnd) {
+  static String _english(BigInt value, bool britishAnd) {
     final groups = _groups(value);
     final parts = <String>[];
     for (var i = groups.length - 1; i >= 0; i--) {
@@ -261,12 +303,13 @@ final class NumberToWords {
     return parts.join(' ');
   }
 
-  static List<int> _groups(int value) {
+  static List<int> _groups(BigInt value) {
     final groups = <int>[];
+    final thousand = BigInt.from(1000);
     var rest = value;
-    while (rest > 0) {
-      groups.add(rest % 1000);
-      rest ~/= 1000;
+    while (rest > BigInt.zero) {
+      groups.add((rest % thousand).toInt());
+      rest ~/= thousand;
     }
     return groups;
   }
@@ -292,6 +335,9 @@ extension MoneyWords on Money {
 extension CurrencyMoney on Currency {
   /// Creates [Money] from whole **minor** units.
   Money ofMinor(int minor) => Money(minor, this);
+
+  /// Creates [Money] from a [BigInt] number of minor units (no size limit).
+  Money ofMinorBig(BigInt minor) => Money.fromBigInt(minor, this);
 
   /// Creates [Money] from a major-unit number such as `12.34`.
   Money of(num major) => Money.fromMajor(major, this);

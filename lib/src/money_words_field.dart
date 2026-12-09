@@ -62,7 +62,7 @@ class MoneyWordsField extends StatefulWidget {
     this.autofocus = false,
     this.focusNode,
     this.textDirection,
-  })  : assert(maxDigits > 0 && maxDigits <= 14),
+  })  : assert(maxDigits > 0 && maxDigits <= AmountFormat.maxDigitsLimit),
         assert(
           controller == null || initialValue == null,
           'Provide either controller or initialValue, not both.',
@@ -151,7 +151,9 @@ class MoneyWordsField extends StatefulWidget {
   /// The decimal separator (a single character).
   final String decimalSeparator;
 
-  /// Maximum integer digits the user can type (up to 14).
+  /// Maximum integer digits the user can type. Defaults to 12 and can be
+  /// raised up to 36. Amounts are held as `BigInt`, so large values stay exact
+  /// on every platform, including the web.
   final int maxDigits;
 
   /// Whether the field accepts input.
@@ -176,7 +178,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   late bool _ownsController;
   final TextEditingController _text = TextEditingController();
 
-  int? _lastMinor;
+  BigInt? _lastMinor;
   Currency? _lastCurrency;
   String? _lastStyleKey;
 
@@ -220,7 +222,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
           currency: widget.initialValue == null ? widget.initialCurrency : null,
           exchangeRate: widget.exchangeRate,
         );
-    _lastMinor = _controller.minor;
+    _lastMinor = _controller.minorBig;
     _lastCurrency = _controller.currency;
     _controller.addListener(_onControllerChanged);
   }
@@ -257,15 +259,16 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   String get _styleKey =>
       '$_persian|${widget.thousandsSeparator}|${widget.decimalSeparator}';
 
-  int? _parse(String text) => AmountFormat.parseMinor(
+  BigInt? _parse(String text) => AmountFormat.parseMinorBig(
         text,
         decimals: _decimals,
+        maxDigits: widget.maxDigits,
         thousandsSeparator: widget.thousandsSeparator,
         decimalSeparator: widget.decimalSeparator,
       );
 
-  String _formatMinor(int? minor, {bool trimZeros = true}) =>
-      AmountFormat.format(
+  String _formatMinor(BigInt? minor, {bool trimZeros = true}) =>
+      AmountFormat.formatBig(
         minor,
         decimals: _decimals,
         persianDigits: _persian,
@@ -279,8 +282,8 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   void _refreshText({bool force = false}) {
     final styleChanged = _lastStyleKey != _styleKey;
     _lastStyleKey = _styleKey;
-    if (force || styleChanged || _parse(_text.text) != _controller.minor) {
-      final formatted = _formatMinor(_controller.minor);
+    if (force || styleChanged || _parse(_text.text) != _controller.minorBig) {
+      final formatted = _formatMinor(_controller.minorBig);
       if (_text.text != formatted) {
         _text.value = TextEditingValue(
           text: formatted,
@@ -292,9 +295,9 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
 
   void _onControllerChanged() {
     final currencyChanged = _lastCurrency != _controller.currency;
-    final valueChanged = _lastMinor != _controller.minor;
+    final valueChanged = _lastMinor != _controller.minorBig;
     _lastCurrency = _controller.currency;
-    _lastMinor = _controller.minor;
+    _lastMinor = _controller.minorBig;
 
     _refreshText(force: currencyChanged);
 
@@ -306,19 +309,19 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   }
 
   void _onTextChanged(String text) {
-    _controller.minor = _parse(text);
+    _controller.minorBig = _parse(text);
   }
 
   // ------------------------------------------------------------ validation
 
-  int? _limitInCurrent(Money limit) {
+  BigInt? _limitInCurrent(Money limit) {
     final cur = _controller.currency;
     final rate = _controller.exchangeRate ?? widget.exchangeRate;
     if (!canConvert(limit.currency, cur, rate: rate)) return null;
-    return convertMinor(limit.minor, limit.currency, cur, rate: rate);
+    return convertMinorBig(limit.minorBig, limit.currency, cur, rate: rate);
   }
 
-  String _describe(int minor) {
+  String _describe(BigInt minor) {
     final cur = _controller.currency;
     final number = _formatMinor(minor, trimZeros: false);
     return '$number ${cur.label(persian: _lang == WordsLanguage.fa)}';
@@ -332,14 +335,14 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
     final min = widget.min;
     if (min != null) {
       final lim = _limitInCurrent(min);
-      if (lim != null && money.minor < lim) {
+      if (lim != null && money.minorBig < lim) {
         return _messages.min(_describe(lim));
       }
     }
     final max = widget.max;
     if (max != null) {
       final lim = _limitInCurrent(max);
-      if (lim != null && money.minor > lim) {
+      if (lim != null && money.minorBig > lim) {
         return _messages.max(_describe(lim));
       }
     }
@@ -348,7 +351,8 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
 
   // ----------------------------------------------------------------- chips
 
-  int get _digitLimit => int.parse('9' * (widget.maxDigits + _decimals));
+  BigInt get _digitLimit =>
+      BigInt.from(10).pow(widget.maxDigits + _decimals) - BigInt.one;
 
   void _addQuick(int major) {
     final cur = _controller.currency;
@@ -358,7 +362,10 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
       final m = _limitInCurrent(max);
       if (m != null && m < limit) limit = m;
     }
-    _controller.add(major * cur.minorFactor, maxMinor: limit);
+    _controller.addBig(
+      BigInt.from(major) * BigInt.from(cur.minorFactor),
+      maxMinor: limit,
+    );
   }
 
   // ---------------------------------------------------------------- picker

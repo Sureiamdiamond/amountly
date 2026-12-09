@@ -33,9 +33,12 @@ class _Scan {
 final class AmountFormat {
   AmountFormat._();
 
-  /// Default number of integer digits accepted by the field. Together with the
-  /// decimals this stays below 2^53, so it is safe on the web.
+  /// Default number of integer digits accepted by the field (12). The field
+  /// lets you raise it up to [maxDigitsLimit].
   static const int defaultMaxDigits = 12;
+
+  /// The most integer digits that can be typed and spelled out (36).
+  static const int maxDigitsLimit = 36;
 
   /// Replaces every Latin digit in [input] with its Persian equivalent.
   static String toPersianDigits(String input) {
@@ -205,7 +208,8 @@ final class AmountFormat {
   /// Parses typed text to **minor units** (cents, fils...), or `null` when the
   /// text has no number.
   ///
-  /// `"12.5"` with `decimals: 2` is `1250`.
+  /// `"12.5"` with `decimals: 2` is `1250`. The result is an `int`, so it is
+  /// capped at 15 digits (safe on the web); use [parseMinorBig] for more.
   static int? parseMinor(
     String text, {
     int decimals = 0,
@@ -224,6 +228,28 @@ final class AmountFormat {
     return int.tryParse(s.intDigits + s.fracDigits.padRight(decimals, '0'));
   }
 
+  /// Like [parseMinor] but returns a [BigInt], exact on every platform.
+  ///
+  /// At most [maxDigits] integer digits are read.
+  static BigInt? parseMinorBig(
+    String text, {
+    int decimals = 0,
+    int maxDigits = maxDigitsLimit,
+    String thousandsSeparator = ',',
+    String decimalSeparator = '.',
+  }) {
+    final s = _scan(
+      text,
+      -1,
+      maxIntDigits: maxDigits,
+      decimals: decimals,
+      thousands: thousandsSeparator,
+      decimalSeparator: decimalSeparator,
+    );
+    if (s.intDigits.isEmpty) return null;
+    return BigInt.tryParse(s.intDigits + s.fracDigits.padRight(decimals, '0'));
+  }
+
   /// Formats [minor] units for display, e.g. `1234567` with `decimals: 2` →
   /// `12,345.67`.
   ///
@@ -236,12 +262,27 @@ final class AmountFormat {
     String thousandsSeparator = ',',
     String decimalSeparator = '.',
     bool trimZeros = false,
+  }) =>
+      formatBig(
+        minor == null ? null : BigInt.from(minor),
+        decimals: decimals,
+        persianDigits: persianDigits,
+        thousandsSeparator: thousandsSeparator,
+        decimalSeparator: decimalSeparator,
+        trimZeros: trimZeros,
+      );
+
+  /// Like [format] but for a [BigInt], exact on every platform.
+  static String formatBig(
+    BigInt? minor, {
+    int decimals = 0,
+    bool persianDigits = true,
+    String thousandsSeparator = ',',
+    String decimalSeparator = '.',
+    bool trimZeros = false,
   }) {
     if (minor == null) return '';
-    var factor = 1;
-    for (var i = 0; i < decimals; i++) {
-      factor *= 10;
-    }
+    final factor = BigInt.from(10).pow(decimals);
     final abs = minor.abs();
     final intPart = (abs ~/ factor).toString();
     var frac =
@@ -251,7 +292,7 @@ final class AmountFormat {
         frac = frac.substring(0, frac.length - 1);
       }
     }
-    final raw = (minor < 0 ? '-' : '') +
+    final raw = (minor.isNegative ? '-' : '') +
         group(intPart, separator: thousandsSeparator) +
         (frac.isEmpty ? '' : decimalSeparator + frac);
     return persianDigits ? toPersianDigits(raw) : raw;
