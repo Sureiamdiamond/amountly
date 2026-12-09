@@ -72,13 +72,105 @@ it becomes a wrong payment.
   </tr>
 </table>
 
+## Examples
+
+Every feature, with a GIF and the code behind it. The [live demo](https://sureiamdiamond.github.io/amountly/) has all of them on one page.
+
+### 1. Type, see it spelled out
+
+The amount is written in words under the number as you type.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="1. Type, see it spelled out" width="330"></p>
+
+```dart
+MoneyWordsField(
+  language: WordsLanguage.en,
+  onChanged: (money) => print(money),
+)
+```
+
+### 2. Persian words and Toman
+
+Persian words and digits, right-to-left, with Toman and Rial.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="2. Persian words and Toman" width="330"></p>
+
+```dart
+MoneyWordsField(
+  language: WordsLanguage.fa,
+  initialCurrency: Currency.irt,
+)
+```
+
+### 3. Switch currency
+
+Amounts convert with your own exchange rates.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency.gif" alt="3. Switch currency" width="330"></p>
+
+```dart
+final controller = MoneyFieldController(
+  exchangeRate: (from, to) => myRates.lookup(from.code, to.code),
+);
+MoneyWordsField(controller: controller)
+```
+
+### 4. Validation
+
+Required, min, max and your own rules.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation.gif" alt="4. Validation" width="330"></p>
+
+```dart
+MoneyWordsField(
+  isRequired: true,
+  min: Currency.usd.of(10),
+  max: Currency.usd.of(5000),
+  validator: MoneyValidators.multipleOf(500, 'Use a multiple of 5'),
+)
+```
+
+### 5. Persian on screen, Latin to the API
+
+The controller always gives clean Latin values.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api.gif" alt="5. Persian on screen, Latin to the API" width="330"></p>
+
+```dart
+controller.apiValue; // "1250000"
+controller.toJson();
+```
+
+### 6. Huge amounts stay exact
+
+`maxDigits` defaults to 12 and can go up to 36; amounts are `BigInt` inside.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large.gif" alt="6. Huge amounts stay exact" width="330"></p>
+
+```dart
+MoneyWordsField(maxDigits: 20)
+controller.minorBig; // BigInt, exact on web and mobile
+```
+
+### 7. Persian digits as you type
+
+Latin digits typed on any keyboard show up as Persian digits.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits.gif" alt="7. Persian digits as you type" width="330"></p>
+
+```dart
+MoneyWordsField(language: WordsLanguage.fa)
+// or on any TextField:
+TextField(inputFormatters: const [PersianDigitsInputFormatter()])
+```
+
 ## Quick start
 
 ### Install
 
 ```yaml
 dependencies:
-  amountly: ^1.1.1
+  amountly: ^1.1.2
 ```
 
 ### Usage

@@ -1,3 +1,7 @@
+## 1.1.2
+
+- New all-in-one mobile live demo and a GIF plus code example for every feature.
+
 ## 1.1.1
 
 - Silence the Flutter `material.dart` deprecation notice (Material moved to
