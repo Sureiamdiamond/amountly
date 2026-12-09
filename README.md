@@ -2,13 +2,41 @@
 
 [فارسی](README.fa.md)
 
-A money input that **spells the amount out as you type**, in English or Persian.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_en.gif" alt="Typing an amount and watching it spelled out" width="330">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/typing_fa.gif" alt="Persian: Toman amount spelled out in Persian words" width="330">
+</p>
 
-```
-$ 1,234.5          ▾
-one thousand two hundred thirty-four dollars and fifty cents
-[+10] [+50] [+100]
-```
+<p align="center">
+  <a href="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml"><img src="https://github.com/Sureiamdiamond/money_words_field/actions/workflows/ci.yaml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT"></a>
+  <img src="https://img.shields.io/badge/Flutter-3.19%2B-02569B?logo=flutter" alt="Flutter 3.19+">
+  <img src="https://img.shields.io/badge/currencies-23-brightgreen" alt="23 currencies">
+</p>
+
+A money input that **spells the amount out as you type**, in English or
+Persian. Users see "one million two hundred fifty thousand dollars" right under
+the number, so a typo like an extra zero is caught before it becomes a wrong
+payment.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/english_usd.png" width="260"><br><sub>English / USD</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/persian_toman.png" width="260"><br><sub>Persian / Toman</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/pound_pence.png" width="260"><br><sub>GBP with pence</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/validation.png" width="260"><br><sub>min / max validation</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="https://raw.githubusercontent.com/Sureiamdiamond/money_words_field/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
+  </tr>
+</table>
+
+## Features
 
 - 23 built-in currencies: USD, EUR, GBP, AED, TRY, CAD, AUD, CHF, JPY, CNY,
   INR, SAR, QAR, KWD, IQD, RUB, AFN, PKR, BRL, KRW, SEK and the Iranian
@@ -23,6 +51,13 @@ one thousand two hundred thirty-four dollars and fifty cents
 - Quick-add chips, required / min / max validation, bring your own live
   exchange rates, fully translatable messages.
 - Pure-Dart `NumberToWords`, `Money` and `AmountFormat` you can use anywhere.
+
+## Install
+
+```yaml
+dependencies:
+  money_words_field: ^0.1.0
+```
 
 ## Usage
 
