@@ -2,7 +2,8 @@ name: amountly
 description: >-
   Money input that spells the amount in words as you type (English and Persian).
   23 currencies, currency picker, decimals and min/max validation.
-version: 1.2.0
+version: 1.2.1
+homepage: https://parsabanitaba.ir
 repository: https://github.com/Sureiamdiamond/amountly
 issue_tracker: https://github.com/Sureiamdiamond/amountly/issues
 topics:
