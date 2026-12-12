@@ -1,3 +1,7 @@
+## 1.2.1
+
+- Add the author website as the package homepage.
+
 ## 1.2.0
 
 - New `AmountWordsText`: shows the amount in words under any existing text field.
