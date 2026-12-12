@@ -170,7 +170,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.1.2
+  amountly: ^1.2.0
 ```
 
 ### Usage
@@ -306,6 +306,32 @@ Money(2500000, Currency.irt).toWords();
 
 Comparisons (`<`, `>=`, `compareTo`) and `+`, `-`, `* int` need the same
 currency; mixing currencies throws, so use `convertTo` first.
+
+### Words under your own field
+
+Already have a `TextField` (with your own decoration, validation and form
+binding)? Keep it and add the words line under it:
+
+```dart
+final controller = TextEditingController();
+
+Column(children: [
+  TextField(
+    controller: controller,
+    keyboardType: TextInputType.number,
+    // Persian/Arabic digits become Latin as the user types, no keyboard switch.
+    inputFormatters: const [LatinDigitsInputFormatter()],
+  ),
+  AmountWordsText(
+    controller: controller,
+    currency: Currency.irt,
+    language: WordsLanguage.fa,
+  ),
+]);
+```
+
+No widget at all? `AmountWords.fromText('۱۲۳٬۰۰۰', currency: Currency.irt)`
+returns the words as a `String` (or `null` when there are no digits).
 
 ### Validators
 
