@@ -8,9 +8,10 @@ import 'digits.dart';
 /// national id, OTP code...).
 class LatinDigitsInputFormatter extends TextInputFormatter {
   /// Creates a [LatinDigitsInputFormatter].
-  const LatinDigitsInputFormatter({this.separators = true});
+  const LatinDigitsInputFormatter({this.separators = false});
 
-  /// Also convert `٫` `٬` `،` to `.` `,` `,`.
+  /// Also convert `٫` `٬` `،` to `.` `,` `,`. Off by default so free-text
+  /// fields (addresses...) keep their punctuation; turn it on for amounts.
   final bool separators;
 
   @override

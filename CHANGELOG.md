@@ -1,3 +1,14 @@
+## 1.3.0
+
+- `AmountWords.fromText` and `AmountWordsText` get `wordsCurrency` (field in
+  Rial, words in Toman), `rate`, `nullIfZero` and `omitOneBeforeThousand`.
+- New `AmountFormat.valuesEqual` to compare a field and a stored value
+  without fighting over digits and separators.
+- **Changed:** `LatinDigitsInputFormatter(separators:)` now defaults to
+  `false`, so free-text fields (addresses) keep their `.` and `,`. Pass
+  `separators: true` for amount fields.
+- `/` is documented as a decimal separator (Persian keyboard).
+
 ## 1.2.1
 
 - Add the author website as the package homepage.

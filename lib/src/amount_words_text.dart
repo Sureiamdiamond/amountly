@@ -34,8 +34,12 @@ class AmountWordsText extends StatelessWidget {
     super.key,
     required this.controller,
     required this.currency,
+    this.wordsCurrency,
+    this.rate,
     this.language,
     this.britishAnd = false,
+    this.omitOneBeforeThousand = true,
+    this.nullIfZero = false,
     this.maxDigits = AmountFormat.defaultMaxDigits,
     this.thousandsSeparator = ',',
     this.decimalSeparator = '.',
@@ -47,8 +51,21 @@ class AmountWordsText extends StatelessWidget {
   /// The controller of the field to read.
   final TextEditingController controller;
 
-  /// The currency the amount is in.
+  /// The currency the field holds.
   final Currency currency;
+
+  /// The currency the words say, when it differs from [currency]
+  /// (e.g. field in Rial, words in Toman). Defaults to [currency].
+  final Currency? wordsCurrency;
+
+  /// Exchange rate used when [wordsCurrency] is not Toman/Rial of [currency].
+  final ExchangeRate? rate;
+
+  /// Persian: write 1,000 as «هزار» (default) or «یک هزار».
+  final bool omitOneBeforeThousand;
+
+  /// Show nothing instead of «صفر تومان» when the amount is zero.
+  final bool nullIfZero;
 
   /// The language of the words. Defaults to Persian when the app locale is
   /// `fa`, English otherwise.
@@ -88,8 +105,12 @@ class AmountWordsText extends StatelessWidget {
         final words = AmountWords.fromText(
           value.text,
           currency: currency,
+          wordsCurrency: wordsCurrency,
+          rate: rate,
           language: lang,
           britishAnd: britishAnd,
+          omitOneBeforeThousand: omitOneBeforeThousand,
+          nullIfZero: nullIfZero,
           maxDigits: maxDigits,
           thousandsSeparator: thousandsSeparator,
           decimalSeparator: decimalSeparator,

@@ -172,7 +172,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.2.1
+  amountly: ^1.3.0
 ```
 
 ## استفاده
@@ -298,6 +298,27 @@ Column(children: [
 ```
 
 بدون ویجت هم می‌شود: `AmountWords.fromText('۱۲۳٬۰۰۰', currency: Currency.irt)` متن حروف را برمی‌گرداند (و اگر رقمی نبود `null`).
+
+### فیلد ریال، حروف تومان
+
+اپ‌های بانکی معمولاً ریال می‌گیرند ولی مبلغ را تومان می‌خوانند. فیلد را با یک
+ارز نگه دار و حروف را با ارز دیگر بنویس:
+
+```dart
+AmountWordsText(
+  controller: controller,
+  currency: Currency.irr,        // چیزی که فیلد نگه می‌دارد
+  wordsCurrency: Currency.irt,   // چیزی که حروف می‌گویند
+  nullIfZero: true,              // به جای «صفر تومان» چیزی نشان نده
+)
+
+AmountWords.fromText(text, currency: Currency.irr, wordsCurrency: Currency.irt);
+```
+
+پیش‌فرض فارسی ۱٬۰۰۰ را «هزار» می‌نویسد؛ با `omitOneBeforeThousand: false`
+می‌شود «یک هزار». برای مقایسه فیلد با مقدار ذخیره‌شده بدون توجه به رقم و
+جداکننده از `AmountFormat.valuesEqual(a, b)` استفاده کن.
+`LatinDigitsInputFormatter` تا `separators: true` ندهی `.` و `,` را دست نمی‌زند.
 
 ### ولیدیتورها
 

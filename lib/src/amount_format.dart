@@ -1,3 +1,4 @@
+import 'digits.dart';
 import 'words_language.dart';
 
 /// The result of re-formatting text while the user is typing.
@@ -82,6 +83,29 @@ final class AmountFormat {
     if (ch == '٫') return true; // Arabic decimal separator ٫
     if ((ch == '.' || ch == '/') && ch != thousands) return true;
     return false;
+  }
+
+  /// Whether [a] and [b] hold the same amount, whatever the digits
+  /// (`۱۲۳٬۰۰۰` equals `123000`) or grouping. Both empty (no digits) are equal.
+  ///
+  /// Handy to keep a field and a store in sync without fighting over
+  /// formatting.
+  static bool valuesEqual(
+    String a,
+    String b, {
+    int decimals = 0,
+    int maxDigits = maxDigitsLimit,
+    String thousandsSeparator = ',',
+    String decimalSeparator = '.',
+  }) {
+    BigInt? p(String t) => parseMinorBig(
+          Digits.toLatin(t),
+          decimals: decimals,
+          maxDigits: maxDigits,
+          thousandsSeparator: thousandsSeparator,
+          decimalSeparator: decimalSeparator,
+        );
+    return p(a) == p(b);
   }
 
   /// Groups a string of Latin [digits] by three using [separator].
