@@ -3,6 +3,8 @@
 library;
 
 export 'src/amount_format.dart';
+export 'src/amount_words.dart';
+export 'src/amount_words_text.dart';
 export 'src/amount_input_formatter.dart';
 export 'src/currency.dart';
 export 'src/digit_input_formatters.dart';

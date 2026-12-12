@@ -172,7 +172,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.1.2
+  amountly: ^1.2.0
 ```
 
 ## استفاده
@@ -274,6 +274,30 @@ Money(2500000, Currency.irt).toWords();
 
 مقایسه (`<`، `>=`، `compareTo`) و `+`، `-`، `* int` فقط بین یک ارز مجازند؛
 برای ارزهای مختلف اول `convertTo` را بزنید، وگرنه خطا می‌دهد.
+
+### حروف زیر فیلد خودت
+
+اگر از قبل یک `TextField` داری (با دکوریشن و ولیدیشن و اتصال فرم خودت)، همان را نگه دار و فقط خط حروف را زیرش بگذار:
+
+```dart
+final controller = TextEditingController();
+
+Column(children: [
+  TextField(
+    controller: controller,
+    keyboardType: TextInputType.number,
+    // ارقام فارسی و عربی هنگام تایپ لاتین می‌شوند، بدون عوض کردن کیبورد.
+    inputFormatters: const [LatinDigitsInputFormatter()],
+  ),
+  AmountWordsText(
+    controller: controller,
+    currency: Currency.irt,
+    language: WordsLanguage.fa,
+  ),
+]);
+```
+
+بدون ویجت هم می‌شود: `AmountWords.fromText('۱۲۳٬۰۰۰', currency: Currency.irt)` متن حروف را برمی‌گرداند (و اگر رقمی نبود `null`).
 
 ### ولیدیتورها
 
