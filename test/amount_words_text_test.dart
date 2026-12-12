@@ -4,6 +4,55 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:amountly/amountly.dart';
 
 void main() {
+  group('AmountWords extras', () {
+    test('wordsCurrency reads a Rial field in Toman', () {
+      expect(
+        AmountWords.fromText('۱٬۲۵۰٬۰۰۰',
+            currency: Currency.irr, wordsCurrency: Currency.irt),
+        'صد و بیست و پنج هزار تومان',
+      );
+    });
+
+    test('nullIfZero hides zero, also after conversion', () {
+      expect(AmountWords.fromText('0', currency: Currency.irt), isNotNull);
+      expect(
+        AmountWords.fromText('0', currency: Currency.irt, nullIfZero: true),
+        isNull,
+      );
+      expect(
+        AmountWords.fromText('5',
+            currency: Currency.irr,
+            wordsCurrency: Currency.irt,
+            nullIfZero: true),
+        isNull,
+      );
+    });
+
+    test('omitOneBeforeThousand can be turned off', () {
+      expect(
+          AmountWords.fromText('1000', currency: Currency.irt), 'هزار تومان');
+      expect(
+        AmountWords.fromText('1000',
+            currency: Currency.irt, omitOneBeforeThousand: false),
+        'یک هزار تومان',
+      );
+    });
+
+    test('slash is a decimal separator', () {
+      expect(
+        AmountWords.fromText('۱۲/۵',
+            currency: Currency.usd, language: WordsLanguage.en),
+        'twelve dollars and fifty cents',
+      );
+    });
+
+    test('valuesEqual ignores digits and grouping', () {
+      expect(AmountFormat.valuesEqual('۱۲۳٬۰۰۰', '123000'), isTrue);
+      expect(AmountFormat.valuesEqual('123,000', '123001'), isFalse);
+      expect(AmountFormat.valuesEqual('', 'abc'), isTrue);
+    });
+  });
+
   group('AmountWords.fromText', () {
     test('reads Persian digits and separators', () {
       expect(

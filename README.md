@@ -170,7 +170,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.2.1
+  amountly: ^1.3.0
 ```
 
 ### Usage
@@ -332,6 +332,28 @@ Column(children: [
 
 No widget at all? `AmountWords.fromText('۱۲۳٬۰۰۰', currency: Currency.irt)`
 returns the words as a `String` (or `null` when there are no digits).
+
+### Field in Rial, words in Toman
+
+Banking apps often take Rial but read the amount in Toman. Keep the field in
+one currency and let the words use another:
+
+```dart
+AmountWordsText(
+  controller: controller,
+  currency: Currency.irr,        // what the field holds
+  wordsCurrency: Currency.irt,   // what the words say
+  nullIfZero: true,              // nothing instead of «صفر تومان»
+)
+
+AmountWords.fromText(text, currency: Currency.irr, wordsCurrency: Currency.irt);
+```
+
+Persian writes 1,000 as «هزار» by default. Pass
+`omitOneBeforeThousand: false` for «یک هزار».
+To compare a field with a stored value, ignoring digits and separators, use
+`AmountFormat.valuesEqual(a, b)`. `LatinDigitsInputFormatter` leaves `.` and
+`,` alone unless you pass `separators: true`.
 
 ### Validators
 
