@@ -4,6 +4,45 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:amountly/amountly.dart';
 
 void main() {
+  group('abbreviate and prefix', () {
+    test('AmountFormat.abbreviate', () {
+      expect(AmountFormat.abbreviate(1500000), '۱٫۵ میلیون');
+      expect(AmountFormat.abbreviate(1500000, persian: false), '1.5M');
+      expect(AmountFormat.abbreviate(999), '۹۹۹');
+      expect(AmountFormat.abbreviate(1000, persian: false), '1K');
+      expect(AmountFormat.abbreviate(2000000000), '۲ میلیارد');
+      expect(AmountFormat.abbreviate(3250000000000, persian: false), '3.2T');
+      expect(AmountFormat.abbreviate(-1500000, persian: false), '-1.5M');
+      expect(
+        AmountFormat.abbreviate(1234567, persian: false, fractionDigits: 2),
+        '1.23M',
+      );
+      expect(
+        AmountFormat.abbreviateBig(BigInt.parse('5000000000000000'),
+            persian: false),
+        '5000T',
+      );
+    });
+
+    testWidgets('AmountWordsText prefix and suffix', (tester) async {
+      final c = TextEditingController(text: '21');
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AmountWordsText(
+              controller: c,
+              currency: Currency.usd,
+              language: WordsLanguage.en,
+              prefix: 'About: ',
+              suffix: '!',
+            ),
+          ),
+        ),
+      );
+      expect(find.text('About: twenty-one dollars!'), findsOneWidget);
+    });
+  });
+
   group('AmountWords extras', () {
     test('wordsCurrency reads a Rial field in Toman', () {
       expect(

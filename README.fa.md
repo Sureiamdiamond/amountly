@@ -172,7 +172,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.3.0
+  amountly: ^1.4.0
 ```
 
 ## استفاده
@@ -319,6 +319,15 @@ AmountWords.fromText(text, currency: Currency.irr, wordsCurrency: Currency.irt);
 می‌شود «یک هزار». برای مقایسه فیلد با مقدار ذخیره‌شده بدون توجه به رقم و
 جداکننده از `AmountFormat.valuesEqual(a, b)` استفاده کن.
 `LatinDigitsInputFormatter` تا `separators: true` ندهی `.` و `,` را دست نمی‌زند.
+
+### پیشوند و عدد فشرده
+
+```dart
+AmountWordsText(controller: c, currency: Currency.irt, prefix: 'معادل: ');
+
+AmountFormat.abbreviate(1500000);                  // ۱٫۵ میلیون
+AmountFormat.abbreviate(1500000, persian: false);  // 1.5M
+```
 
 ### ولیدیتورها
 

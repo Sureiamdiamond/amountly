@@ -1,3 +1,9 @@
+## 1.4.0
+
+- `AmountWordsText` gets `prefix` and `suffix` (`prefix: 'معادل: '`).
+- New `AmountFormat.abbreviate` / `abbreviateBig`: `1500000` → `۱٫۵ میلیون` or
+  `1.5M`.
+
 ## 1.3.0
 
 - `AmountWords.fromText` and `AmountWordsText` get `wordsCurrency` (field in

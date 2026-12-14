@@ -7,3 +7,4 @@ coverage/
 *.iml
 .flutter-plugins
 .flutter-plugins-dependencies
+.DS_Store
