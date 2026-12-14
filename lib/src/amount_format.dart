@@ -85,6 +85,62 @@ final class AmountFormat {
     return false;
   }
 
+  /// A short form of a whole amount: `1500000` → `۱٫۵ میلیون` (Persian) or
+  /// `1.5M` (English).
+  ///
+  /// Uses thousand, million, billion and trillion; bigger amounts stay in
+  /// trillions (`5000T`). The fraction is cut, not rounded, to
+  /// [fractionDigits] (default 1) and trailing zeros are dropped. Amounts
+  /// under 1,000 are written as they are. [persianDigits] defaults to
+  /// [persian].
+  static String abbreviate(
+    int value, {
+    bool persian = true,
+    int fractionDigits = 1,
+    bool? persianDigits,
+  }) =>
+      abbreviateBig(
+        BigInt.from(value),
+        persian: persian,
+        fractionDigits: fractionDigits,
+        persianDigits: persianDigits,
+      );
+
+  /// Like [abbreviate] but for a [BigInt], exact on every platform.
+  static String abbreviateBig(
+    BigInt value, {
+    bool persian = true,
+    int fractionDigits = 1,
+    bool? persianDigits,
+  }) {
+    final fd = fractionDigits < 0 ? 0 : fractionDigits;
+    final abs = value.abs();
+    var text = abs.toString();
+    var unit = '';
+    final steps = <(int, String, String)>[
+      (12, 'T', 'تریلیون'),
+      (9, 'B', 'میلیارد'),
+      (6, 'M', 'میلیون'),
+      (3, 'K', 'هزار'),
+    ];
+    for (final (exp, en, fa) in steps) {
+      final u = BigInt.from(10).pow(exp);
+      if (abs < u) continue;
+      final whole = abs ~/ u;
+      final frac = ((abs % u) * BigInt.from(10).pow(fd)) ~/ u;
+      var f = fd == 0 ? '' : frac.toString().padLeft(fd, '0');
+      f = f.replaceFirst(RegExp(r'0+$'), '');
+      text = f.isEmpty ? '$whole' : '$whole.$f';
+      unit = persian ? ' $fa' : en;
+      break;
+    }
+    final fa = persianDigits ?? persian;
+    if (fa) {
+      text = Digits.toPersian(text).replaceAll('.', '٫');
+    }
+    return '${value.isNegative ? '-' : ''}$text$unit';
+  }
+
   /// Whether [a] and [b] hold the same amount, whatever the digits
   /// (`۱۲۳٬۰۰۰` equals `123000`) or grouping. Both empty (no digits) are equal.
   ///

@@ -170,7 +170,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.3.0
+  amountly: ^1.4.0
 ```
 
 ### Usage
@@ -354,6 +354,15 @@ Persian writes 1,000 as «هزار» by default. Pass
 To compare a field with a stored value, ignoring digits and separators, use
 `AmountFormat.valuesEqual(a, b)`. `LatinDigitsInputFormatter` leaves `.` and
 `,` alone unless you pass `separators: true`.
+
+### Prefix and short numbers
+
+```dart
+AmountWordsText(controller: c, currency: Currency.irt, prefix: 'معادل: ');
+
+AmountFormat.abbreviate(1500000);                  // ۱٫۵ میلیون
+AmountFormat.abbreviate(1500000, persian: false);  // 1.5M
+```
 
 ### Validators
 

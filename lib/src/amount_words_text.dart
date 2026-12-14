@@ -40,6 +40,8 @@ class AmountWordsText extends StatelessWidget {
     this.britishAnd = false,
     this.omitOneBeforeThousand = true,
     this.nullIfZero = false,
+    this.prefix = '',
+    this.suffix = '',
     this.maxDigits = AmountFormat.defaultMaxDigits,
     this.thousandsSeparator = ',',
     this.decimalSeparator = '.',
@@ -63,6 +65,12 @@ class AmountWordsText extends StatelessWidget {
 
   /// Persian: write 1,000 as «هزار» (default) or «یک هزار».
   final bool omitOneBeforeThousand;
+
+  /// Text put before the words, e.g. `'معادل: '`.
+  final String prefix;
+
+  /// Text put after the words, e.g. `' است'`.
+  final String suffix;
 
   /// Show nothing instead of «صفر تومان» when the amount is zero.
   final bool nullIfZero;
@@ -124,7 +132,7 @@ class AmountWordsText extends StatelessWidget {
             child: Semantics(
               liveRegion: true,
               child: Text(
-                words,
+                '$prefix$words$suffix',
                 textAlign: textAlign,
                 style: style ??
                     theme.textTheme.bodySmall
