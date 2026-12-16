@@ -461,4 +461,60 @@ void main() {
       title: 'انتقال وجه',
     );
   });
+
+  testWidgets('frames cheque', (t) async {
+    final c = MoneyFieldController(currency: Currency.irt);
+    await sequence(
+      t,
+      'cheque',
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          MoneyWordsField(
+            language: WordsLanguage.fa,
+            controller: c,
+            chequeStyle: true,
+            showScale: true,
+            currencies: const [Currency.irt],
+          ),
+          const SizedBox(height: 14),
+          ListenableBuilder(
+            listenable: c,
+            builder: (context, _) {
+              final money = c.money;
+              if (money == null) return const SizedBox.shrink();
+              return Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1F5FF),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: MoneyText(
+                  money,
+                  language: WordsLanguage.fa,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+      [
+        type(t, '۱۵'),
+        type(t, '۱۵۰'),
+        type(t, '۱۵۰۰'),
+        type(t, '۱۵۰۰۰'),
+        type(t, '۱۵۰۰۰۰'),
+        type(t, '۱٬۵۰۰٬۰۰۰'),
+        type(t, '۱۵٬۰۰۰٬۰۰۰'),
+      ],
+      rtl: true,
+      title: 'پرداخت با سبک چک',
+      height: 460,
+    );
+  });
 }

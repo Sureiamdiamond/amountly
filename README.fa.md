@@ -331,6 +331,8 @@ AmountFormat.abbreviate(1500000, persian: false);  // 1.5M
 
 ### سبک چک، MoneyText و چیپ مقیاس
 
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque.gif" width="320" alt="سبک چک، چیپ مقیاس و MoneyText"></p>
+
 ```dart
 // حروف مثل چک بانکی بسته می‌شود: «فقط صد هزار تومان»
 MoneyWordsField(chequeStyle: true, showScale: true);   // + چیپ «۱٫۵ میلیون»

@@ -366,6 +366,8 @@ AmountFormat.abbreviate(1500000, persian: false);  // 1.5M
 
 ### Cheque style, MoneyText and scale chip
 
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque.gif" width="320" alt="Cheque style, scale chip and MoneyText"></p>
+
 ```dart
 // words closed like on a cheque: «فقط صد هزار تومان»
 MoneyWordsField(chequeStyle: true, showScale: true);   // + «۱٫۵ میلیون» chip
