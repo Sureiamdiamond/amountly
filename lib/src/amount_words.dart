@@ -33,6 +33,8 @@ abstract final class AmountWords {
   /// With [nullIfZero] a zero amount returns `null` instead of «صفر تومان»
   /// (after the conversion, so 5 Rial read in Toman is zero).
   ///
+  /// With [chequeStyle] the words are closed like on a cheque («فقط … تومان»).
+  ///
   /// [omitOneBeforeThousand] (Persian) writes 1,000 as «هزار»; set it to
   /// `false` for «یک هزار».
   static String? fromText(
@@ -44,6 +46,7 @@ abstract final class AmountWords {
     bool britishAnd = false,
     bool omitOneBeforeThousand = true,
     bool nullIfZero = false,
+    bool chequeStyle = false,
     int maxDigits = AmountFormat.defaultMaxDigits,
     String thousandsSeparator = ',',
     String decimalSeparator = '.',
@@ -66,6 +69,7 @@ abstract final class AmountWords {
       language: language,
       britishAnd: britishAnd,
       omitOneBeforeThousand: omitOneBeforeThousand,
+      chequeStyle: chequeStyle,
     );
   }
 }

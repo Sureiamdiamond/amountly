@@ -85,12 +85,14 @@ class Money implements Comparable<Money> {
     WordsLanguage language = WordsLanguage.fa,
     bool omitOneBeforeThousand = true,
     bool britishAnd = false,
+    bool chequeStyle = false,
   }) =>
       NumberToWords.money(
         this,
         language: language,
         omitOneBeforeThousand: omitOneBeforeThousand,
         britishAnd: britishAnd,
+        chequeStyle: chequeStyle,
       );
 
   void _sameCurrency(Money other) {

@@ -1,3 +1,13 @@
+## 1.5.0
+
+- New `MoneyText`: a read-only view of a `Money` (number, currency, optional
+  words) for lists, receipts and confirmation screens.
+- New `chequeStyle` (`MoneyWordsField`, `AmountWordsText`, `MoneyText`,
+  `AmountWords.fromText`, `Money.toWords`): words closed like on a cheque,
+  «فقط … تومان» / `… only`.
+- New `showScale` on `MoneyWordsField`: a small chip with the size of the
+  amount («۱٫۵ میلیون», `1.5M`) next to the words.
+
 ## 1.4.0
 
 - `AmountWordsText` gets `prefix` and `suffix` (`prefix: 'معادل: '`).

@@ -195,11 +195,15 @@ final class NumberToWords {
   /// Spells [money] out, including the currency and its minor unit.
   ///
   /// `12.34 USD` → `twelve dollars and thirty-four cents`.
+  ///
+  /// With [chequeStyle] the words are closed like on a bank cheque, so nothing
+  /// can be added: «فقط صد هزار تومان» / `twelve dollars only`.
   static String money(
     Money money, {
     WordsLanguage language = WordsLanguage.fa,
     bool omitOneBeforeThousand = true,
     bool britishAnd = false,
+    bool chequeStyle = false,
   }) {
     final fa = language == WordsLanguage.fa;
     final c = money.currency;
@@ -226,8 +230,10 @@ final class NumberToWords {
       parts.add('${words(frac)} $unit');
     }
     final text = parts.join(fa ? ' و ' : ' and ');
-    if (money.isNegative) return fa ? 'منفی $text' : 'minus $text';
-    return text;
+    final signed =
+        money.isNegative ? (fa ? 'منفی $text' : 'minus $text') : text;
+    if (!chequeStyle) return signed;
+    return fa ? 'فقط $signed' : '$signed only';
   }
 
   // ---------------------------------------------------------------- Persian
