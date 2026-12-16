@@ -170,7 +170,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.5.0
+  amountly: ^1.5.1
 ```
 
 ### Usage
