@@ -1,3 +1,8 @@
+## 1.5.1
+
+- Docs: animated demo of cheque style, the scale chip and `MoneyText` in the
+  README and on pub.dev; the example app has a matching card.
+
 ## 1.5.0
 
 - New `MoneyText`: a read-only view of a `Money` (number, currency, optional
