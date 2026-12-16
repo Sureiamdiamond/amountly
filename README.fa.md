@@ -172,7 +172,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.4.0
+  amountly: ^1.5.0
 ```
 
 ## استفاده
@@ -327,6 +327,20 @@ AmountWordsText(controller: c, currency: Currency.irt, prefix: 'معادل: ');
 
 AmountFormat.abbreviate(1500000);                  // ۱٫۵ میلیون
 AmountFormat.abbreviate(1500000, persian: false);  // 1.5M
+```
+
+### سبک چک، MoneyText و چیپ مقیاس
+
+```dart
+// حروف مثل چک بانکی بسته می‌شود: «فقط صد هزار تومان»
+MoneyWordsField(chequeStyle: true, showScale: true);   // + چیپ «۱٫۵ میلیون»
+
+// نمای فقط‌خواندنی برای لیست و رسید
+MoneyText(
+  const Money(1500000, Currency.irt),
+  showWords: true,
+  chequeStyle: true,
+);
 ```
 
 ### ولیدیتورها

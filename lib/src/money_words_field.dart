@@ -57,6 +57,8 @@ class MoneyWordsField extends StatefulWidget {
     this.language,
     this.persianDigits,
     this.britishAnd = false,
+    this.chequeStyle = false,
+    this.showScale = false,
     this.thousandsSeparator = ',',
     this.decimalSeparator = '.',
     this.maxDigits = AmountFormat.defaultMaxDigits,
@@ -146,6 +148,13 @@ class MoneyWordsField extends StatefulWidget {
 
   /// English only: write `one hundred and five` instead of `one hundred five`.
   final bool britishAnd;
+
+  /// Close the words like a bank cheque: «فقط … تومان» / `… only`.
+  final bool chequeStyle;
+
+  /// Show a small chip with the size of the amount («۱٫۵ میلیون», `1.5M`)
+  /// next to the words, from 1,000 up.
+  final bool showScale;
 
   /// The thousands separator (a single character).
   final String thousandsSeparator;
@@ -460,16 +469,35 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
           if (widget.showWords && money != null)
             Padding(
               padding: const EdgeInsets.only(top: 6, left: 4, right: 4),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  NumberToWords.money(
-                    money,
-                    language: lang,
-                    britishAnd: widget.britishAnd,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        NumberToWords.money(
+                          money,
+                          language: lang,
+                          britishAnd: widget.britishAnd,
+                          chequeStyle: widget.chequeStyle,
+                        ),
+                        style: wordsStyle,
+                      ),
+                    ),
                   ),
-                  style: wordsStyle,
-                ),
+                  if (widget.showScale && money.majorBig.abs() >= _thousand)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 8),
+                      child: _ScaleChip(
+                        label: AmountFormat.abbreviateBig(
+                          money.majorBig,
+                          persian: lang == WordsLanguage.fa,
+                          persianDigits: _persian,
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           if (chips.isNotEmpty)
@@ -490,6 +518,35 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+final BigInt _thousand = BigInt.from(1000);
+
+class _ScaleChip extends StatelessWidget {
+  const _ScaleChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.primary.withAlpha(26),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        child: Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: scheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
+        ),
       ),
     );
   }

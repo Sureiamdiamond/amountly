@@ -40,6 +40,7 @@ class AmountWordsText extends StatelessWidget {
     this.britishAnd = false,
     this.omitOneBeforeThousand = true,
     this.nullIfZero = false,
+    this.chequeStyle = false,
     this.prefix = '',
     this.suffix = '',
     this.maxDigits = AmountFormat.defaultMaxDigits,
@@ -65,6 +66,9 @@ class AmountWordsText extends StatelessWidget {
 
   /// Persian: write 1,000 as «هزار» (default) or «یک هزار».
   final bool omitOneBeforeThousand;
+
+  /// Close the words like a bank cheque: «فقط … تومان» / `… only`.
+  final bool chequeStyle;
 
   /// Text put before the words, e.g. `'معادل: '`.
   final String prefix;
@@ -119,6 +123,7 @@ class AmountWordsText extends StatelessWidget {
           britishAnd: britishAnd,
           omitOneBeforeThousand: omitOneBeforeThousand,
           nullIfZero: nullIfZero,
+          chequeStyle: chequeStyle,
           maxDigits: maxDigits,
           thousandsSeparator: thousandsSeparator,
           decimalSeparator: decimalSeparator,
