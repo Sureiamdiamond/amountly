@@ -203,6 +203,24 @@ class _DemoPageState extends State<DemoPage> {
                             ")",
                         child: const _BritishDemo(),
                       ),
+                      _Section(
+                        icon: Icons.receipt_long,
+                        title: t('Cheque style, scale chip & MoneyText',
+                            'سبک چک، چیپ مقیاس و MoneyText'),
+                        subtitle: t(
+                          'Close the words like a bank cheque, show the size '
+                              'of the amount, and print it read-only with '
+                              'MoneyText.',
+                          'حروف را مثل چک بانکی ببند، اندازه مبلغ را نشان '
+                              'بده و با MoneyText فقط‌خواندنی چاپش کن.',
+                        ),
+                        code: "MoneyWordsField(\n"
+                            "  chequeStyle: true,  // «فقط … تومان»\n"
+                            "  showScale: true,    // «۱٫۵ میلیون»\n"
+                            ")\n"
+                            "MoneyText(money, showWords: true);",
+                        child: _ChequeDemo(lang: _lang),
+                      ),
                     ],
                   ),
                 ],
@@ -1012,6 +1030,74 @@ class _PlainDemoState extends State<_PlainDemo> {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _ChequeDemo extends StatefulWidget {
+  const _ChequeDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_ChequeDemo> createState() => _ChequeDemoState();
+}
+
+class _ChequeDemoState extends State<_ChequeDemo> {
+  final _fa = MoneyFieldController(value: const Money(15000000, Currency.irt));
+  final _en = MoneyFieldController(value: const Money(1500000, Currency.usd));
+
+  @override
+  void dispose() {
+    _fa.dispose();
+    _en.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    final c = fa ? _fa : _en;
+    return Directionality(
+      textDirection: fa ? TextDirection.rtl : TextDirection.ltr,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          MoneyWordsField(
+            key: ValueKey(fa),
+            controller: c,
+            language: widget.lang,
+            chequeStyle: true,
+            showScale: true,
+            currencies: [fa ? Currency.irt : Currency.usd],
+          ),
+          const SizedBox(height: 14),
+          ListenableBuilder(
+            listenable: c,
+            builder: (context, _) {
+              final money = c.money;
+              if (money == null) return const SizedBox.shrink();
+              return Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF1F5FF),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: MoneyText(
+                  money,
+                  language: widget.lang,
+                  trimZeros: true,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
     );
   }
 }
