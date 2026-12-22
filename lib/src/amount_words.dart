@@ -30,6 +30,9 @@ abstract final class AmountWords {
   /// Toman and Rial convert exactly; other pairs keep the numeric amount
   /// unless you pass [rate].
   ///
+  /// Only the digits in [text] count. If it may hold words as well
+  /// («۲ میلیون و ۵۰۰ هزار») use `AmountReader.read(...)?.toWords()`.
+  ///
   /// With [nullIfZero] a zero amount returns `null` instead of «صفر تومان»
   /// (after the conversion, so 5 Rial read in Toman is zero).
   ///

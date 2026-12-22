@@ -1,11 +1,14 @@
-/// A money input that spells the amount out as you type, in Persian or
-/// English, with a currency picker, decimals, quick-add chips and validation.
+/// A money input that spells the amount out as you type and reads it back from
+/// words, in Persian or English, with a currency picker, decimals, quick-add
+/// chips and validation.
 library;
 
 export 'src/amount_format.dart';
 export 'src/amount_words.dart';
 export 'src/amount_words_text.dart';
 export 'src/amount_input_formatter.dart';
+export 'src/amount_reader.dart';
+export 'src/amount_suggestions.dart';
 export 'src/currency.dart';
 export 'src/digit_input_formatters.dart';
 export 'src/digits.dart';

@@ -26,12 +26,15 @@
 کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
 کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
 
+برعکسش هم کار می‌کنه: بنویس «دو میلیون و نیم» یا `1.5m`، یا «25,000,000 ریال» رو
+از پیامک پیست کن تا به مبلغ تبدیل بشه. [بیشتر درباره‌ی ورودی هوشمند](#ورودی-هوشمند).
+
 </div>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="مبلغ تومان به حروف فارسی" width="330">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="English amount in words" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_fa.gif" alt="نوشتن مبلغ به حروف یا پیست کردن و گرفتن عدد" width="330">
 </p>
 
 ## چرا Amountly
@@ -57,13 +60,87 @@
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>انتخاب ارز با جستجو</sub></td>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pound_pence.png" width="260"><br><sub>پوند و پنس</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_words.png" width="260"><br><sub>ورودی هوشمند: با حروف بنویس</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_paste.png" width="260"><br><sub>پیست ریال، تبدیل به تومان</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_ask.png" width="260"><br><sub>دو معنی دارد؟ می‌پرسد</sub></td>
+  </tr>
 </table>
+
+## ورودی هوشمند
+
+آدم‌ها صفر نمی‌شمارن، می‌گن «دو میلیون و نیم». با `smartInput` فیلد همین رو می‌فهمه
+و هنگام نوشتن نشون می‌ده متن رو چطور خونده:
+
+```dart
+MoneyWordsField(
+  language: WordsLanguage.fa,
+  smartInput: true,
+  keyboardType: TextInputType.text, // حروف و دکمه‌ی میکروفون روی موبایل
+)
+```
+
+<div dir="rtl">
+
+| توی فیلد | نتیجه |
+| --- | --- |
+| دو میلیون و نیم | ۲٬۵۰۰٬۰۰۰ تومان |
+| ۲٫۵ میلیون | ۲٬۵۰۰٬۰۰۰ تومان |
+| صدوپنجاه‌هزار، پونصد هزار تومن | نوشتار سرهم و محاوره‌ای هم خونده می‌شه |
+| ۲/۵۰۰/۰۰۰ یا ۲۵۰.۰۰۰ | با هر جداکننده‌ای که توی ایران رایجه |
+| ۲۵٬۰۰۰٬۰۰۰ ریال | ۲٬۵۰۰٬۰۰۰ توی فیلد تومان، با یک خط توضیح زیرش |
+| ۲٬۵۰۰٬۰۰۰ (دو میلیون و پانصد هزار) تومان | ۲٬۵۰۰٬۰۰۰ تومان، چون عدد و حروف یکی‌ان |
+| `half a million` یا `1.5m` یا `1.234,56 €` | انگلیسی، شکل کوتاه و ارزهای دیگه |
+
+</div>
+
+وقتی از فیلد بیرون می‌ری، دکمه‌ی تأیید رو می‌زنی یا پیست می‌کنی، متن به عدد تبدیل می‌شه.
+
+**شک داشته باشه می‌پرسه.** «دو میلیون و پانصد» روی چک یعنی ۲٬۰۰۰٬۵۰۰ ولی توی حرف زدن
+یعنی ۲٬۵۰۰٬۰۰۰. فیلد هر دو رو نشون می‌ده و منتظر انتخاب می‌مونه. متنی که مبلغ نباشه هم
+خطای اعتبارسنجیه و مقدار `null` می‌مونه.
+
+این قابلیت پیش‌فرض خاموشه. اگه `keyboardType` ندی، موبایل صفحه‌کلید عددی باز می‌کنه و
+ورودی هوشمند فقط به درد متن‌های پیست‌شده می‌خوره.
+
+### گفتار، پیامک، کلیپ‌بورد
+
+```dart
+// هر متنی که داری، مثلاً خروجی یه پکیج تشخیص گفتار
+controller.readText('دو میلیون و نیم');  // true و فیلد ۲٬۵۰۰٬۰۰۰ رو نشون می‌ده
+
+// یا بدون فیلد
+AmountReader.read('دو میلیون و نیم', currency: Currency.irt);
+// 2,500,000 IRT
+AmountReader.read('25,000,000 ریال', currency: Currency.irt);
+// 2,500,000 IRT
+AmountReader.read('دو میلیون و پانصد', currency: Currency.irt);
+// null، چون دو معنی دارد
+AmountReader.readings('دو میلیون و پانصد', fallback: Currency.irt);
+// [2,500,000 IRT, 2,000,500 IRT]
+```
+
+### پیشنهاد مبلغ هنگام تایپ
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_fa.gif" alt="نوشتن ۱۵ و انتخاب ۱٫۵ میلیون" width="330"></p>
+
+```dart
+MoneyWordsField(
+  showSuggestions: true,
+  quickAmounts: const [100000, 500000, 1000000], // مبلغ‌های معمول اپ خودت
+)
+```
+
+پیشنهادها `min` و `max` رو رعایت می‌کنن. برای فیلد خودت هم `AmountSuggestions.of(money)` هست.
 
 ## ویژگی‌ها
 
 - ۲۳ ارز آماده: دلار، یورو، پوند، درهم، لیر، دلار کانادا و استرالیا، فرانک، ین،
   یوان، روپیه، ریال سعودی و قطر، دینار کویت و عراق، روبل، افغانی، رئال، وون،
   کرون و تومان و ریال. ارز دلخواه رو هم با `Currency(...)` اضافه می‌کنی.
+- **ورودی هوشمند**: «دو میلیون و نیم»، `1.5m` یا متن پیست‌شده به مبلغ تبدیل می‌شه و
+  اگه دو معنی داشته باشه می‌پرسه.
+- **پیشنهاد هنگام تایپ**: با نوشتن ۱۵، مبلغ‌های ۱۵ هزار، ۱۵۰ هزار و ۱٫۵ میلیون.
 - مبلغ به حروف فارسی یا انگلیسی با واحد فرعی درست (سنت، پنس، فلس، کوروش...)
   و جمع و مفرد (`one penny` و `two pence`).
 - انتخاب ارز داخل خود فیلد (باتم‌شیت با جستجو).
@@ -172,7 +249,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.5.1
+  amountly: ^1.6.0
 ```
 
 ## استفاده

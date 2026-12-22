@@ -12,6 +12,8 @@ class MoneyFieldMessages {
     required this.pickCurrency,
     required this.searchCurrency,
     required this.changeCurrency,
+    this.unreadable = "Couldn't read this amount",
+    this.whichOne = 'Which amount did you mean?',
   });
 
   /// The floating label of the field.
@@ -36,6 +38,13 @@ class MoneyFieldMessages {
   /// currency is appended by the widget.
   final String changeCurrency;
 
+  /// Smart input: shown when the text in the field is not an amount.
+  final String unreadable;
+
+  /// Smart input: shown when the text can mean several amounts, above the
+  /// amounts to choose from.
+  final String whichOne;
+
   /// Persian messages.
   static const MoneyFieldMessages fa = MoneyFieldMessages(
     label: 'مبلغ',
@@ -45,6 +54,8 @@ class MoneyFieldMessages {
     pickCurrency: 'انتخاب واحد پول',
     searchCurrency: 'جستجوی ارز',
     changeCurrency: 'تغییر واحد پول. واحد فعلی',
+    unreadable: 'این مبلغ خوانده نشد. مثلاً بنویسید ۲٫۵ میلیون',
+    whichOne: 'کدام مبلغ منظورتان است؟',
   );
 
   /// English messages.
@@ -56,6 +67,7 @@ class MoneyFieldMessages {
     pickCurrency: 'Select currency',
     searchCurrency: 'Search currency',
     changeCurrency: 'Change currency. Current currency',
+    unreadable: "Couldn't read this amount. Try 2.5 million",
   );
 
   static String _faMin(String a) => 'حداقل مبلغ مجاز $a است';

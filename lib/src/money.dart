@@ -214,6 +214,9 @@ class Money implements Comparable<Money> {
   /// Parses text typed in any digits (Latin, Persian or Arabic-Indic), with or
   /// without thousands separators, e.g. `"۱٬۲۳۴٫۵"`. Returns `null` when the
   /// text has no number.
+  ///
+  /// Only the digits count, which suits a stored value. For what people write
+  /// («۲ میلیون», `$1.5m`) use `AmountReader.read`.
   static Money? tryParse(String text, Currency currency) {
     final minor = AmountFormat.parseMinorBig(
       text,

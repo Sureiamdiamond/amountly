@@ -1,116 +1,7 @@
 import 'currency.dart';
 import 'money.dart';
+import 'number_names.dart';
 import 'words_language.dart';
-
-const _faOnes = <String>[
-  'صفر',
-  'یک',
-  'دو',
-  'سه',
-  'چهار',
-  'پنج',
-  'شش',
-  'هفت',
-  'هشت',
-  'نه',
-  'ده',
-  'یازده',
-  'دوازده',
-  'سیزده',
-  'چهارده',
-  'پانزده',
-  'شانزده',
-  'هفده',
-  'هجده',
-  'نوزده',
-];
-const _faTens = <String>[
-  '',
-  '',
-  'بیست',
-  'سی',
-  'چهل',
-  'پنجاه',
-  'شصت',
-  'هفتاد',
-  'هشتاد',
-  'نود',
-];
-const _faHundreds = <String>[
-  '',
-  'صد',
-  'دویست',
-  'سیصد',
-  'چهارصد',
-  'پانصد',
-  'ششصد',
-  'هفتصد',
-  'هشتصد',
-  'نهصد',
-];
-const _faScales = <String>[
-  '',
-  'هزار',
-  'میلیون',
-  'میلیارد',
-  'تریلیون',
-  'کوادریلیون',
-  'کوینتیلیون',
-  'سکستیلیون',
-  'سپتیلیون',
-  'اکتیلیون',
-  'نونیلیون',
-  'دسیلیون',
-];
-
-const _enOnes = <String>[
-  'zero',
-  'one',
-  'two',
-  'three',
-  'four',
-  'five',
-  'six',
-  'seven',
-  'eight',
-  'nine',
-  'ten',
-  'eleven',
-  'twelve',
-  'thirteen',
-  'fourteen',
-  'fifteen',
-  'sixteen',
-  'seventeen',
-  'eighteen',
-  'nineteen',
-];
-const _enTens = <String>[
-  '',
-  '',
-  'twenty',
-  'thirty',
-  'forty',
-  'fifty',
-  'sixty',
-  'seventy',
-  'eighty',
-  'ninety',
-];
-const _enScales = <String>[
-  '',
-  'thousand',
-  'million',
-  'billion',
-  'trillion',
-  'quadrillion',
-  'quintillion',
-  'sextillion',
-  'septillion',
-  'octillion',
-  'nonillion',
-  'decillion',
-];
 
 /// Converts whole numbers and money to words in Persian or English.
 ///
@@ -177,7 +68,7 @@ final class NumberToWords {
       );
     }
     final fa = language == WordsLanguage.fa;
-    if (value == BigInt.zero) return fa ? _faOnes[0] : _enOnes[0];
+    if (value == BigInt.zero) return fa ? faOnes[0] : enOnes[0];
     if (value.isNegative) {
       final rest = convertBig(
         -value,
@@ -247,11 +138,11 @@ final class NumberToWords {
       final leadingThousand =
           i == 1 && g == 1 && groups.length == 2 && omitOneBeforeThousand;
       if (leadingThousand) {
-        parts.add(_faScales[1]);
+        parts.add(faScales[1]);
         continue;
       }
       final words = _faThree(g);
-      parts.add(i == 0 ? words : '$words ${_faScales[i]}');
+      parts.add(i == 0 ? words : '$words ${faScales[i]}');
     }
     return parts.join(' و ');
   }
@@ -260,13 +151,13 @@ final class NumberToWords {
     final parts = <String>[];
     final h = n ~/ 100;
     final r = n % 100;
-    if (h > 0) parts.add(_faHundreds[h]);
+    if (h > 0) parts.add(faHundreds[h]);
     if (r > 0) {
       if (r < 20) {
-        parts.add(_faOnes[r]);
+        parts.add(faOnes[r]);
       } else {
-        parts.add(_faTens[r ~/ 10]);
-        if (r % 10 > 0) parts.add(_faOnes[r % 10]);
+        parts.add(faTens[r ~/ 10]);
+        if (r % 10 > 0) parts.add(faOnes[r % 10]);
       }
     }
     return parts.join(' و ');
@@ -281,7 +172,7 @@ final class NumberToWords {
       final g = groups[i];
       if (g == 0) continue;
       final words = _enThree(g, britishAnd);
-      parts.add(i == 0 ? words : '$words ${_enScales[i]}');
+      parts.add(i == 0 ? words : '$words ${enScales[i]}');
     }
     // British: "one thousand and five".
     if (britishAnd && groups.length > 1 && groups[0] > 0 && groups[0] < 100) {
@@ -294,15 +185,15 @@ final class NumberToWords {
     final parts = <String>[];
     final h = n ~/ 100;
     final r = n % 100;
-    if (h > 0) parts.add('${_enOnes[h]} hundred');
+    if (h > 0) parts.add('${enOnes[h]} hundred');
     if (r > 0) {
       if (h > 0 && britishAnd) parts.add('and');
       if (r < 20) {
-        parts.add(_enOnes[r]);
+        parts.add(enOnes[r]);
       } else {
         final unit = r % 10;
         parts.add(
-          unit == 0 ? _enTens[r ~/ 10] : '${_enTens[r ~/ 10]}-${_enOnes[unit]}',
+          unit == 0 ? enTens[r ~/ 10] : '${enTens[r ~/ 10]}-${enOnes[unit]}',
         );
       }
     }
