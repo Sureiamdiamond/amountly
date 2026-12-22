@@ -31,7 +31,7 @@
 
 </div>
 
-<p align="center">
+<p align="center">&rlm;
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="نوشتن ۱۴٬۵۰۰٬۰۰۰ و دیدن آن به حروف" width="370">
   &nbsp;
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_fa.gif" alt="نوشتن مبلغ به حروف، به شکل کوتاه یا پیست کردن و گرفتن عدد" width="370">
@@ -56,42 +56,45 @@
 همه‌ی قابلیت‌ها با گیف، ضبط‌شده از خود ویجت. روی هر کدوم بزن تا کدش رو ببینی.
 بیشترشون رو توی [دموی زنده](https://sureiamdiamond.github.io/amountly/) هم می‌تونی امتحان کنی.
 
-<div dir="rtl">
+<p align="center">&rlm;
+  <a href="#مبلغ-به-حروف-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="مبلغ به حروف" width="250"></a>
+  <a href="#ورودی-هوشمند"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_fa.gif" alt="ورودی هوشمند" width="250"></a>
+  <a href="#پیشنهاد-مبلغ-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_fa.gif" alt="پیشنهاد هنگام تایپ" width="250"></a>
+  <a href="#گفتار-پیامک-کلیپ‌بورد"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/message_fa.gif" alt="گفتار و پیامک" width="250"></a>
+  <a href="#۲۳-ارز-با-جستجو"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/picker_fa.gif" alt="۲۳ ارز" width="250"></a>
+  <a href="#تغییر-و-تبدیل-ارز"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_fa.gif" alt="تغییر و تبدیل ارز" width="250"></a>
+  <a href="#مبلغ‌های-سریع"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/chips_fa.gif" alt="مبلغ‌های سریع" width="250"></a>
+  <a href="#اعتبارسنجی"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation_fa.gif" alt="اعتبارسنجی" width="250"></a>
+  <a href="#ارقام-فارسی-در-ui-ارقام-انگلیسی-برای-api"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_fa.gif" alt="ارقام انگلیسی برای API" width="250"></a>
+  <a href="#ارقام-فارسی-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits_fa.gif" alt="ارقام فارسی هنگام تایپ" width="250"></a>
+  <a href="#ویرایش-وسط-عدد"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/edit_fa.gif" alt="ویرایش وسط عدد" width="250"></a>
+  <a href="#مبلغ‌های-خیلی-بزرگ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large_fa.gif" alt="مبلغ‌های خیلی بزرگ" width="250"></a>
+  <a href="#حروف-زیر-فیلد-خودت"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/own_field_fa.gif" alt="حروف زیر فیلد خودت" width="250"></a>
+  <a href="#فیلد-ریال-حروف-تومان"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/rial_fa.gif" alt="فیلد ریال، حروف تومان" width="250"></a>
+  <a href="#پیشوند-و-عدد-فشرده"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/short_fa.gif" alt="پیشوند و عدد فشرده" width="250"></a>
+  <a href="#سبک-چک-moneytext-و-چیپ-مقیاس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_fa.gif" alt="سبک چک" width="250"></a>
+  <a href="#پوند-و-پنس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_fa.gif" alt="پوند و پنس" width="250"></a>
+  <a href="#واحد-خودت"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_fa.gif" alt="واحد خودت" width="250"></a>
+</p>
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#مبلغ-به-حروف-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="مبلغ به حروف" width="260"></a><br><b><a href="#مبلغ-به-حروف-هنگام-تایپ">مبلغ به حروف</a></b><br><sub>فارسی یا انگلیسی، با سنت و پنس</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#ورودی-هوشمند"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_fa.gif" alt="ورودی هوشمند" width="260"></a><br><b><a href="#ورودی-هوشمند">ورودی هوشمند</a></b><br><sub>حروف، شکل کوتاه، پیست؛ شک کنه می‌پرسه</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#پیشنهاد-مبلغ-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_fa.gif" alt="پیشنهاد هنگام تایپ" width="260"></a><br><b><a href="#پیشنهاد-مبلغ-هنگام-تایپ">پیشنهاد هنگام تایپ</a></b><br><sub>از ۱۵ به ۱۵۰ هزار و ۱٫۵ میلیون</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#گفتار-پیامک-کلیپ‌بورد"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/message_fa.gif" alt="گفتار و پیامک" width="260"></a><br><b><a href="#گفتار-پیامک-کلیپ‌بورد">گفتار و پیامک</a></b><br><sub>متن گفته‌شده یا کپی‌شده می‌شه مبلغ</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#۲۳-ارز-با-جستجو"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/picker_fa.gif" alt="۲۳ ارز" width="260"></a><br><b><a href="#۲۳-ارز-با-جستجو">۲۳ ارز</a></b><br><sub>انتخاب از لیست با جستجو</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#تغییر-و-تبدیل-ارز"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_fa.gif" alt="تغییر و تبدیل ارز" width="260"></a><br><b><a href="#تغییر-و-تبدیل-ارز">تغییر و تبدیل ارز</a></b><br><sub>تومان و ریال دقیق، بقیه با نرخ خودت</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#مبلغ‌های-سریع"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/chips_fa.gif" alt="مبلغ‌های سریع" width="260"></a><br><b><a href="#مبلغ‌های-سریع">مبلغ‌های سریع</a></b><br><sub>هر ضربه به مبلغ اضافه می‌کنه</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#اعتبارسنجی"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation_fa.gif" alt="اعتبارسنجی" width="260"></a><br><b><a href="#اعتبارسنجی">اعتبارسنجی</a></b><br><sub>اجباری، حداقل، حداکثر، قانون خودت</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#ارقام-فارسی-در-ui-ارقام-انگلیسی-برای-api"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_fa.gif" alt="ارقام انگلیسی برای API" width="260"></a><br><b><a href="#ارقام-فارسی-در-ui-ارقام-انگلیسی-برای-api">ارقام انگلیسی برای API</a></b><br><sub>روی صفحه هر چی که باشه</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#ارقام-فارسی-هنگام-تایپ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits_fa.gif" alt="ارقام فارسی هنگام تایپ" width="260"></a><br><b><a href="#ارقام-فارسی-هنگام-تایپ">ارقام فارسی هنگام تایپ</a></b><br><sub>با هر کیبورد، توی هر فیلد</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#ویرایش-وسط-عدد"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/edit_fa.gif" alt="ویرایش وسط عدد" width="260"></a><br><b><a href="#ویرایش-وسط-عدد">ویرایش وسط عدد</a></b><br><sub>مکان‌نما سر جاش می‌مونه</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#مبلغ‌های-خیلی-بزرگ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large_fa.gif" alt="مبلغ‌های خیلی بزرگ" width="260"></a><br><b><a href="#مبلغ‌های-خیلی-بزرگ">مبلغ‌های خیلی بزرگ</a></b><br><sub>تا ۳۶ رقم، روی وب هم دقیق</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#حروف-زیر-فیلد-خودت"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/own_field_fa.gif" alt="حروف زیر فیلد خودت" width="260"></a><br><b><a href="#حروف-زیر-فیلد-خودت">حروف زیر فیلد خودت</a></b><br><sub>فیلد خودت بمونه، یه ویجت اضافه کن</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#فیلد-ریال-حروف-تومان"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/rial_fa.gif" alt="فیلد ریال، حروف تومان" width="260"></a><br><b><a href="#فیلد-ریال-حروف-تومان">فیلد ریال، حروف تومان</a></b><br><sub>یه ارز تایپ می‌شه، یکی خونده می‌شه</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#پیشوند-و-عدد-فشرده"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/short_fa.gif" alt="پیشوند و عدد فشرده" width="260"></a><br><b><a href="#پیشوند-و-عدد-فشرده">پیشوند و عدد فشرده</a></b><br><sub>۱٫۵ میلیون، با کلمه‌ی خودت جلوش</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#سبک-چک-moneytext-و-چیپ-مقیاس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_fa.gif" alt="سبک چک" width="260"></a><br><b><a href="#سبک-چک-moneytext-و-چیپ-مقیاس">سبک چک</a></b><br><sub>حروف با «فقط» و نمای رسید</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#پوند-و-پنس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_fa.gif" alt="پوند و پنس" width="260"></a><br><b><a href="#پوند-و-پنس">پوند و پنس</a></b><br><sub>واحد فرعی درست برای هر ارز</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#واحد-خودت"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_fa.gif" alt="واحد خودت" width="260"></a><br><b><a href="#واحد-خودت">واحد خودت</a></b><br><sub>طلای گرمی، امتیاز، توکن</sub></td>
-  </tr>
-</table>
-
-</div>
+**مستقیم سراغ کد:** [مبلغ به حروف](#مبلغ-به-حروف-هنگام-تایپ) ·
+[ورودی هوشمند](#ورودی-هوشمند) ·
+[پیشنهاد هنگام تایپ](#پیشنهاد-مبلغ-هنگام-تایپ) ·
+[گفتار و پیامک](#گفتار-پیامک-کلیپ‌بورد) ·
+[۲۳ ارز](#۲۳-ارز-با-جستجو) ·
+[تغییر و تبدیل ارز](#تغییر-و-تبدیل-ارز) ·
+[مبلغ‌های سریع](#مبلغ‌های-سریع) ·
+[اعتبارسنجی](#اعتبارسنجی) ·
+[ارقام انگلیسی برای API](#ارقام-فارسی-در-ui-ارقام-انگلیسی-برای-api) ·
+[ارقام فارسی هنگام تایپ](#ارقام-فارسی-هنگام-تایپ) ·
+[ویرایش وسط عدد](#ویرایش-وسط-عدد) ·
+[مبلغ‌های خیلی بزرگ](#مبلغ‌های-خیلی-بزرگ) ·
+[حروف زیر فیلد خودت](#حروف-زیر-فیلد-خودت) ·
+[فیلد ریال، حروف تومان](#فیلد-ریال-حروف-تومان) ·
+[پیشوند و عدد فشرده](#پیشوند-و-عدد-فشرده) ·
+[سبک چک](#سبک-چک-moneytext-و-چیپ-مقیاس) ·
+[پوند و پنس](#پوند-و-پنس) ·
+[واحد خودت](#واحد-خودت)
 
 این‌ها هم هست:
 
