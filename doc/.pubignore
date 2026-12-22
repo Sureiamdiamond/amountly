@@ -1,0 +1,13 @@
+# The package only carries the pictures of its pub.dev gallery (see pubspec.yaml).
+# The READMEs load theirs from GitHub.
+/social-preview.png
+/frames/
+/screenshots/*
+!/screenshots/typing_en.gif
+!/screenshots/smart_en.gif
+!/screenshots/message_en.gif
+!/screenshots/suggest_en.gif
+!/screenshots/picker_en.gif
+!/screenshots/currency_en.gif
+!/screenshots/validation_en.gif
+!/screenshots/typing_fa.gif
