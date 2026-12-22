@@ -175,6 +175,13 @@ Widget _scene(
       ),
     );
 
+/// A field in a box as high as a [_scene], so that the two GIFs side by side at
+/// the top of the README match and the card does not grow while typing.
+Widget _steady(Widget field) => SizedBox(
+      height: 190,
+      child: Align(alignment: Alignment.topCenter, child: field),
+    );
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -527,9 +534,9 @@ void main() {
       t,
       'en',
       '1250000.75',
-      const MoneyWordsField(language: WordsLanguage.en),
+      _steady(const MoneyWordsField(language: WordsLanguage.en)),
       title: 'Send money',
-      canvas: 290,
+      canvas: 330,
     );
   });
 
@@ -538,12 +545,15 @@ void main() {
       t,
       'fa',
       '14500000',
-      const MoneyWordsField(
-        language: WordsLanguage.fa,
-        initialCurrency: Currency.irt,
+      _steady(
+        const MoneyWordsField(
+          language: WordsLanguage.fa,
+          initialCurrency: Currency.irt,
+        ),
       ),
       rtl: true,
       title: 'انتقال وجه',
+      canvas: 330,
     );
   });
 

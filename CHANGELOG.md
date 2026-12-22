@@ -57,6 +57,9 @@
 - New `AmountWordsText`: shows the amount in words under any existing text field.
 - New `AmountWords.fromText`: spells the amount in a piece of text without any
   widget (works with Persian and Latin digits).
+
+## 1.1.2
+
 - New all-in-one mobile live demo and a GIF plus code example for every feature.
 
 ## 1.1.1

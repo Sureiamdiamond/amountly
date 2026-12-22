@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live demo
+    url: https://sureiamdiamond.github.io/amountly/
+    about: Try every feature in the browser.
+  - name: API docs
+    url: https://pub.dev/documentation/amountly/latest/
+    about: Every class and option.

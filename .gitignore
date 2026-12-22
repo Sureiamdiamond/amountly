@@ -8,3 +8,16 @@ coverage/
 .flutter-plugins
 .flutter-plugins-dependencies
 .DS_Store
+
+# `flutter create` makes these for the example.
+/example/.gitignore
+/example/.metadata
+/example/README.md
+/example/analysis_options.yaml
+/example/android/
+/example/ios/
+/example/linux/
+/example/macos/
+/example/test/
+/example/web/
+/example/windows/
