@@ -13,7 +13,8 @@ import 'film.dart';
 void main() {
   setUpAll(loadFonts);
 
-  film('typing', 'Send money', 'انتقال وجه', (f) async {
+  film('typing', 'Spelled out as you type', 'مبلغ به حروف هنگام تایپ',
+      (f) async {
     await f.open(
       MoneyWordsField(language: f.language, initialCurrency: f.currency),
     );
@@ -178,7 +179,7 @@ void main() {
     await f.tap(find.text(f.say('+50', '+۱۰۰ هزار')), then: 1900);
   });
 
-  film('validation', 'Limits', 'حداقل و حداکثر', (f) async {
+  film('validation', 'Validation', 'اعتبارسنجی', (f) async {
     await f.open(
       MoneyWordsField(
         language: f.language,
@@ -216,7 +217,7 @@ void main() {
     await f.type('1250000', pace: 330, then: 2200);
   });
 
-  film('large', 'Huge amounts, exact', 'مبلغ‌های خیلی بزرگ', (f) async {
+  film('large', 'Huge amounts stay exact', 'مبلغ‌های خیلی بزرگ', (f) async {
     await f.open(
       MoneyWordsField(
         language: f.language,
@@ -312,7 +313,8 @@ void main() {
     await f.tap(find.text(f.say('+10', '+۱۰')), then: 2000);
   });
 
-  film('own_field', 'Under your own field', 'زیر فیلد خودت', (f) async {
+  film('own_field', 'Words under your own field', 'حروف زیر فیلد خودت',
+      (f) async {
     final c = TextEditingController();
     await f.open(
       Column(
@@ -357,7 +359,7 @@ void main() {
     await f.type('25000000', pace: 330, then: 2200);
   });
 
-  film('short', 'Short numbers', 'عدد فشرده', (f) async {
+  film('short', 'Prefix and short numbers', 'پیشوند و عدد فشرده', (f) async {
     final c = TextEditingController();
     await f.open(
       Column(
