@@ -53,38 +53,45 @@ paste «25,000,000 ریال» from a message, and get the amount.
 Every feature, filmed in the real widget. Click one for its code. Most of them are in the
 [live demo](https://sureiamdiamond.github.io/amountly/), ready to try.
 
-<table>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#spelled-out-as-you-type"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="Spelled out as you type" width="260"></a><br><b><a href="#spelled-out-as-you-type">Spelled out as you type</a></b><br><sub>English or Persian, cents included</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#smart-input-write-it-your-way"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_en.gif" alt="Smart input" width="260"></a><br><b><a href="#smart-input-write-it-your-way">Smart input</a></b><br><sub>Words, 1.5m, pasted text. Unclear? It asks</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#suggestions-while-typing"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_en.gif" alt="Suggestions while typing" width="260"></a><br><b><a href="#suggestions-while-typing">Suggestions while typing</a></b><br><sub>25 offers 25K, 250K and 2.5M</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#speech-messages-the-clipboard"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/message_en.gif" alt="Speech and messages" width="260"></a><br><b><a href="#speech-messages-the-clipboard">Speech and messages</a></b><br><sub>From dictated or copied text</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#23-currencies-with-search"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/picker_en.gif" alt="23 currencies" width="260"></a><br><b><a href="#23-currencies-with-search">23 currencies</a></b><br><sub>In a sheet with search</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#switch-and-convert"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_en.gif" alt="Switch and convert" width="260"></a><br><b><a href="#switch-and-convert">Switch and convert</a></b><br><sub>With your own exchange rates</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#quick-amounts"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/chips_en.gif" alt="Quick amounts" width="260"></a><br><b><a href="#quick-amounts">Quick amounts</a></b><br><sub>Every tap adds up</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#validation"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation_en.gif" alt="Validation" width="260"></a><br><b><a href="#validation">Validation</a></b><br><sub>Required, min, max, your own rules</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#persian-digits-on-screen-latin-digits-to-the-api"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_en.gif" alt="Latin digits to the API" width="260"></a><br><b><a href="#persian-digits-on-screen-latin-digits-to-the-api">Latin digits to the API</a></b><br><sub>Whatever is on the screen</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#persian-digits-as-you-type"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits_en.gif" alt="Persian digits as you type" width="260"></a><br><b><a href="#persian-digits-as-you-type">Persian digits as you type</a></b><br><sub>From any keyboard, in any field</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#edit-anywhere"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/edit_en.gif" alt="Edit anywhere" width="260"></a><br><b><a href="#edit-anywhere">Edit anywhere</a></b><br><sub>The caret stays where you type</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#huge-amounts-stay-exact"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large_en.gif" alt="Huge amounts stay exact" width="260"></a><br><b><a href="#huge-amounts-stay-exact">Huge amounts stay exact</a></b><br><sub>Up to 36 digits, on the web too</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#words-under-your-own-field"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/own_field_en.gif" alt="Words under your own field" width="260"></a><br><b><a href="#words-under-your-own-field">Words under your own field</a></b><br><sub>Keep your TextField, add one widget</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#field-in-rial-words-in-toman"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/rial_en.gif" alt="Field in Rial, words in Toman" width="260"></a><br><b><a href="#field-in-rial-words-in-toman">Field in Rial, words in Toman</a></b><br><sub>One currency typed, another one read</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#prefix-and-short-numbers"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/short_en.gif" alt="Prefix and short numbers" width="260"></a><br><b><a href="#prefix-and-short-numbers">Prefix and short numbers</a></b><br><sub>1.5M, and a word of your own in front</sub></td>
-  </tr>
-  <tr>
-    <td align="center" valign="top" width="33%"><a href="#cheque-style-moneytext-and-scale-chip"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_en.gif" alt="Cheque style" width="260"></a><br><b><a href="#cheque-style-moneytext-and-scale-chip">Cheque style</a></b><br><sub>Words that end in “only”, and a receipt view</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#pounds-and-pence"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_en.gif" alt="Pounds and pence" width="260"></a><br><b><a href="#pounds-and-pence">Pounds and pence</a></b><br><sub>The right minor unit, one penny, two pence</sub></td>
-    <td align="center" valign="top" width="33%"><a href="#your-own-unit"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_en.gif" alt="Your own unit" width="260"></a><br><b><a href="#your-own-unit">Your own unit</a></b><br><sub>Gold by the gram, points, tokens</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <a href="#spelled-out-as-you-type"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="Spelled out as you type" width="250"></a>
+  <a href="#smart-input-write-it-your-way"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_en.gif" alt="Smart input" width="250"></a>
+  <a href="#suggestions-while-typing"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_en.gif" alt="Suggestions while typing" width="250"></a>
+  <a href="#speech-messages-the-clipboard"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/message_en.gif" alt="Speech and messages" width="250"></a>
+  <a href="#23-currencies-with-search"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/picker_en.gif" alt="23 currencies" width="250"></a>
+  <a href="#switch-and-convert"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_en.gif" alt="Switch and convert" width="250"></a>
+  <a href="#quick-amounts"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/chips_en.gif" alt="Quick amounts" width="250"></a>
+  <a href="#validation"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/validation_en.gif" alt="Validation" width="250"></a>
+  <a href="#persian-digits-on-screen-latin-digits-to-the-api"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_en.gif" alt="Latin digits to the API" width="250"></a>
+  <a href="#persian-digits-as-you-type"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/digits_en.gif" alt="Persian digits as you type" width="250"></a>
+  <a href="#edit-anywhere"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/edit_en.gif" alt="Edit anywhere" width="250"></a>
+  <a href="#huge-amounts-stay-exact"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/large_en.gif" alt="Huge amounts stay exact" width="250"></a>
+  <a href="#words-under-your-own-field"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/own_field_en.gif" alt="Words under your own field" width="250"></a>
+  <a href="#field-in-rial-words-in-toman"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/rial_en.gif" alt="Field in Rial, words in Toman" width="250"></a>
+  <a href="#prefix-and-short-numbers"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/short_en.gif" alt="Prefix and short numbers" width="250"></a>
+  <a href="#cheque-style-moneytext-and-scale-chip"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_en.gif" alt="Cheque style" width="250"></a>
+  <a href="#pounds-and-pence"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_en.gif" alt="Pounds and pence" width="250"></a>
+  <a href="#your-own-unit"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_en.gif" alt="Your own unit" width="250"></a>
+</p>
+
+**Straight to the code:** [Spelled out as you type](#spelled-out-as-you-type) ·
+[Smart input](#smart-input-write-it-your-way) ·
+[Suggestions while typing](#suggestions-while-typing) ·
+[Speech and messages](#speech-messages-the-clipboard) ·
+[23 currencies](#23-currencies-with-search) ·
+[Switch and convert](#switch-and-convert) ·
+[Quick amounts](#quick-amounts) ·
+[Validation](#validation) ·
+[Latin digits to the API](#persian-digits-on-screen-latin-digits-to-the-api) ·
+[Persian digits as you type](#persian-digits-as-you-type) ·
+[Edit anywhere](#edit-anywhere) ·
+[Huge amounts stay exact](#huge-amounts-stay-exact) ·
+[Words under your own field](#words-under-your-own-field) ·
+[Field in Rial, words in Toman](#field-in-rial-words-in-toman) ·
+[Prefix and short numbers](#prefix-and-short-numbers) ·
+[Cheque style](#cheque-style-moneytext-and-scale-chip) ·
+[Pounds and pence](#pounds-and-pence) ·
+[Your own unit](#your-own-unit)
 
 Also in the box:
 
