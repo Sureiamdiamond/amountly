@@ -1,0 +1,44 @@
+name: Bug report
+description: Something crashes, looks wrong or behaves differently from the docs.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest widget or call that shows it.
+      render: dart
+  - type: input
+    id: version
+    attributes:
+      label: Amountly version
+      placeholder: '1.6.0'
+    validations:
+      required: true
+  - type: input
+    id: flutter
+    attributes:
+      label: Flutter version
+      description: The first line of `flutter --version`.
+      placeholder: Flutter 3.41.2
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - Web
+        - macOS
+        - Windows
+        - Linux

@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://sureiamdiamond.github.io/amountly/"><b>▶ دموی زنده</b></a> &nbsp;·&nbsp;
-  <a href="https://pub.dev/documentation/amountly/latest/">مستندات API</a> &nbsp;·&nbsp;
+  <a href="https://pub.dev/documentation/amountly/latest/">مستندات API</a>&rlm; &nbsp;·&nbsp;
   <a href="https://github.com/Sureiamdiamond/amountly/blob/main/README.md">English</a>
 </p>
 
@@ -22,7 +22,7 @@
 
 <div dir="rtl">
 
-**Amountly** یه ورودی مبلغ برای فلاتره که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
+پکیج **Amountly** یه ورودی مبلغ برای فلاتره که **هنگام تایپ، مبلغ رو به حروف می‌نویسه**؛ هم فارسی هم انگلیسی.
 کاربر زیر عدد می‌بینه «دو میلیون و سیصد و پنجاه هزار تومان»، پس یه صفر اضافه یا
 کم قبل از اینکه تبدیل به پرداخت اشتباه بشه گرفته می‌شه.
 
@@ -39,15 +39,21 @@
 
 ## چرا Amountly
 
+<div dir="rtl">
+
 <table>
   <tr>
-    <td width="33%" valign="top" dir="rtl"><b>🛡 اشتباه تایپی کمتر</b><br>مبلغ به حروف درست زیر عدده؛ همون اطمینانی که روی چک می‌گیری.</td>
-    <td width="33%" valign="top" dir="rtl"><b>🔢 بدون خطای اعشار</b><br>مبلغ به‌صورت عدد صحیح (کوچک‌ترین واحد) نگه داشته می‌شه و جمع‌ها همیشه دقیقن.</td>
-    <td width="33%" valign="top" dir="rtl"><b>🌍 فارسی‌محور</b><br>حروف و ارقام فارسی روی صفحه، ارقام لاتین برای API.</td>
+    <td width="33%" valign="top"><b>🛡 اشتباه تایپی کمتر</b><br>مبلغ به حروف درست زیر عدده؛ همون اطمینانی که روی چک می‌گیری.</td>
+    <td width="33%" valign="top"><b>🔢 بدون خطای اعشار</b><br>مبلغ به‌صورت عدد صحیح (کوچک‌ترین واحد) نگه داشته می‌شه و جمع‌ها همیشه دقیقن.</td>
+    <td width="33%" valign="top"><b>🌍 فارسی‌محور</b><br>حروف و ارقام فارسی روی صفحه، ارقام لاتین برای API.</td>
   </tr>
 </table>
 
+</div>
+
 ## تصاویر
+
+<div dir="rtl">
 
 <table>
   <tr>
@@ -66,6 +72,8 @@
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_ask.png" width="260"><br><sub>دو معنی دارد؟ می‌پرسد</sub></td>
   </tr>
 </table>
+
+</div>
 
 ## ورودی هوشمند
 
@@ -302,7 +310,7 @@ controller.toJson();   // {amount: 1250000, minor: 1250000, currency: IRT, decim
 controller.minor;      // 1250000     عدد صحیح، امن‌ترین چیز برای ارسال
 ```
 
-`Money` هم همین توابع رو داره و `Money.tryParse` هر نوع رقمی رو می‌خونه:
+کلاس `Money` هم همین توابع رو داره و `Money.tryParse` هر نوع رقمی رو می‌خونه:
 
 ```dart
 Money(123450, Currency.usd).toApiString();   // "1234.50"
@@ -326,18 +334,22 @@ Digits.toLatin('۱٬۲۵۰٫۵۰');     // "1,250.50"
 
 ## تبدیل ارز
 
+<div dir="rtl">
+
 | از ← به | نتیجه |
 | --- | --- |
 | تومان ⇄ ریال | دقیق (هر تومان ۱۰ ریال) |
 | بقیه، با `exchangeRate` | مبلغ × نرخ |
 | بقیه، بدون نرخ | **همون عدد می‌مونه** (۱۰۰ دلار ← ۱۰۰ یورو) |
 
-`min` و `max` هم اگه به ارز دیگه‌ای باشن همین‌طور تبدیل می‌شن. اگه نرخی نباشه، اون
+</div>
+
+محدودیت‌های `min` و `max` هم اگه به ارز دیگه‌ای باشن همین‌طور تبدیل می‌شن. اگه نرخی نباشه، اون
 محدودیت برای اون ارز نادیده گرفته می‌شه.
 
 ## بدون ویجت هم کار می‌کند
 
-`Money` برای رسید، PDF و پیامک هم کاربرد دارد و حساب‌وکتاب را امن و روی کوچک‌ترین
+کلاس `Money` برای رسید، PDF و پیامک هم کاربرد دارد و حساب‌وکتاب را امن و روی کوچک‌ترین
 واحد (بدون اعشار شناور) انجام می‌دهد:
 
 ```dart
@@ -460,6 +472,17 @@ Money.fromBigInt(BigInt.parse('1234567890123456789012'), Currency.usd);
 - اپ نمونه فونت وزیرمتن (SIL OFL 1.1) رو همراه خودش داره. توی اپ خودت هم از یه فونت
   فارسی خوب استفاده کن.
 
+## مشارکت
+
+- **مبلغی رو اشتباه خوند یا نوشت؟**
+  [متن و جواب درستش رو بفرست](https://github.com/Sureiamdiamond/amountly/issues/new?template=wrong_amount.yml)، فارسی هم می‌شه.
+- **باگ دیدی یا ایده‌ای داری؟** [یه issue باز کن](https://github.com/Sureiamdiamond/amountly/issues/new/choose).
+- **می‌خوای کد بزنی؟** [راهنمای مشارکت](https://github.com/Sureiamdiamond/amountly/blob/main/.github/CONTRIBUTING.md)
+  نشون می‌ده تست‌ها چطور اجرا می‌شن و ارز یا کلمه‌ی جدید رو کجا اضافه کنی.
+
+اگه Amountly به کارت اومد، یه ⭐ روی [گیت‌هاب](https://github.com/Sureiamdiamond/amountly) یا 👍 روی
+[pub.dev](https://pub.dev/packages/amountly) کمک می‌کنه بقیه هم پیداش کنن.
+
 ## مجوز
 
-MIT © سید پارسا بنی‌طبا
+مجوز MIT © سید پارسا بنی‌طبا
