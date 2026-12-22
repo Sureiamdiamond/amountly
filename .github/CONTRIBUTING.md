@@ -44,6 +44,7 @@ flutter run -d chrome
 | [`number_names.dart`](../lib/src/number_names.dart) | The number words both of them use |
 | [`currency.dart`](../lib/src/currency.dart) | The built-in currencies |
 | [`example/lib/main.dart`](../example/lib/main.dart) | The live demo |
+| [`tool/demo/index.html`](../tool/demo/index.html) | The loading screen of the live demo |
 | [`tool/screenshots`](../tool/screenshots) | Renders the images and GIFs of the README |
 
 ### Teach the reader a spelling
