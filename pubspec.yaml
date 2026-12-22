@@ -2,7 +2,7 @@ name: amountly
 description: >-
   Money input that spells the amount in words as you type and reads it back from
   words, 1.5m or pasted text. English and Persian, 23 currencies, validation.
-version: 1.6.0
+version: 1.6.1
 homepage: https://parsabanitaba.ir
 repository: https://github.com/Sureiamdiamond/amountly
 issue_tracker: https://github.com/Sureiamdiamond/amountly/issues
@@ -18,22 +18,22 @@ screenshots:
     path: doc/icon/icon-512.png
   - description: Amountly - money, in words. Type an amount, see it spelled out.
     path: doc/banner.png
-  - description: Typing an amount and watching it spelled out in English.
+  - description: The amount in words while you type.
     path: doc/screenshots/typing_en.gif
   - description: Smart input. Write it in words, in a short form, or paste it.
     path: doc/screenshots/smart_en.gif
-  - description: Persian Toman amount spelled out in Persian words.
-    path: doc/screenshots/typing_fa.gif
-  - description: Smart input in Persian, with Rial converted to Toman.
-    path: doc/screenshots/smart_fa.gif
+  - description: An amount from speech or from a text message.
+    path: doc/screenshots/message_en.gif
   - description: Suggestions while typing, 25 becomes 250K with one tap.
     path: doc/screenshots/suggest_en.gif
-  - description: Switching currency with exchange rates.
-    path: doc/screenshots/currency.gif
+  - description: 23 currencies in a sheet with search.
+    path: doc/screenshots/picker_en.gif
+  - description: Switching the currency with your own exchange rates.
+    path: doc/screenshots/currency_en.gif
   - description: Validation with min, max and custom rules.
-    path: doc/screenshots/validation.gif
-  - description: Cheque style, scale chip and MoneyText.
-    path: doc/screenshots/cheque.gif
+    path: doc/screenshots/validation_en.gif
+  - description: Toman, in Persian words and digits, from right to left.
+    path: doc/screenshots/typing_fa.gif
 
 environment:
   sdk: ^3.3.0

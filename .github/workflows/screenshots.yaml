@@ -1,4 +1,4 @@
-# Renders every image and GIF of the README again and commits them.
+# Films every GIF of the README again and commits them.
 name: Screenshots
 
 on: workflow_dispatch
@@ -16,6 +16,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter test --update-goldens tool/screenshots/capture_test.dart
+      - run: flutter test --update-goldens tool/screenshots/gifs_test.dart
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick gifsicle
       - run: bash tool/screenshots/make_gifs.sh
       - run: bash tool/screenshots/commit.sh

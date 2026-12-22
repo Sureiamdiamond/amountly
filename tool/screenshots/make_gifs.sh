@@ -1,20 +1,17 @@
 #!/usr/bin/env bash
-# Turns the frames from capture_test.dart into looping GIFs.
+# Turns the frames of gifs_test.dart into looping GIFs in doc/screenshots.
+# A frame is called <name>-<number>-<hundredths of a second>.png.
+# Needs ImageMagick and gifsicle.
 set -euo pipefail
-sudo apt-get install -y imagemagick >/dev/null
 cd "$(dirname "$0")/../../doc/frames"
-for prefix in $(ls | sed -E 's/_[0-9]+\.png$//' | sort -u); do
-  files=$(ls ${prefix}_*.png)
-  last=$(echo "$files" | tail -n 1)
-  if [ "$prefix" = "en" ] || [ "$prefix" = "fa" ]; then
-    out="typing_${prefix}"
-  else
-    out="$prefix"
-  fi
-  convert -delay 70 $files $last $last $last \
-    -resize 560x -colors 128 -loop 0 -layers Optimize \
-    "../screenshots/${out}.gif"
+for name in $(ls | sed 's/-.*//' | sort -u); do
+  frames=()
+  for file in "$name"-*.png; do
+    hundredths=${file##*-}
+    frames+=(-delay "${hundredths%.png}" "$file")
+  done
+  convert "${frames[@]}" +dither -colors 128 -loop 0 -layers Optimize gif:- |
+    gifsicle -O3 --no-warnings -o "../screenshots/$name.gif"
 done
 cd ..
 rm -rf frames
-ls -la screenshots

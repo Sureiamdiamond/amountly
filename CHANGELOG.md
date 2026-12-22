@@ -1,3 +1,11 @@
+## 1.6.1
+
+- Docs: a GIF for every feature, in English and in Persian. The README has all
+  18 in one gallery, and each one again next to its code.
+- Docs: `readText` and `AmountReader` take a text that is an amount. They do not
+  search a whole message for one.
+- A smaller download: pictures that only the README shows stay on GitHub.
+
 ## 1.6.0
 
 - New `smartInput` on `MoneyWordsField`: write amounts the way people do.
