@@ -19,14 +19,14 @@ body:
     id: got
     attributes:
       label: What Amountly makes of it
-      placeholder: 2,000,000
+      placeholder: '2,000,000'
     validations:
       required: true
   - type: input
     id: expected
     attributes:
       label: What it should be
-      placeholder: 2,500,000
+      placeholder: '2,500,000'
     validations:
       required: true
   - type: input
