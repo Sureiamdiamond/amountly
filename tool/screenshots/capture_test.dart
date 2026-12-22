@@ -4,8 +4,10 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:amountly/amountly.dart';
@@ -43,7 +45,13 @@ ThemeData get _theme => ThemeData(
       colorSchemeSeed: const Color(0xFF1B6EF3),
     );
 
-Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
+Widget _card(
+  Key key,
+  Widget field, {
+  bool rtl = false,
+  String? title,
+  double? canvas,
+}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
     theme: _theme,
@@ -57,6 +65,8 @@ Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
             key: key,
             child: Container(
               width: 400,
+              height: canvas,
+              alignment: canvas == null ? null : Alignment.topCenter,
               padding: const EdgeInsets.all(28),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -104,6 +114,67 @@ Widget _card(Key key, Widget field, {bool rtl = false, String? title}) {
   );
 }
 
+/// The card at [scale] times its size, so that text stays sharp: GIF frames
+/// are 560 px wide, still images 800 px.
+Future<ui.Image> _render(GlobalKey key, double scale) =>
+    (key.currentContext!.findRenderObject()! as RenderRepaintBoundary)
+        .toImage(pixelRatio: scale);
+
+const _gifScale = 1.4;
+const _imageScale = 2.0;
+
+/// What the user is doing, on a line above the field.
+class _Action {
+  const _Action(this.icon, this.text);
+  const _Action.type(String text) : this(Icons.keyboard_outlined, text);
+  const _Action.paste(String text) : this(Icons.content_paste, text);
+  const _Action.ask(String text) : this(Icons.help_outline, text);
+
+  final IconData icon;
+  final String text;
+}
+
+/// A field in a frame of fixed [height], so that all frames are the same size.
+Widget _scene(
+  Widget field, {
+  required ValueNotifier<_Action> action,
+  required double height,
+}) =>
+    SizedBox(
+      height: height,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ValueListenableBuilder(
+            valueListenable: action,
+            builder: (context, a, _) => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEDF1FD),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(a.icon, size: 17, color: const Color(0xFF3B6FE0)),
+                  const SizedBox(width: 8),
+                  Text(
+                    a.text,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      color: Color(0xFF33415C),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          field,
+        ],
+      ),
+    );
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -124,7 +195,7 @@ void main() {
     await t.enterText(find.byType(TextFormField), '1234567.89');
     await t.pumpAndSettle();
     await expectLater(
-      find.byKey(key),
+      _render(key, _imageScale),
       matchesGoldenFile('../../doc/screenshots/english_usd.png'),
     );
   });
@@ -144,7 +215,7 @@ void main() {
     await t.enterText(find.byType(TextFormField), '2350000');
     await t.pumpAndSettle();
     await expectLater(
-      find.byKey(key),
+      _render(key, _imageScale),
       matchesGoldenFile('../../doc/screenshots/persian_toman.png'),
     );
   });
@@ -164,7 +235,7 @@ void main() {
     await t.enterText(find.byType(TextFormField), '2.02');
     await t.pumpAndSettle();
     await expectLater(
-      find.byKey(key),
+      _render(key, _imageScale),
       matchesGoldenFile('../../doc/screenshots/pound_pence.png'),
     );
   });
@@ -218,7 +289,7 @@ void main() {
     await t.enterText(find.byType(TextFormField), '۱۲۵۰۰۰۰');
     await t.pumpAndSettle();
     await expectLater(
-      find.byKey(key),
+      _render(key, _imageScale),
       matchesGoldenFile('../../doc/screenshots/api_payload.png'),
     );
   });
@@ -240,7 +311,7 @@ void main() {
     await t.enterText(find.byType(TextFormField), '2');
     await t.pumpAndSettle();
     await expectLater(
-      find.byKey(key),
+      _render(key, _imageScale),
       matchesGoldenFile('../../doc/screenshots/validation.png'),
     );
   });
@@ -261,7 +332,8 @@ void main() {
     );
   });
 
-  /// Captures one frame per step into doc/frames/<prefix>_NN.png.
+  /// Captures one frame per step into doc/frames/<prefix>_NN.png. Every frame is
+  /// [canvas] high, because a GIF is cut to the size of its first one.
   Future<void> sequence(
     WidgetTester t,
     String prefix,
@@ -269,18 +341,21 @@ void main() {
     List<Future<void> Function()> steps, {
     bool rtl = false,
     String? title,
-    double height = 420,
+    double canvas = 292,
   }) async {
-    size(t, 400, height);
+    size(t, 400, 560);
     final key = GlobalKey();
-    await t.pumpWidget(_card(key, field, rtl: rtl, title: title));
+    await t.pumpWidget(
+      _card(key, field, rtl: rtl, title: title, canvas: canvas),
+    );
     await t.pumpAndSettle();
     for (var i = 0; i < steps.length; i++) {
       await steps[i]();
       await t.pumpAndSettle();
+
       final n = i.toString().padLeft(2, '0');
       await expectLater(
-        find.byKey(key),
+        _render(key, _gifScale),
         matchesGoldenFile('../../doc/frames/${prefix}_$n.png'),
       );
     }
@@ -301,8 +376,17 @@ void main() {
     Widget field, {
     bool rtl = false,
     String? title,
+    double canvas = 272,
   }) =>
-      sequence(t, prefix, field, growing(t, digits), rtl: rtl, title: title);
+      sequence(
+        t,
+        prefix,
+        field,
+        growing(t, digits),
+        rtl: rtl,
+        title: title,
+        canvas: canvas,
+      );
 
   double? demoRate(Currency a, Currency b) {
     const perUsd = {'USD': 1.0, 'EUR': 1.09, 'GBP': 1.27, 'AED': 0.272};
@@ -402,7 +486,7 @@ void main() {
       ],
       rtl: true,
       title: 'ارسال به API',
-      height: 480,
+      canvas: 442,
     );
   });
 
@@ -420,7 +504,7 @@ void main() {
         type(t, '12345678901234567890'),
       ],
       title: 'maxDigits: 20',
-      height: 520,
+      canvas: 336,
     );
   });
 
@@ -445,6 +529,7 @@ void main() {
       '1250000.75',
       const MoneyWordsField(language: WordsLanguage.en),
       title: 'Send money',
+      canvas: 290,
     );
   });
 
@@ -514,7 +599,254 @@ void main() {
       ],
       rtl: true,
       title: 'پرداخت با سبک چک',
-      height: 460,
+      canvas: 350,
+    );
+  });
+
+  // -------------------------------------------------------- smart input
+
+  Future<void> hold() async {}
+
+  Future<void> leave() async => FocusManager.instance.primaryFocus?.unfocus();
+
+  Future<void> Function() tap(WidgetTester t, String label) =>
+      () => t.tap(find.text(label));
+
+  testWidgets('frames smart input, Persian', (t) async {
+    final c = MoneyFieldController(currency: Currency.irt);
+    final action = ValueNotifier(const _Action.type('با حروف بنویس'));
+    Future<void> Function() start(_Action a) => () async {
+          c.clear();
+          action.value = a;
+        };
+    await sequence(
+      t,
+      'smart_fa',
+      _scene(
+        MoneyWordsField(
+          language: WordsLanguage.fa,
+          controller: c,
+          smartInput: true,
+          quickAmounts: const [],
+          currencies: const [Currency.irt, Currency.irr],
+        ),
+        action: action,
+        height: 190,
+      ),
+      [
+        type(t, 'دو'),
+        type(t, 'دو میلیون'),
+        type(t, 'دو میلیون و نیم'),
+        hold,
+        leave,
+        hold,
+        start(const _Action.paste('پیست کن: 25,000,000 ریال')),
+        hold,
+        type(t, '25,000,000 ریال'),
+        hold,
+        hold,
+        start(const _Action.ask('دو معنی دارد؟ می‌پرسد')),
+        type(t, 'دو میلیون'),
+        type(t, 'دو میلیون و پانصد'),
+        hold,
+        hold,
+        tap(t, '۲,۵۰۰,۰۰۰ تومان'),
+        hold,
+      ],
+      rtl: true,
+      title: 'هر جور بنویسی می‌خواند',
+      canvas: 330,
+    );
+  });
+
+  testWidgets('frames smart input, English', (t) async {
+    final c = MoneyFieldController(currency: Currency.usd);
+    final action = ValueNotifier(const _Action.type('Type words'));
+    Future<void> Function() start(_Action a) => () async {
+          c
+            ..clear()
+            ..currency = Currency.usd;
+          action.value = a;
+        };
+    await sequence(
+      t,
+      'smart_en',
+      _scene(
+        MoneyWordsField(
+          language: WordsLanguage.en,
+          controller: c,
+          smartInput: true,
+          quickAmounts: const [],
+        ),
+        action: action,
+        height: 190,
+      ),
+      [
+        type(t, 'two'),
+        type(t, 'two and a half'),
+        type(t, 'two and a half million'),
+        hold,
+        leave,
+        hold,
+        start(const _Action.type('Or a short form')),
+        type(t, '1.5'),
+        type(t, '1.5m'),
+        hold,
+        leave,
+        hold,
+        start(const _Action.paste('Paste €1.234,56')),
+        hold,
+        type(t, '€1.234,56'),
+        hold,
+        hold,
+        start(const _Action.ask('Two meanings? It asks')),
+        type(t, '12.500'),
+        hold,
+        hold,
+        tap(t, '12,500 USD'),
+        hold,
+      ],
+      title: 'Write it your way',
+      canvas: 330,
+    );
+  });
+
+  Future<void> suggest(
+    WidgetTester t,
+    String prefix,
+    List<Future<void> Function()> Function(MoneyFieldController c) steps, {
+    required Currency currency,
+    required String title,
+  }) async {
+    final fa = currency == Currency.irt;
+    final c = MoneyFieldController(currency: currency);
+    await sequence(
+      t,
+      prefix,
+      SizedBox(
+        height: 136,
+        child: MoneyWordsField(
+          language: fa ? WordsLanguage.fa : WordsLanguage.en,
+          controller: c,
+          currencies: [currency],
+          showSuggestions: true,
+          quickAmounts: fa ? null : const [100000, 500000, 1000000],
+        ),
+      ),
+      steps(c),
+      rtl: fa,
+      title: title,
+      canvas: 274,
+    );
+  }
+
+  testWidgets('frames suggestions, Persian', (t) async {
+    await suggest(
+      t,
+      'suggest_fa',
+      (c) => [
+        type(t, '1'),
+        type(t, '15'),
+        hold,
+        hold,
+        tap(t, '۱٫۵ میلیون'),
+        hold,
+        hold,
+        () async => c.clear(),
+        type(t, '3'),
+        hold,
+        tap(t, '۳۰۰ هزار'),
+        hold,
+      ],
+      currency: Currency.irt,
+      title: 'پیشنهاد هنگام تایپ',
+    );
+  });
+
+  testWidgets('frames suggestions, English', (t) async {
+    await suggest(
+      t,
+      'suggest_en',
+      (c) => [
+        type(t, '2'),
+        type(t, '25'),
+        hold,
+        hold,
+        tap(t, '250K'),
+        hold,
+        hold,
+        () async => c.clear(),
+        type(t, '1'),
+        hold,
+        tap(t, '1M'),
+        hold,
+      ],
+      currency: Currency.usd,
+      title: 'Loan amount',
+    );
+  });
+
+  Future<void> still(
+    WidgetTester t,
+    String name,
+    Widget field,
+    String text, {
+    required String title,
+    bool rtl = false,
+  }) async {
+    size(t, 400, 420);
+    final key = GlobalKey();
+    await t.pumpWidget(_card(key, field, rtl: rtl, title: title));
+    await t.enterText(find.byType(TextFormField), text);
+    await t.pumpAndSettle();
+    await expectLater(
+      _render(key, _imageScale),
+      matchesGoldenFile('../../doc/screenshots/$name.png'),
+    );
+  }
+
+  testWidgets('smart input: words', (t) async {
+    await still(
+      t,
+      'smart_words',
+      const MoneyWordsField(
+        language: WordsLanguage.fa,
+        initialCurrency: Currency.irt,
+        smartInput: true,
+      ),
+      'دو میلیون و نیم',
+      title: 'با حروف بنویس',
+      rtl: true,
+    );
+  });
+
+  testWidgets('smart input: paste', (t) async {
+    await still(
+      t,
+      'smart_paste',
+      const MoneyWordsField(
+        language: WordsLanguage.fa,
+        initialCurrency: Currency.irt,
+        smartInput: true,
+        quickAmounts: [],
+      ),
+      '25,000,000 ریال',
+      title: 'پیست از پیامک بانک',
+      rtl: true,
+    );
+  });
+
+  testWidgets('smart input: two meanings', (t) async {
+    await still(
+      t,
+      'smart_ask',
+      const MoneyWordsField(
+        language: WordsLanguage.en,
+        smartInput: true,
+        quickAmounts: [],
+      ),
+      '12.500',
+      title: 'Two meanings? It asks',
     );
   });
 }

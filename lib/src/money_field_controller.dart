@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'currency.dart';
 import 'money.dart';
+import 'smart_input.dart';
 
 /// Holds the amount and the currency of a [MoneyWordsField].
 ///
@@ -36,6 +37,12 @@ class MoneyFieldController extends ChangeNotifier {
 
   BigInt? _minor;
   Currency _currency;
+  Money? _convertedFrom;
+
+  /// The amount the current value was converted from, when a text named
+  /// another currency than the one kept: «۲۵٬۰۰۰٬۰۰۰ ریال» read into a Toman
+  /// field. The field shows it under the words. `null` after any other change.
+  Money? get convertedFrom => _convertedFrom;
 
   /// The amount in minor units as a [BigInt] (exact on every platform and for
   /// any size), or `null` when the field is empty.
@@ -47,6 +54,7 @@ class MoneyFieldController extends ChangeNotifier {
     );
     if (newValue == _minor) return;
     _minor = newValue;
+    _convertedFrom = null;
     notifyListeners();
   }
 
@@ -74,6 +82,7 @@ class MoneyFieldController extends ChangeNotifier {
       );
     }
     _currency = newCurrency;
+    _convertedFrom = null;
     notifyListeners();
   }
 
@@ -95,16 +104,55 @@ class MoneyFieldController extends ChangeNotifier {
   Map<String, Object>? toJson() => money?.toJson();
 
   /// Sets the amount and the currency together, without converting.
-  set money(Money? value) {
+  set money(Money? value) => setMoney(value);
+
+  /// Like setting [money], but also says which amount it was
+  /// [convertedFrom], for the field to show.
+  void setMoney(Money? value, {Money? convertedFrom}) {
     assert(
       value == null || !value.isNegative,
       'value must not be negative',
     );
     final newCurrency = value?.currency ?? _currency;
-    if (value?.minorBig == _minor && newCurrency == _currency) return;
+    if (value?.minorBig == _minor &&
+        newCurrency == _currency &&
+        convertedFrom == _convertedFrom) {
+      return;
+    }
     _minor = value?.minorBig;
     _currency = newCurrency;
+    _convertedFrom = convertedFrom;
     notifyListeners();
+  }
+
+  /// Sets the value from text written the way people write amounts, such as a
+  /// message, the clipboard or the result of speech recognition:
+  ///
+  /// ```dart
+  /// controller.readText('دو میلیون و نیم');   // 2,500,000
+  /// controller.readText('25,000,000 ریال');   // 2,500,000 in a Toman field
+  /// ```
+  ///
+  /// Returns `false` and changes nothing when [text] is not an amount or could
+  /// mean several (see `AmountReader.readings`).
+  ///
+  /// Toman and Rial are converted to the one selected. Another currency is
+  /// switched to if it is in [currencies] (pass the list your field offers),
+  /// or else converted with [exchangeRate].
+  bool readText(
+    String text, {
+    Iterable<Currency> currencies = Currency.common,
+  }) {
+    final readings = smartReadings(
+      text,
+      current: _currency,
+      selectable: currencies,
+      rate: exchangeRate,
+    );
+    if (readings.length != 1) return false;
+    final reading = readings.single;
+    setMoney(reading.money, convertedFrom: reading.from);
+    return true;
   }
 
   /// Adds [minorAmount] to the value (starting from 0 if empty).
@@ -122,6 +170,12 @@ class MoneyFieldController extends ChangeNotifier {
     minorBig = next;
   }
 
-  /// Empties the field.
-  void clear() => minor = null;
+  /// Empties the field, including text that smart input could not read.
+  void clear() {
+    if (_minor == null) {
+      notifyListeners();
+    } else {
+      minorBig = null;
+    }
+  }
 }

@@ -1,3 +1,21 @@
+## 1.6.0
+
+- New `smartInput` on `MoneyWordsField`: write amounts the way people do.
+  `half a million`, `1.5m`, `1.234,56 €`, «دو میلیون و نیم» or a pasted
+  «25,000,000 ریال» (converted to Toman, with a line that says so) become the
+  amount. Text with two possible meanings offers both to choose from, and text
+  that is not an amount is a validation error. Off by default.
+- New `AmountReader`, the same without a widget: `read` gives the amount or
+  `null`, `readings` everything a text can mean. It understands the words
+  `NumberToWords` writes, in both languages, for all 23 currencies.
+- New `showSuggestions` on `MoneyWordsField`, and `AmountSuggestions`: `15`
+  offers «۱۵ هزار», «۱۵۰ هزار» and «۱٫۵ میلیون» while typing.
+- `MoneyFieldController`: new `readText` (speech, messages, the clipboard),
+  `setMoney` and `convertedFrom`. `clear()` now always notifies.
+- `MoneyWordsField`: new `keyboardType`, `textInputAction` and `onSubmitted`.
+- `MoneyFieldMessages`: new optional `unreadable` and `whichOne`.
+- Docs: sharper screenshots, and the GIFs are no longer cut off at the bottom.
+
 ## 1.5.1
 
 - Docs: animated demo of cheque style, the scale chip and `MoneyText` in the

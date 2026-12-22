@@ -28,10 +28,14 @@ type**, in English or Persian. Under the number the user reads "one million two
 hundred fifty thousand dollars", so a typo like an extra zero is caught before
 it becomes a wrong payment.
 
+It works the other way round, too: write "two and a half million", `1.5m`, or
+paste «25,000,000 ریال» from a message, and get the amount.
+[More about smart input](#smart-input-write-it-your-way).
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_en.gif" alt="Typing an amount and watching it spelled out" width="330">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/typing_fa.gif" alt="Persian: Toman amount spelled out in Persian words" width="330">
+  <img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_en.gif" alt="Writing an amount in words, in a short form or pasting it, and getting the number" width="330">
 </p>
 
 ## Why Amountly
@@ -52,7 +56,9 @@ it becomes a wrong payment.
 | **Words in 2 languages** | English or Persian, with the right minor units (cents, pence, fils, kuruş...) and plurals (`one penny`, `two pence`). |
 | **Currency picker** | Bottom sheet with search, built into the field. |
 | **Real decimals** | 2 for USD, 0 for JPY and Toman, 3 for KWD. |
-| **Smart typing** | Thousands separators, caret stays on the digit you edit, accepts Latin, Persian and Arabic-Indic digits. |
+| **Smart input** | Type, paste or dictate `half a million`, `1.5m`, `1.234,56 €`, «دو میلیون و نیم». Two possible meanings? It asks instead of guessing. |
+| **Suggestions** | `15` offers 15K, 150K and 1.5M while you type. |
+| **Clean typing** | Thousands separators, caret stays on the digit you edit, accepts Latin, Persian and Arabic-Indic digits. |
 | **Latin to the API** | `controller.apiValue`, `Money.toApiString()` and digit formatters for any text field. |
 | **Validation** | required / min / max, `MoneyValidators`, quick-add chips, translatable messages. |
 | **Pure Dart core** | `Money`, `NumberToWords` and `AmountFormat` work anywhere: receipts, PDFs, SMS. |
@@ -70,7 +76,72 @@ it becomes a wrong payment.
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/api_payload.png" width="260"><br><sub>Persian on screen, Latin to the API</sub></td>
     <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/currency_picker.png" width="260"><br><sub>Currency picker with search</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_words.png" width="260"><br><sub>Smart input: "two million and a half"</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_paste.png" width="260"><br><sub>Pasted Rial, converted to Toman</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/smart_ask.png" width="260"><br><sub>Two meanings: it asks</sub></td>
+  </tr>
 </table>
+
+## Smart input: write it your way
+
+People do not count zeros, they say "two and a half million". With `smartInput`
+the field understands that, and shows how it reads the text while you type:
+
+```dart
+MoneyWordsField(
+  smartInput: true,
+  keyboardType: TextInputType.text, // letters and the microphone key on phones
+)
+```
+
+| In the field | Becomes |
+| --- | --- |
+| `two and a half million` | 2,500,000 |
+| `twelve dollars and five cents` | 12.05 |
+| `1.5m`, `500k`, `2bn`, `3 lakh` | 1,500,000 and so on |
+| `1.234,56 €`, `$1,234.56`, `1 234 567` | the number, in the currency it names |
+| `100 (one hundred) dollars` | 100, because digits and words agree |
+| `دو میلیون و نیم` | 2,500,000 Toman |
+| `25,000,000 ریال` | 2,500,000 in a Toman field, with a line that says so |
+
+The text turns into digits when you leave the field, press done, or paste.
+
+**When in doubt, it asks.** `12.500` dollars can be 12.50 or 12,500. «دو میلیون و
+پانصد» is 2,000,500 on a cheque but 2,500,000 when people say it. The field
+offers both and waits for an answer. Text that is not an amount is a validation
+error, and the value stays `null`.
+
+`smartInput` is off by default. Without `keyboardType` phones show a number pad,
+and smart input takes care of what is pasted.
+
+### Speech, messages, the clipboard
+
+```dart
+// any text you already have, for example from a speech recognition package
+controller.readText('دو میلیون و نیم');  // true, the field shows 2,500,000
+
+// or without a field
+AmountReader.read('half a million', currency: Currency.usd);  // 500,000.00 USD
+AmountReader.read('25,000,000 ریال', currency: Currency.irt); // 2,500,000 IRT
+AmountReader.read('12.500', currency: Currency.usd);          // null, unclear
+AmountReader.readings('12.500', fallback: Currency.usd);
+// [12.50 USD, 12,500.00 USD]
+```
+
+### Suggestions while typing
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/suggest_en.gif" alt="Typing 25 and choosing 250K" width="330"></p>
+
+```dart
+MoneyWordsField(
+  showSuggestions: true,
+  quickAmounts: const [100000, 500000, 1000000], // what is usual in your app
+)
+```
+
+They respect `min` and `max`. For a field of your own there is
+`AmountSuggestions.of(money)`.
 
 ## Examples
 
@@ -170,7 +241,7 @@ TextField(inputFormatters: const [PersianDigitsInputFormatter()])
 
 ```yaml
 dependencies:
-  amountly: ^1.5.1
+  amountly: ^1.6.0
 ```
 
 ### Usage
@@ -244,6 +315,8 @@ is available the limit is ignored for that currency.
 | `language` | app locale | `fa` → Persian, else English; also picks default messages, label and text direction |
 | `persianDigits` | follows `language` | |
 | `britishAnd` | `false` | `one hundred and five` |
+| `smartInput` | `false` | Words, short forms and pasted text, see [above](#smart-input-write-it-your-way) |
+| `showSuggestions` | `false` | Likely amounts as chips while typing |
 | `quickAmounts` | per currency | Major units; `[]` hides chips |
 | `min`, `max` | `null` | `Money` |
 | `isRequired` | `false` | |
@@ -251,6 +324,7 @@ is available the limit is ignored for that currency.
 | `thousandsSeparator`, `decimalSeparator` | `,` and `.` | Single characters |
 | `maxDigits` | `12` | Integer digits the user can type; raise it up to 36 |
 | `showWords`, `showCurrencyPicker` | `true` | |
+| `keyboardType`, `textInputAction`, `onSubmitted` | number pad | As on a `TextField`; `onSubmitted` gets the `Money` |
 
 ## Persian digits on screen, Latin digits to the API
 

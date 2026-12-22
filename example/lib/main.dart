@@ -77,6 +77,45 @@ class _DemoPageState extends State<DemoPage> {
                     footer: _Footer(lang: _lang),
                     children: [
                       _Section(
+                        icon: Icons.auto_fix_high,
+                        title: t('Smart input: write it your way',
+                            'ورودی هوشمند: هر جور بنویسی می‌خواند'),
+                        subtitle: t(
+                          'Words, short forms and pasted text become the '
+                              'amount. Type "half a million" or tap an '
+                              'example. Try 12.500 too: two meanings, so it '
+                              'asks.',
+                          'حروف، شکل کوتاه و متن پیست‌شده به مبلغ تبدیل '
+                              'می‌شود. بنویس «نیم میلیون» یا یک نمونه را '
+                              'بزن. «دو میلیون و پانصد» دو معنی دارد، پس '
+                              'می‌پرسد.',
+                        ),
+                        code: "MoneyWordsField(\n"
+                            "  smartInput: true,\n"
+                            "  keyboardType: TextInputType.text,\n"
+                            ")\n"
+                            "// or without the widget\n"
+                            "AmountReader.read('2.5 million',\n"
+                            "    currency: Currency.usd);",
+                        child: _SmartDemo(lang: _lang),
+                      ),
+                      _Section(
+                        icon: Icons.bolt,
+                        title: t('Suggestions while typing',
+                            'پیشنهاد مبلغ هنگام تایپ'),
+                        subtitle: t(
+                          'Type 25 and pick 25K, 250K or 2.5M. No zeros to '
+                              'count.',
+                          'بنویس ۱۵ و از ۱۵ هزار، ۱۵۰ هزار یا ۱٫۵ میلیون '
+                              'انتخاب کن. دیگر صفر نمی‌شماری.',
+                        ),
+                        code: "MoneyWordsField(\n"
+                            "  showSuggestions: true,\n"
+                            "  quickAmounts: [100000, 500000, 1000000],\n"
+                            ")",
+                        child: _SuggestDemo(lang: _lang),
+                      ),
+                      _Section(
                         icon: Icons.keyboard_alt_outlined,
                         title: t('Type, see it spelled out',
                             'تایپ کن، به حروف ببین'),
@@ -347,9 +386,11 @@ class _Hero extends StatelessWidget {
           Text(
             fa
                 ? 'یک ورودی مبلغ برای فلاتر که هنگام تایپ، مبلغ را به حروف '
-                    'می‌نویسد. همهٔ قابلیت‌ها را همین‌جا امتحان کن.'
-                : 'A Flutter money input that spells the amount as you type. '
-                    'Try every feature right here.',
+                    'می‌نویسد و حروف را هم به مبلغ تبدیل می‌کند. همهٔ '
+                    'قابلیت‌ها را همین‌جا امتحان کن.'
+                : 'A Flutter money input that spells the amount as you type, '
+                    'and reads it back from words. Try every feature right '
+                    'here.',
             style: const TextStyle(color: Colors.white, height: 1.5),
           ),
           const SizedBox(height: 16),
@@ -653,6 +694,137 @@ class _Footer extends StatelessWidget {
 }
 
 // ----------------------------------------------------------------- demos
+
+class _SmartDemo extends StatefulWidget {
+  const _SmartDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_SmartDemo> createState() => _SmartDemoState();
+}
+
+class _SmartDemoState extends State<_SmartDemo> {
+  static const _faExamples = [
+    'دو میلیون و نیم',
+    '25,000,000 ریال',
+    '۵۰۰ هزار تومن',
+    '2/500/000',
+  ];
+  static const _enExamples = [
+    'two and a half million',
+    '1.5m',
+    '€1.234,56',
+    '99 cents',
+  ];
+
+  final _fa = MoneyFieldController(currency: Currency.irt);
+  final _en = MoneyFieldController(currency: Currency.usd);
+  String? _picked;
+
+  @override
+  void initState() {
+    super.initState();
+    _picked = _enExamples.first;
+    _en.readText(_enExamples.first);
+    _fa.readText(_faExamples.first);
+  }
+
+  @override
+  void didUpdateWidget(_SmartDemo oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.lang != widget.lang) _picked = null;
+  }
+
+  @override
+  void dispose() {
+    _fa.dispose();
+    _en.dispose();
+    super.dispose();
+  }
+
+  void _try(MoneyFieldController controller, String text) {
+    controller
+      ..clear()
+      ..currency = widget.lang == WordsLanguage.fa ? Currency.irt : Currency.usd
+      ..readText(text);
+    setState(() => _picked = text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    final controller = fa ? _fa : _en;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MoneyWordsField(
+          key: ValueKey(fa),
+          controller: controller,
+          language: widget.lang,
+          smartInput: true,
+          keyboardType: TextInputType.text,
+          onChanged: (_) {
+            if (_picked != null) setState(() => _picked = null);
+          },
+          quickAmounts: const [],
+          currencies: fa
+              ? const [Currency.irt, Currency.irr, Currency.usd]
+              : const [Currency.usd, Currency.eur, Currency.gbp],
+        ),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final text in fa ? _faExamples : _enExamples)
+              ChoiceChip(
+                label: Text(text),
+                selected: _picked == text,
+                showCheckmark: false,
+                onSelected: (_) => _try(controller, text),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SuggestDemo extends StatefulWidget {
+  const _SuggestDemo({required this.lang});
+
+  final WordsLanguage lang;
+
+  @override
+  State<_SuggestDemo> createState() => _SuggestDemoState();
+}
+
+class _SuggestDemoState extends State<_SuggestDemo> {
+  final _fa = MoneyFieldController(currency: Currency.irt);
+  final _en = MoneyFieldController(currency: Currency.usd);
+
+  @override
+  void dispose() {
+    _fa.dispose();
+    _en.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = widget.lang == WordsLanguage.fa;
+    return MoneyWordsField(
+      key: ValueKey(fa),
+      controller: fa ? _fa : _en,
+      language: widget.lang,
+      currencies: [fa ? Currency.irt : Currency.usd],
+      showSuggestions: true,
+      quickAmounts: const [100000, 500000, 1000000],
+      hint: fa ? 'مثلاً ۱۵' : 'e.g. 25',
+    );
+  }
+}
 
 class _BasicDemo extends StatefulWidget {
   const _BasicDemo({required this.lang});
