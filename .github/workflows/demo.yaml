@@ -9,6 +9,7 @@ on:
       - example/**
       - lib/**
       - doc/icon/**
+      - tool/demo/**
       - .github/workflows/demo.yaml
   workflow_dispatch:
 
@@ -34,6 +35,7 @@ jobs:
         working-directory: example
         run: |
           flutter create --platforms web --project-name amountly_example .
+          cp ../tool/demo/index.html web/index.html
           cp ../doc/icon/icon-32.png web/favicon.png
           cp ../doc/icon/icon-192.png web/icons/Icon-192.png
           cp ../doc/icon/icon-512.png web/icons/Icon-512.png

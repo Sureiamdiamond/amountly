@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  The start page of the live demo. A first visit downloads about 3 MB, so it
+  shows a loading screen until Flutter draws its first frame. The Demo workflow
+  copies this file over the one that `flutter create` makes.
+-->
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amountly demo: money, in words</title>
+  <meta name="description" content="Try Amountly in your browser: a Flutter money input that spells the amount out as you type, and reads it back from words.">
+  <meta name="theme-color" content="#14804a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Amountly">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- The preview card when somebody shares the link. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sureiamdiamond.github.io/amountly/">
+  <meta property="og:title" content="Amountly: money, in words">
+  <meta property="og:description" content="Type an amount and see it spelled out, or write it in words and get the number. Try it in your browser.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    #loading {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(#ddefe4, #f1f7f3);
+      color: #0b4a2c;
+      font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      transition: opacity .35s;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading main {
+      box-sizing: border-box;
+      width: min(320px, 100vw - 32px);
+      padding: 32px 28px 24px;
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(11, 74, 44, .14);
+      text-align: center;
+    }
+    #loading img { display: block; margin: 0 auto 14px; }
+    #loading h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+    #loading p { margin: 2px 0 22px; color: #14804a; font-size: 17px; font-weight: 600; }
+    #loading p span { box-shadow: inset 0 -3px #f5b800; }
+
+    /* Looks like the field it is waiting for. The fill is the progress. */
+    #loading fieldset {
+      display: flex;
+      justify-content: space-between;
+      min-width: 0;
+      margin: 0;
+      padding: 7px 14px 14px;
+      border: 2px solid #14804a;
+      border-radius: 8px;
+      background: linear-gradient(#d5eddf, #d5eddf) no-repeat 0 0 / var(--progress, 0%) 100%;
+      font-size: 19px;
+      text-align: left;
+      transition: background-size .2s linear;
+    }
+    #loading legend { padding: 0 5px; margin-left: -5px; color: #14804a; font-size: 13px; }
+    #loading output::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 1px;
+      background: #14804a;
+      vertical-align: -.17em;
+      animation: caret 1s steps(1) infinite;
+    }
+    @keyframes caret { 50% { opacity: 0; } }
+    #words { margin: 6px 0 0 16px; color: #14804a; font-size: 14px; text-align: left; }
+    #hint { margin: 16px 0 0; color: #55635b; font-size: 13px; }
+    #hint a { color: #14804a; }
+    @media (prefers-reduced-motion: reduce) {
+      #loading, #loading * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <main>
+      <img src="icons/Icon-192.png" width="88" height="88" alt="">
+      <h1>Amountly</h1>
+      <p>Money, in <span>words</span>.</p>
+      <fieldset role="progressbar" aria-label="Loading the demo" aria-valuemin="0" aria-valuemax="100">
+        <legend>Loading</legend>
+        <output>0</output>%
+      </fieldset>
+      <div id="words" aria-hidden="true">zero percent</div>
+      <div id="hint" hidden>The first visit downloads about 3 MB. Stuck? <a href="">Load it again</a></div>
+      <noscript>The demo needs JavaScript.</noscript>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const loading = document.getElementById('loading');
+      const field = loading.querySelector('fieldset');
+      const ones = ('zero one two three four five six seven eight nine ten eleven twelve ' +
+        'thirteen fourteen fifteen sixteen seventeen eighteen nineteen').split(' ');
+      const tens = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+      const inWords = (n) => n === 100 ? 'one hundred' : n < 20 ? ones[n]
+        : tens[Math.floor(n / 10)] + (n % 10 ? '-' + ones[n % 10] : '');
+
+      function show(percent) {
+        field.style.setProperty('--progress', percent + '%');
+        field.setAttribute('aria-valuenow', percent);
+        field.querySelector('output').textContent = percent;
+        document.getElementById('words').textContent = inWords(percent) + ' percent';
+      }
+
+      // What every file adds when it is here, by its share of the download.
+      const files = {
+        'flutter_bootstrap.js': 2,
+        'main.dart.js': 25,
+        'canvaskit.wasm': 62,
+        'Vazirmatn-Bold.ttf': 7,
+      };
+      let here = 0;
+      const arrivals = new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          if (entry.responseStatus >= 400) continue;
+          const file = entry.name.split('/').pop();
+          here += files[file] || 0;
+          delete files[file];
+        }
+      });
+      arrivals.observe({ type: 'resource', buffered: true });
+
+      // Catches up with the files that are here, then creeps on while the next one
+      // is on its way.
+      let shown = 0;
+      const timer = setInterval(() => {
+        const limit = here + (96 - here) * 0.7;
+        if (shown < here) shown += (here - shown) * 0.2 + 0.2;
+        else if (shown < limit) shown += (limit - shown) * 0.0125;
+        show(Math.floor(shown));
+      }, 50);
+      const slow = setTimeout(() => { document.getElementById('hint').hidden = false; }, 15000);
+
+      window.addEventListener('flutter-first-frame', () => {
+        clearInterval(timer);
+        clearTimeout(slow);
+        arrivals.disconnect();
+        show(100);
+        loading.classList.add('done');
+        setTimeout(() => loading.remove(), 400);
+      }, { once: true });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
