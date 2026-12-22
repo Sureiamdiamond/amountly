@@ -1,0 +1,45 @@
+name: Wrong amount or wording
+description: A text becomes the wrong amount, or an amount is spelled wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        English or Persian, both are fine. You can try the text in the
+        [live demo](https://sureiamdiamond.github.io/amountly/) first.
+  - type: input
+    id: input
+    attributes:
+      label: The text or the amount
+      description: Exactly as it was typed, pasted or passed in.
+      placeholder: دو میلیون و نیم
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What Amountly makes of it
+      placeholder: 2,000,000
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should be
+      placeholder: 2,500,000
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Currency and language
+      placeholder: Toman, Persian
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Who writes it like this?
+      description: >-
+        A country, a bank message, a habit. This helps when a text can mean two
+        things.

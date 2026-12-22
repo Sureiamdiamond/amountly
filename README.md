@@ -50,7 +50,7 @@ paste «25,000,000 ریال» from a message, and get the amount.
 
 ## Features
 
-| | |
+| Feature | What you get |
 | --- | --- |
 | **23 currencies** | USD, EUR, GBP, AED, TRY, CAD, AUD, CHF, JPY, CNY, INR, SAR, QAR, KWD, IQD, RUB, AFN, PKR, BRL, KRW, SEK and Iranian Toman/Rial. Add your own with `Currency(...)`. |
 | **Words in 2 languages** | English or Persian, with the right minor units (cents, pence, fils, kuruş...) and plurals (`one penny`, `two pence`). |
@@ -498,7 +498,13 @@ NumberToWords.convertBig(BigInt.parse('1000000000000000000000'),
 
 ## Contributing
 
-Issues and pull requests are welcome: [open an issue](https://github.com/Sureiamdiamond/amountly/issues).
+- **An amount is read or spelled wrong?**
+  [Send the text and what it should be](https://github.com/Sureiamdiamond/amountly/issues/new?template=wrong_amount.yml).
+- **Found a bug, or have an idea?** [Open an issue](https://github.com/Sureiamdiamond/amountly/issues/new/choose).
+- **Want to change the code?** The
+  [contributing guide](https://github.com/Sureiamdiamond/amountly/blob/main/.github/CONTRIBUTING.md)
+  shows how to run the tests, add a currency or teach it a new word.
+
 If Amountly saves you time, a ⭐ on [GitHub](https://github.com/Sureiamdiamond/amountly) or a 👍 on
 [pub.dev](https://pub.dev/packages/amountly) helps other developers find it.
 

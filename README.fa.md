@@ -460,6 +460,17 @@ Money.fromBigInt(BigInt.parse('1234567890123456789012'), Currency.usd);
 - اپ نمونه فونت وزیرمتن (SIL OFL 1.1) رو همراه خودش داره. توی اپ خودت هم از یه فونت
   فارسی خوب استفاده کن.
 
+## مشارکت
+
+- **مبلغی رو اشتباه خوند یا نوشت؟**
+  [متن و جواب درستش رو بفرست](https://github.com/Sureiamdiamond/amountly/issues/new?template=wrong_amount.yml)، فارسی هم می‌شه.
+- **باگ دیدی یا ایده‌ای داری؟** [یه issue باز کن](https://github.com/Sureiamdiamond/amountly/issues/new/choose).
+- **می‌خوای کد بزنی؟** [راهنمای مشارکت](https://github.com/Sureiamdiamond/amountly/blob/main/.github/CONTRIBUTING.md)
+  نشون می‌ده تست‌ها چطور اجرا می‌شن و ارز یا کلمه‌ی جدید رو کجا اضافه کنی.
+
+اگه Amountly به کارت اومد، یه ⭐ روی [گیت‌هاب](https://github.com/Sureiamdiamond/amountly) یا 👍 روی
+[pub.dev](https://pub.dev/packages/amountly) کمک می‌کنه بقیه هم پیداش کنن.
+
 ## مجوز
 
 MIT © سید پارسا بنی‌طبا
