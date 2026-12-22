@@ -98,7 +98,7 @@
         <output>0</output>%
       </fieldset>
       <div id="words" aria-hidden="true">zero percent</div>
-      <div id="hint" hidden>The first visit downloads about 3 MB. Stuck? <a href="">Load it again</a></div>
+      <div id="hint" hidden>The first visit downloads about 3 MB.<br>The next one is quick.</div>
       <noscript>The demo needs JavaScript.</noscript>
     </main>
   </div>
@@ -121,38 +121,46 @@
       }
 
       // What every file adds when it is here, by its share of the download.
-      const files = {
-        'flutter_bootstrap.js': 2,
-        'main.dart.js': 25,
-        'canvaskit.wasm': 62,
-        'Vazirmatn-Bold.ttf': 7,
-      };
+      const files = { 'main.dart.js': 26, 'canvaskit.wasm': 62, 'Vazirmatn-Bold.ttf': 6 };
       let here = 0;
+      // How many milliseconds all of it takes. The logo comes first and tells how
+      // fast the connection is: everything together is about 70 times its size.
+      let expected;
       const arrivals = new PerformanceObserver((list) => {
         for (const entry of list.getEntries()) {
           if (entry.responseStatus >= 400) continue;
           const file = entry.name.split('/').pop();
+          if (file === 'Icon-192.png') expected ??= Math.min(60000, Math.max(3000, entry.duration * 70));
           here += files[file] || 0;
           delete files[file];
         }
       });
       arrivals.observe({ type: 'resource', buffered: true });
 
-      // Catches up with the files that are here, then creeps on while the next one
-      // is on its way.
       let shown = 0;
       const timer = setInterval(() => {
-        const limit = here + (96 - here) * 0.7;
-        if (shown < here) shown += (here - shown) * 0.2 + 0.2;
-        else if (shown < limit) shown += (limit - shown) * 0.0125;
+        const guess = 96 * (1 - Math.exp(-2.5 * performance.now() / (expected ?? 30000)));
+        shown += Math.max(0, Math.max(here, guess) - shown) * 0.15;
         show(Math.floor(shown));
       }, 50);
-      const slow = setTimeout(() => { document.getElementById('hint').hidden = false; }, 15000);
+
+      const hint = document.getElementById('hint');
+      const slow = setTimeout(() => { hint.hidden = false; }, 10000);
+      const started = new AbortController();
+      function failed(event) {
+        if (event.target.tagName === 'IMG') return;
+        clearInterval(timer);
+        hint.innerHTML = 'Something could not be loaded. <a href="">Try again</a>';
+        hint.hidden = false;
+      }
+      window.addEventListener('error', failed, { capture: true, signal: started.signal });
+      window.addEventListener('unhandledrejection', failed, { signal: started.signal });
 
       window.addEventListener('flutter-first-frame', () => {
         clearInterval(timer);
         clearTimeout(slow);
         arrivals.disconnect();
+        started.abort();
         show(100);
         loading.classList.add('done');
         setTimeout(() => loading.remove(), 400);
