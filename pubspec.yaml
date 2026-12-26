@@ -2,8 +2,8 @@ name: amountly
 description: >-
   Money input that spells the amount in words as you type and reads it back from
   words, 1.5m or pasted text. English and Persian, 23 currencies, validation.
-version: 1.6.1
-homepage: https://parsabanitaba.ir
+version: 1.7.0
+homepage: https://sureiamdiamond.github.io/amountly/
 repository: https://github.com/Sureiamdiamond/amountly
 issue_tracker: https://github.com/Sureiamdiamond/amountly/issues
 topics:
