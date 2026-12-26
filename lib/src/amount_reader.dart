@@ -86,7 +86,33 @@ abstract final class AmountReader {
   }) {
     if (text.length > _maxLength) return const [];
     final names = _Names.of(currencies, fallback);
-    final parts = _tokenize(_fold(text), names);
+    final found = <Money>[];
+    for (final variant in _colloquial(_fold(text))) {
+      for (final money in _readOne(
+        variant,
+        names,
+        fallback: fallback,
+        currencies: currencies,
+        thousandsSeparator: thousandsSeparator,
+        decimalSeparator: decimalSeparator,
+      )) {
+        if (!found.contains(money)) found.add(money);
+      }
+    }
+    if (found.isEmpty || found.length > _maxReadings) return const [];
+    return List.unmodifiable(found);
+  }
+
+  /// One reading of [folded] text, see [readings].
+  static List<Money> _readOne(
+    String folded,
+    _Names names, {
+    Currency? fallback,
+    required Iterable<Currency> currencies,
+    required String thousandsSeparator,
+    required String decimalSeparator,
+  }) {
+    final parts = _tokenize(folded, names);
     if (parts == null) return const [];
 
     final segments = <_Segment>[];
@@ -130,8 +156,7 @@ abstract final class AmountReader {
                   if (_agree(a, b)) b.currency == fallback ? b : a,
             ];
     }
-    if (result == null || result.length > _maxReadings) return const [];
-    return List.unmodifiable(result);
+    return result ?? const [];
   }
 
   /// Longer texts are not amounts. (36 digits in words take some 600 letters.)
@@ -167,6 +192,89 @@ abstract final class AmountReader {
     if (!canConvert(a.currency, b.currency)) return false;
     return a.convertTo(Currency.irr) == b.convertTo(Currency.irr);
   }
+}
+
+// --------------------------------------------------------- everyday phrases
+
+/// Words people write that are not in the number tables: «ربع میلیون» is a
+/// quarter of a million. Applied to folded text, before anything else.
+const _plainRewrites = <(String, String)>[
+  ('سی صد', 'سیصد'),
+  ('هشصد', 'هشتصد'),
+  ('دیویست', 'دویست'),
+  ('هیژده', 'هجده'),
+  ('ربع میلیون', 'دویست و پنجاه هزار'),
+  ('سه چهارم میلیون', 'هفتصد و پنجاه هزار'),
+  ('می باشد', ' '),
+  ('میباشد', ' '),
+  ('a quarter of a million', '250 thousand'),
+  ('a quarter million', '250 thousand'),
+  ('quarter million', '250 thousand'),
+  ('three quarters of a million', '750 thousand'),
+  ('three quarters million', '750 thousand'),
+];
+
+final _patternRewrites = <(RegExp, String Function(Match))>[
+  // «۲۵۰ ت» and «۲۵۰ هزار ت»: short for تومن.
+  (
+    RegExp(r'(\d|هزار|میلیون|میلیارد)\s*ت(?!\p{L})', unicode: true),
+    (m) => '${m[1]} تومن',
+  ),
+  // «۵ میل»: short for میلیون.
+  (RegExp(r'(\d)\s*میل(?!\p{L})', unicode: true), (m) => '${m[1]} میلیون'),
+  // «۱۰ همت»: a trillion.
+  (RegExp(r'(\d+|ده)\s*همت(?!\p{L})', unicode: true), (m) => '${m[1]} تریلیون'),
+  (RegExp(r'(\d)\s*grand(?!\p{L})', unicode: true), (m) => '${m[1]} thousand'),
+  (RegExp(r'(\d)\s*bucks?(?!\p{L})', unicode: true), (m) => '${m[1]} dollars'),
+  (RegExp(r'(\d)\s*mill?(?!\p{L})', unicode: true), (m) => '${m[1]} million'),
+  (
+    RegExp(r'(\d)\s*(?:cents?|c|¢)(?!\p{L})', unicode: true),
+    (m) => '${m[1]} cents',
+  ),
+  (RegExp(r'(\d)\s*½'), (m) => '${m[1]}.5'),
+  (RegExp('½'), (m) => '0.5'),
+];
+
+/// «one point five million».
+final _pointWords = RegExp(r'\b([a-z]+) point ([a-z]+)\b');
+
+/// A number and the short تومن and nothing else. The written تومان is taken
+/// as written: the reader must read back what the package writes.
+final _tomanAlone = RegExp(r'^(\d+|\p{L}+) تومن$', unicode: true);
+
+/// Everyday phrasing rewritten for the reader, on folded text. Returns more
+/// than one text when the words may mean two amounts: «دو تومن» is 2 toman as
+/// written, or 2,000 toman as people say it. The caller then asks.
+List<String> _colloquial(String folded) {
+  var t = folded.trim();
+  for (final (from, to) in _plainRewrites) {
+    t = t.replaceAll(from, to);
+  }
+  for (final (pattern, to) in _patternRewrites) {
+    t = t.replaceAllMapped(pattern, to);
+  }
+  t = t.replaceAllMapped(_pointWords, (m) {
+    final whole = _ones[m[1]!];
+    final part = _ones[m[2]!];
+    if (whole == null || part == null || part > 9) return m[0]!;
+    return '$whole.$part';
+  });
+  t = t.replaceAll(RegExp(' +'), ' ').trim();
+
+  final alone = _tomanAlone.firstMatch(t);
+  if (alone == null) return [t];
+  final word = alone[1]!;
+  final digits = int.tryParse(word);
+  if (digits != null) {
+    if (digits >= 1000) return [t];
+    return [t, '$word هزار تومن'];
+  }
+  final isSmallWord =
+      _ones.containsKey(word) ||
+      _tens.containsKey(word) ||
+      _hundreds.containsKey(word) ||
+      word == _faHundred;
+  return isSmallWord ? [t, '$word هزار تومن'] : [t];
 }
 
 // ------------------------------------------------------------------ folding
@@ -359,10 +467,10 @@ int _numberEnd(String s, int start) {
 // -------------------------------------------------------------------- words
 
 Map<String, int> _indexed(List<String> fa, List<String> en, int times) => {
-      for (final list in [fa, en])
-        for (var i = 0; i < list.length; i++)
-          if (list[i].isNotEmpty) _fold(list[i]): i * times,
-    };
+  for (final list in [fa, en])
+    for (var i = 0; i < list.length; i++)
+      if (list[i].isNotEmpty) _fold(list[i]): i * times,
+};
 
 /// 0 to 19, with common spellings and spoken forms.
 final Map<String, int> _ones = {
@@ -377,10 +485,7 @@ final Map<String, int> _ones = {
   'هژده': 18,
 };
 
-final Map<String, int> _tens = {
-  ..._indexed(faTens, enTens, 10),
-  'fourty': 40,
-};
+final Map<String, int> _tens = {..._indexed(faTens, enTens, 10), 'fourty': 40};
 
 /// Persian only: 200 to 900 are single words. «صد» works like `hundred`.
 final Map<String, int> _hundreds = {
@@ -437,6 +542,7 @@ const _restatements = <String>{'معادل', 'یعنی', 'equals'};
 
 /// Words that may stand before or after an amount without changing it.
 const _fillers = <String>{
+  'به', 'است',
   'مبلغ', 'فقط', 'حدود', 'حدودا', 'تقریبا', 'جمع', 'جمعا', 'کل', //
   'قیمت', 'تمام',
   'amount', 'total', 'sum', 'price', 'only', 'just', 'exactly', //
@@ -642,7 +748,8 @@ class _Segment {
     var onlyNames = true;
     for (var i = 0; i < tokens.length;) {
       final t = tokens[i];
-      final isNumber = t.kind == _Kind.number ||
+      final isNumber =
+          t.kind == _Kind.number ||
           (t.kind == _Kind.word && _isNumberWord(t.text));
       final name = isNumber ? null : names.at(tokens, i);
       if (name == null) {
@@ -652,7 +759,8 @@ class _Segment {
         continue;
       }
       // «درهم» is a currency of its own and the small unit of another.
-      final small = majors != null &&
+      final small =
+          majors != null &&
           majors.intersection(name.majors).isEmpty &&
           majors.intersection(name.minors).isNotEmpty;
       if (name.majors.isNotEmpty && !small) {
@@ -955,13 +1063,11 @@ class _Evaluator {
           if (!joined || done.length > 1) return null;
           final e = done.last.exponent;
           final literal = w == 'half' && e < 6 && _other();
-          done.add(
-            (
-              value: literal ? _Decimal.half : _Decimal.half.shift(e),
-              exponent: 0,
-              open: false,
-            ),
-          );
+          done.add((
+            value: literal ? _Decimal.half : _Decimal.half.shift(e),
+            exponent: 0,
+            open: false,
+          ));
           closed = true;
         }
         joined = false;
@@ -1034,10 +1140,7 @@ class _Evaluator {
   }
 
   /// A part must be smaller than the scale of the part before it.
-  static bool _fits(
-    List<_Part> done,
-    _Decimal value,
-  ) =>
+  static bool _fits(List<_Part> done, _Decimal value) =>
       done.isEmpty || value.compareTo(_Decimal(_pow10(done.last.exponent))) < 0;
 
   /// Applies the scale 10^[exponent] to [value] and to the smaller parts before
@@ -1145,8 +1248,6 @@ class _Evaluator {
         (runs.first.length < 3 && middle.every((r) => r.length == 2));
   }
 
-  static _Decimal _join(List<String> runs, bool fraction) => _Decimal(
-        BigInt.parse(runs.join()),
-        fraction ? runs.last.length : 0,
-      );
+  static _Decimal _join(List<String> runs, bool fraction) =>
+      _Decimal(BigInt.parse(runs.join()), fraction ? runs.last.length : 0);
 }

@@ -184,11 +184,11 @@ void main() {
 
     testWidgets('digits group again once the words are gone', (t) async {
       await pumpField(t);
-      await _type(t, '2500000 ت');
-      expect(_shown(t), '۲,۵۰۰,۰۰۰ ت');
+      await _type(t, '2500000 تو');
+      expect(_shown(t), '۲,۵۰۰,۰۰۰ تو');
       expect(c.money, isNull);
       expect(find.text('…'), findsOneWidget);
-      await _backspace(t, 2);
+      await _backspace(t, 3);
       expect(_shown(t), '۲,۵۰۰,۰۰۰');
       expect(c.money, const Money(2500000, irt));
       await _type(t, '0');
