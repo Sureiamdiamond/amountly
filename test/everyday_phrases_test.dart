@@ -7,9 +7,9 @@ String? read(String text, Currency currency) =>
 
 /// Every reading, in major units.
 List<String> readings(String text, Currency currency) => [
-  for (final m in AmountReader.readings(text, fallback: currency))
-    m.toApiString(trimZeros: true),
-];
+      for (final m in AmountReader.readings(text, fallback: currency))
+        m.toApiString(trimZeros: true),
+    ];
 
 void main() {
   group('Persian phrasing', () {

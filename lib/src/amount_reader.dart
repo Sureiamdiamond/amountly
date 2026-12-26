@@ -223,7 +223,10 @@ final _patternRewrites = <(RegExp, String Function(Match))>[
   // «۵ میل»: short for میلیون.
   (RegExp(r'(\d)\s*میل(?!\p{L})', unicode: true), (m) => '${m[1]} میلیون'),
   // «۱۰ همت»: a trillion.
-  (RegExp(r'(\d+|ده)\s*همت(?!\p{L})', unicode: true), (m) => '${m[1]} تریلیون'),
+  (
+    RegExp(r'(\d+|ده)\s*همت(?!\p{L})', unicode: true),
+    (m) => '${m[1]} تریلیون',
+  ),
   (RegExp(r'(\d)\s*grand(?!\p{L})', unicode: true), (m) => '${m[1]} thousand'),
   (RegExp(r'(\d)\s*bucks?(?!\p{L})', unicode: true), (m) => '${m[1]} dollars'),
   (RegExp(r'(\d)\s*mill?(?!\p{L})', unicode: true), (m) => '${m[1]} million'),
@@ -269,8 +272,7 @@ List<String> _colloquial(String folded) {
     if (digits >= 1000) return [t];
     return [t, '$word هزار تومن'];
   }
-  final isSmallWord =
-      _ones.containsKey(word) ||
+  final isSmallWord = _ones.containsKey(word) ||
       _tens.containsKey(word) ||
       _hundreds.containsKey(word) ||
       word == _faHundred;
@@ -467,10 +469,10 @@ int _numberEnd(String s, int start) {
 // -------------------------------------------------------------------- words
 
 Map<String, int> _indexed(List<String> fa, List<String> en, int times) => {
-  for (final list in [fa, en])
-    for (var i = 0; i < list.length; i++)
-      if (list[i].isNotEmpty) _fold(list[i]): i * times,
-};
+      for (final list in [fa, en])
+        for (var i = 0; i < list.length; i++)
+          if (list[i].isNotEmpty) _fold(list[i]): i * times,
+    };
 
 /// 0 to 19, with common spellings and spoken forms.
 final Map<String, int> _ones = {
@@ -485,7 +487,10 @@ final Map<String, int> _ones = {
   'هژده': 18,
 };
 
-final Map<String, int> _tens = {..._indexed(faTens, enTens, 10), 'fourty': 40};
+final Map<String, int> _tens = {
+  ..._indexed(faTens, enTens, 10),
+  'fourty': 40,
+};
 
 /// Persian only: 200 to 900 are single words. «صد» works like `hundred`.
 final Map<String, int> _hundreds = {
@@ -748,8 +753,7 @@ class _Segment {
     var onlyNames = true;
     for (var i = 0; i < tokens.length;) {
       final t = tokens[i];
-      final isNumber =
-          t.kind == _Kind.number ||
+      final isNumber = t.kind == _Kind.number ||
           (t.kind == _Kind.word && _isNumberWord(t.text));
       final name = isNumber ? null : names.at(tokens, i);
       if (name == null) {
@@ -759,8 +763,7 @@ class _Segment {
         continue;
       }
       // «درهم» is a currency of its own and the small unit of another.
-      final small =
-          majors != null &&
+      final small = majors != null &&
           majors.intersection(name.majors).isEmpty &&
           majors.intersection(name.minors).isNotEmpty;
       if (name.majors.isNotEmpty && !small) {
@@ -1063,11 +1066,13 @@ class _Evaluator {
           if (!joined || done.length > 1) return null;
           final e = done.last.exponent;
           final literal = w == 'half' && e < 6 && _other();
-          done.add((
-            value: literal ? _Decimal.half : _Decimal.half.shift(e),
-            exponent: 0,
-            open: false,
-          ));
+          done.add(
+            (
+              value: literal ? _Decimal.half : _Decimal.half.shift(e),
+              exponent: 0,
+              open: false,
+            ),
+          );
           closed = true;
         }
         joined = false;
@@ -1140,7 +1145,10 @@ class _Evaluator {
   }
 
   /// A part must be smaller than the scale of the part before it.
-  static bool _fits(List<_Part> done, _Decimal value) =>
+  static bool _fits(
+    List<_Part> done,
+    _Decimal value,
+  ) =>
       done.isEmpty || value.compareTo(_Decimal(_pow10(done.last.exponent))) < 0;
 
   /// Applies the scale 10^[exponent] to [value] and to the smaller parts before
@@ -1248,6 +1256,8 @@ class _Evaluator {
         (runs.first.length < 3 && middle.every((r) => r.length == 2));
   }
 
-  static _Decimal _join(List<String> runs, bool fraction) =>
-      _Decimal(BigInt.parse(runs.join()), fraction ? runs.last.length : 0);
+  static _Decimal _join(List<String> runs, bool fraction) => _Decimal(
+        BigInt.parse(runs.join()),
+        fraction ? runs.last.length : 0,
+      );
 }
