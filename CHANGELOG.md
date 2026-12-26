@@ -1,3 +1,14 @@
+## 1.7.0
+
+- Smart input understands everyday phrasing: `ربع میلیون` (a quarter of a
+  million), `سه چهارم میلیون`, `۲۵۰ هزار ت`, `۵ میل`, `۱۰ همت` (a trillion),
+  `به مبلغ … تومان`, and misspellings such as `سی صد هزار`. In English:
+  `5 grand`, `20 bucks`, `1.5 mil`, `99¢`, `2½ million`, `one point five
+  million`, `a quarter million`.
+- A short `تومن` alone, such as `دو تومن`, is asked about: it can mean 2 toman
+  or 2,000 toman, so `AmountReader.read` gives `null` and the field offers both.
+- `homepage` points to the live demo.
+
 ## 1.6.1
 
 - Docs: a GIF for every feature, in English and in Persian. The README has all
