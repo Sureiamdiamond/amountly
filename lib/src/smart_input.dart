@@ -26,6 +26,7 @@ List<SmartReading> smartReadings(
   int maxDigits = AmountFormat.maxDigitsLimit,
   String thousandsSeparator = ',',
   String decimalSeparator = '.',
+  bool allowNegative = false,
 }) {
   final readings = <SmartReading>[];
   for (final said in AmountReader.readings(
@@ -46,7 +47,7 @@ List<SmartReading> smartReadings(
       continue;
     }
     final money = reading.money;
-    if (money.isNegative) continue;
+    if (money.isNegative && !allowNegative) continue;
     if (money.majorBig.toString().length > maxDigits) continue;
     readings.add(reading);
   }

@@ -243,3 +243,26 @@ class Money implements Comparable<Money> {
   @override
   String toString() => '${format()} ${currency.code}';
 }
+
+/// Adding up a list of amounts.
+extension MoneyTotal on Iterable<Money> {
+  /// The sum of these amounts, in [currency]. Amounts in another currency are
+  /// converted first, with [rate] (see [Money.convertTo]). An empty list gives
+  /// zero.
+  ///
+  /// ```dart
+  /// final total = [Money(1200, Currency.usd), Money(350, Currency.usd)]
+  ///     .total(Currency.usd);       // $15.50
+  /// total.toWords();                // پانزده دلار و پنجاه سنت
+  /// ```
+  Money total(Currency currency, {ExchangeRate? rate}) {
+    var sum = Money.zero(currency);
+    for (final money in this) {
+      final same = money.currency == currency
+          ? money
+          : money.convertTo(currency, rate: rate);
+      sum = sum + same;
+    }
+    return sum;
+  }
+}

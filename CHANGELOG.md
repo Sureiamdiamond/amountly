@@ -1,3 +1,12 @@
+## 1.8.0
+
+- `allowNegative` on `MoneyWordsField` and `MoneyFieldController`: a leading
+  minus sign is accepted (`-5,000`), and smart input reads `منفی پنج` and
+  `minus five`. Off by default, so nothing changes unless you turn it on.
+- `MoneyTotal`: `[…].total(Currency.usd)` adds a list of amounts, converting
+  other currencies with an `ExchangeRate`; an empty list is zero. Show the sum
+  in words with `MoneyText(money: total)` or `total.toWords()`.
+
 ## 1.7.0
 
 - Smart input understands everyday phrasing: `ربع میلیون` (a quarter of a

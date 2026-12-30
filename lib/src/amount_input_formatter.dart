@@ -17,7 +17,11 @@ class AmountInputFormatter extends TextInputFormatter {
     this.persianDigits = false,
     this.thousandsSeparator = ',',
     this.decimalSeparator = '.',
+    this.allowNegative = false,
   }) : assert(maxDigits > 0);
+
+  /// Whether a minus sign may come first, for amounts such as debts.
+  final bool allowNegative;
 
   /// Maximum number of integer digits accepted.
   final int maxDigits;
@@ -39,18 +43,29 @@ class AmountInputFormatter extends TextInputFormatter {
     TextEditingValue oldValue,
     TextEditingValue newValue,
   ) {
+    var text = newValue.text;
+    var caret = newValue.selection.baseOffset;
+    // A minus sign is kept apart and put back in front, when it leads.
+    final dash = text.indexOf('-');
+    final negative =
+        allowNegative && dash >= 0 && text.substring(0, dash).trim().isEmpty;
+    if (negative) {
+      text = text.substring(0, dash) + text.substring(dash + 1);
+      if (caret > dash) caret -= 1;
+    }
     final result = AmountFormat.edit(
-      newValue.text,
-      newValue.selection.baseOffset,
+      text,
+      caret,
       maxDigits: maxDigits,
       decimals: decimals,
       persianDigits: persianDigits,
       thousandsSeparator: thousandsSeparator,
       decimalSeparator: decimalSeparator,
     );
+    final sign = negative ? '-' : '';
     return TextEditingValue(
-      text: result.text,
-      selection: TextSelection.collapsed(offset: result.cursor),
+      text: sign + result.text,
+      selection: TextSelection.collapsed(offset: sign.length + result.cursor),
     );
   }
 }

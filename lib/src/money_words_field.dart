@@ -65,6 +65,7 @@ class MoneyWordsField extends StatefulWidget {
     this.chequeStyle = false,
     this.showScale = false,
     this.smartInput = false,
+    this.allowNegative = false,
     this.showSuggestions = false,
     this.thousandsSeparator = ',',
     this.decimalSeparator = '.',
@@ -180,6 +181,12 @@ class MoneyWordsField extends StatefulWidget {
   /// `keyboardType: TextInputType.text` to let people type words or dictate
   /// them with the microphone key. See `AmountReader`.
   final bool smartInput;
+
+  /// Whether the amount may be negative, such as a debt or a withdrawal. A
+  /// leading minus sign is then accepted, and smart input reads «منفی». Used
+  /// when the widget makes its own controller; with [controller], set
+  /// `allowNegative` on that controller instead.
+  final bool allowNegative;
 
   /// While typing, offer the amounts it is probably going to be: `15` →
   /// «۱۵ هزار», «۱۵۰ هزار», «۱٫۵ میلیون». They take the place of the
@@ -302,6 +309,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
           value: widget.initialValue,
           currency: widget.initialValue == null ? widget.initialCurrency : null,
           exchangeRate: widget.exchangeRate,
+          allowNegative: widget.allowNegative,
         );
     _lastMinor = _controller.minorBig;
     _lastCurrency = _controller.currency;
@@ -352,7 +360,16 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
   String get _styleKey =>
       '$_persian|${widget.thousandsSeparator}|${widget.decimalSeparator}';
 
-  BigInt? _parse(String text) => AmountFormat.parseMinorBig(
+  BigInt? _parse(String text) {
+    final trimmed = text.trim();
+    if (_controller.allowNegative && trimmed.startsWith('-')) {
+      final magnitude = _parseMagnitude(trimmed.substring(1));
+      return magnitude == null ? null : -magnitude;
+    }
+    return _parseMagnitude(trimmed);
+  }
+
+  BigInt? _parseMagnitude(String text) => AmountFormat.parseMinorBig(
         text,
         decimals: _decimals,
         maxDigits: widget.maxDigits,
@@ -463,6 +480,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
         persianDigits: _persian,
         thousandsSeparator: widget.thousandsSeparator,
         decimalSeparator: widget.decimalSeparator,
+        allowNegative: _controller.allowNegative,
       );
 
   SmartAmountFormatter get _smartFormatter => SmartAmountFormatter(
@@ -493,6 +511,7 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
       maxDigits: widget.maxDigits,
       thousandsSeparator: widget.thousandsSeparator,
       decimalSeparator: widget.decimalSeparator,
+      allowNegative: _controller.allowNegative,
     );
     if (_readings.length == 1) {
       _apply(_readings.single.money, from: _readings.single.from);

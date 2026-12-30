@@ -20,13 +20,17 @@ class MoneyFieldController extends ChangeNotifier {
   ///
   /// [exchangeRate] is used when the user switches currency; see
   /// [convertMinor] for what happens without it.
-  MoneyFieldController({Money? value, Currency? currency, this.exchangeRate})
-      : assert(
+  MoneyFieldController({
+    Money? value,
+    Currency? currency,
+    this.exchangeRate,
+    this.allowNegative = false,
+  })  : assert(
           value == null || currency == null || value.currency == currency,
           'value and currency must agree',
         ),
         assert(
-          value == null || !value.isNegative,
+          allowNegative || value == null || !value.isNegative,
           'value must not be negative',
         ),
         _currency = value?.currency ?? currency ?? Currency.usd,
@@ -34,6 +38,11 @@ class MoneyFieldController extends ChangeNotifier {
 
   /// Supplies live rates for currency switches and min/max limits.
   ExchangeRate? exchangeRate;
+
+  /// Whether the amount may be negative, such as a debt or a withdrawal. Off
+  /// by default. The field then accepts a leading minus sign, and reads
+  /// «منفی» or «minus» in smart input.
+  final bool allowNegative;
 
   BigInt? _minor;
   Currency _currency;
@@ -49,7 +58,7 @@ class MoneyFieldController extends ChangeNotifier {
   BigInt? get minorBig => _minor;
   set minorBig(BigInt? newValue) {
     assert(
-      newValue == null || !newValue.isNegative,
+      allowNegative || newValue == null || !newValue.isNegative,
       'value must not be negative',
     );
     if (newValue == _minor) return;
@@ -110,7 +119,7 @@ class MoneyFieldController extends ChangeNotifier {
   /// [convertedFrom], for the field to show.
   void setMoney(Money? value, {Money? convertedFrom}) {
     assert(
-      value == null || !value.isNegative,
+      allowNegative || value == null || !value.isNegative,
       'value must not be negative',
     );
     final newCurrency = value?.currency ?? _currency;
