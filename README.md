@@ -72,6 +72,8 @@ Every feature, filmed in the real widget. Click one for its code. Most of them a
   <a href="#cheque-style-moneytext-and-scale-chip"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_en.gif" alt="Cheque style" width="250"></a>
   <a href="#pounds-and-pence"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_en.gif" alt="Pounds and pence" width="250"></a>
   <a href="#your-own-unit"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_en.gif" alt="Your own unit" width="250"></a>
+  <a href="#negative-amounts"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/negative_en.gif" alt="Negative amounts" width="250"></a>
+  <a href="#add-up-amounts"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/total_en.gif" alt="Add up amounts" width="250"></a>
 </p>
 
 **Straight to the code:** [Spelled out as you type](#spelled-out-as-you-type) ·
@@ -91,7 +93,9 @@ Every feature, filmed in the real widget. Click one for its code. Most of them a
 [Prefix and short numbers](#prefix-and-short-numbers) ·
 [Cheque style](#cheque-style-moneytext-and-scale-chip) ·
 [Pounds and pence](#pounds-and-pence) ·
-[Your own unit](#your-own-unit)
+[Your own unit](#your-own-unit) ·
+[Negative amounts](#negative-amounts) ·
+[Add up amounts](#add-up-amounts)
 
 Also in the box:
 
@@ -287,6 +291,18 @@ NumberToWords.convertBig(BigInt.parse('1000000000000000000000'),
     language: WordsLanguage.en);      // one sextillion
 ```
 
+### Negative amounts
+
+For debts, withdrawals and refunds. It is off by default; `allowNegative`
+accepts a leading minus sign, and smart input reads `minus five thousand`.
+With your own `MoneyFieldController`, set `allowNegative` on the controller.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/negative_en.gif" alt="Typing minus 1,250 and writing minus five thousand" width="360"></p>
+
+```dart
+MoneyWordsField(allowNegative: true, smartInput: true);
+```
+
 ## Validation
 
 Required, min, max and your own rules, with messages you can translate.
@@ -468,6 +484,21 @@ Currency.usd.of(12.34);                  // Money(1234, USD)
 Currency.byCode('eur');                  // Currency.eur
 ```
 
+### Add up amounts
+
+For invoices and baskets. `total` adds a list of `Money`. Other currencies are
+converted with your `ExchangeRate` (Toman and Rial need none), and without a
+rate it throws instead of adding dollars to euros.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/total_en.gif" alt="Adding items to a list while the total grows" width="360"></p>
+
+```dart
+final sum = items.total(Currency.usd);          // Money
+MoneyText(sum, showWords: true);                // the figure and the words
+[Money(100, Currency.eur)].total(Currency.usd,
+    rate: (from, to) => 1.1);                   // $1.10
+```
+
 ### Words under your own field
 
 <p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/own_field_en.gif" alt="A TextField in its own style with the words under it" width="360"></p>
@@ -560,6 +591,7 @@ MoneyText(
 | `quickAmounts` | per currency | Major units; `[]` hides chips |
 | `min`, `max` | `null` | `Money` |
 | `isRequired` | `false` | |
+| `allowNegative` | `false` | Accepts a leading minus, see [negative amounts](#negative-amounts) |
 | `messages` | `MoneyFieldMessages.fa/en` | Translate everything |
 | `thousandsSeparator`, `decimalSeparator` | `,` and `.` | Single characters |
 | `maxDigits` | `12` | Integer digits the user can type; raise it up to 36 |

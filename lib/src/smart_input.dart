@@ -68,7 +68,8 @@ class SmartAmountFormatter extends TextInputFormatter {
   final void Function({required bool pasted}) onEdit;
 
   /// Whether [text] is a number that [plain] would show just the same.
-  bool isPlain(String text) {
+  bool isPlain(String signed) {
+    final text = _unsigned(signed);
     final formatted = AmountFormat.edit(
       text,
       -1,
@@ -81,6 +82,10 @@ class SmartAmountFormatter extends TextInputFormatter {
     final typed = Digits.toLatin(text, separators: false);
     return typed == formatted || '0$typed' == formatted; // ".5"
   }
+
+  /// [text] without the leading minus sign that [plain] would keep.
+  String _unsigned(String text) =>
+      plain.allowNegative && text.startsWith('-') ? text.substring(1) : text;
 
   /// One digit more than the currency has decimals. On its own [plain] would
   /// drop it, but `12.500` and `1.234.567` start out this way.
@@ -113,7 +118,7 @@ class SmartAmountFormatter extends TextInputFormatter {
     }
     final added = after.substring(start, after.length - end);
     final digitsAdded = AmountFormat.digitsOnly(added);
-    if (digitsAdded.length == added.length &&
+    if (digitsAdded.length == _unsigned(added).length &&
         isPlain(before) &&
         !_overflows(after)) {
       return plain.formatEditUpdate(oldValue, newValue);

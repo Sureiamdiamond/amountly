@@ -682,8 +682,11 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
       decimalSeparator: widget.decimalSeparator,
       trimZeros: money.fraction == 0,
     );
-    final label = money.currency.label(persian: _lang == WordsLanguage.fa);
-    return '$number $label';
+    final fa = _lang == WordsLanguage.fa;
+    final label = money.currency.label(persian: fa);
+    // The left-to-right mark keeps a minus on the left of Persian digits.
+    final mark = fa && money.isNegative ? '\u200E' : '';
+    return '$mark$number $label';
   }
 
   // ---------------------------------------------------------------- picker
@@ -748,6 +751,10 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
     final suggestions = _suggestions(money);
     final convertedFrom = _controller.convertedFrom;
 
+    // A signed number reads left to right, or the minus lands on the far side
+    // of it. The field stays where the direction of the form puts it.
+    final signed = _controller.allowNegative && _text.text.startsWith('-');
+
     final column = Directionality(
       textDirection: _direction,
       child: Column(
@@ -762,9 +769,14 @@ class _MoneyWordsFieldState extends State<MoneyWordsField> {
             keyboardType: widget.keyboardType ??
                 TextInputType.numberWithOptions(
                   decimal: currency.decimals > 0,
+                  // Without this the number keyboard has no minus key.
+                  signed: _controller.allowNegative,
                 ),
             textInputAction: widget.textInputAction,
-            textDirection: _direction,
+            textDirection: signed ? TextDirection.ltr : _direction,
+            textAlign: signed && _direction == TextDirection.rtl
+                ? TextAlign.right
+                : TextAlign.start,
             style: widget.textStyle,
             decoration: decoration,
             autovalidateMode: widget.autovalidateMode,

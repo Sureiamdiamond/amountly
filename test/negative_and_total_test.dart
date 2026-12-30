@@ -11,6 +11,8 @@ TextEditingValue typed(String text) => TextEditingValue(
 
 void main() {
   widgetTests();
+  smartFieldTests();
+  directionTests();
   group('allowNegative', () {
     test('the digit formatter keeps a leading minus only when allowed', () {
       const allowed = AmountInputFormatter(allowNegative: true);
@@ -65,6 +67,21 @@ void main() {
       expect(<Money>[].total(Currency.irt), Money.zero(Currency.irt));
     });
 
+    test('no rate between two currencies is an error, not a wrong sum', () {
+      expect(
+        () => [const Money(100, Currency.usd)].total(Currency.eur),
+        throwsArgumentError,
+      );
+    });
+
+    test('Rial and Toman need no rate and round once', () {
+      final sum = [
+        const Money(5, Currency.irr),
+        const Money(5, Currency.irr),
+      ].total(Currency.irt);
+      expect(sum, const Money(1, Currency.irt));
+    });
+
     test('mixed currencies convert first', () {
       ExchangeRate rate = (from, to) =>
           from == Currency.usd && to == Currency.irt ? 60000 : null;
@@ -88,5 +105,106 @@ void widgetTests() {
     await t.enterText(find.byType(TextField), '-5');
     await t.pump();
     expect(c.money, const Money(-500, Currency.usd));
+  });
+}
+
+void smartFieldTests() {
+  for (final smart in [false, true]) {
+    testWidgets('minus key and typing with smartInput: $smart', (t) async {
+      final c = MoneyFieldController(
+        currency: Currency.irt,
+        allowNegative: true,
+      );
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MoneyWordsField(controller: c, smartInput: smart),
+          ),
+        ),
+      );
+      if (!smart) {
+        final keyboard = t.widget<TextField>(find.byType(TextField));
+        expect(keyboard.keyboardType.signed, isTrue);
+      }
+      String shown() =>
+          t.widget<TextField>(find.byType(TextField)).controller!.text;
+      var text = '';
+      await t.showKeyboard(find.byType(TextField));
+      for (final key in '-5000'.split('')) {
+        text = shown() + key;
+        t.testTextInput.updateEditingValue(
+          TextEditingValue(
+            text: text,
+            selection: TextSelection.collapsed(offset: text.length),
+          ),
+        );
+        await t.pump();
+      }
+      expect(c.money, const Money(-5000, Currency.irt));
+      expect(shown().replaceAll(RegExp('[^-,،٬۰-۹0-9]'), ''), shown());
+      expect(shown().length, 6, reason: 'grouped: ${shown()}');
+
+      // Pasting a whole negative number is grouped too.
+      await t.enterText(find.byType(TextField), '');
+      await t.enterText(find.byType(TextField), '-1234567');
+      await t.pump();
+      expect(c.money, const Money(-1234567, Currency.irt));
+      expect(shown().length, 10, reason: 'grouped: ${shown()}');
+    });
+  }
+}
+
+void directionTests() {
+  testWidgets('a Persian minus stays on the left of the number', (t) async {
+    final c = MoneyFieldController(currency: Currency.irt, allowNegative: true);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: [
+              MoneyWordsField(controller: c, language: WordsLanguage.fa),
+              const MoneyText(
+                Money(-5000, Currency.irt),
+                language: WordsLanguage.fa,
+                showWords: false,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    EditableText editable() => t.widget(find.byType(EditableText));
+    expect(editable().textDirection, TextDirection.rtl);
+    await t.enterText(find.byType(TextField), '-5000');
+    await t.pump();
+    expect(editable().textDirection, TextDirection.ltr);
+    expect(editable().textAlign, TextAlign.right);
+    expect(find.text('\u200E-۵,۰۰۰ تومان'), findsOneWidget);
+  });
+
+  testWidgets('decimals typed after a minus stay grouped', (t) async {
+    final c = MoneyFieldController(currency: Currency.usd, allowNegative: true);
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MoneyWordsField(controller: c, smartInput: true),
+        ),
+      ),
+    );
+    await t.showKeyboard(find.byType(TextField));
+    String shown() =>
+        t.widget<EditableText>(find.byType(EditableText)).controller.text;
+    for (final key in '-1250.50'.split('')) {
+      final text = shown() + key;
+      t.testTextInput.updateEditingValue(
+        TextEditingValue(
+          text: text,
+          selection: TextSelection.collapsed(offset: text.length),
+        ),
+      );
+      await t.pump();
+    }
+    expect(shown(), '-1,250.50');
+    expect(c.money, const Money(-125050, Currency.usd));
   });
 }
