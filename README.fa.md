@@ -75,6 +75,8 @@
   <a href="#سبک-چک-moneytext-و-چیپ-مقیاس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/cheque_fa.gif" alt="سبک چک" width="250"></a>
   <a href="#پوند-و-پنس"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/pence_fa.gif" alt="پوند و پنس" width="250"></a>
   <a href="#واحد-خودت"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/unit_fa.gif" alt="واحد خودت" width="250"></a>
+  <a href="#مبلغ-منفی"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/negative_fa.gif" alt="مبلغ منفی" width="250"></a>
+  <a href="#جمع-مبالغ"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/total_fa.gif" alt="جمع مبالغ" width="250"></a>
 </p>
 
 **مستقیم سراغ کد:** [مبلغ به حروف](#مبلغ-به-حروف-هنگام-تایپ) ·
@@ -94,7 +96,9 @@
 [پیشوند و عدد فشرده](#پیشوند-و-عدد-فشرده) ·
 [سبک چک](#سبک-چک-moneytext-و-چیپ-مقیاس) ·
 [پوند و پنس](#پوند-و-پنس) ·
-[واحد خودت](#واحد-خودت)
+[واحد خودت](#واحد-خودت) ·
+[مبلغ منفی](#مبلغ-منفی) ·
+[جمع مبالغ](#جمع-مبالغ)
 
 این‌ها هم هست:
 
@@ -301,6 +305,18 @@ controller.minor;      // int؛ بالای ۲^۵۳ − ۱ خطا می‌ده
 Money.fromBigInt(BigInt.parse('1234567890123456789012'), Currency.usd);
 ```
 
+### مبلغ منفی
+
+برای بدهی، برداشت و برگشت پول. پیش‌فرض خاموشه؛ با `allowNegative` علامت منفی
+اول عدد قبول می‌شه و ورودی هوشمند «منفی پنج هزار» رو هم می‌خونه. اگه
+`MoneyFieldController` خودت رو می‌سازی، `allowNegative` رو روی همون بذار.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/negative_fa.gif" alt="تایپ منفی دو و نیم میلیون و نوشتن منفی پنج هزار" width="360"></p>
+
+```dart
+MoneyWordsField(allowNegative: true, smartInput: true);
+```
+
 ## اعتبارسنجی
 
 اجباری، حداقل، حداکثر و قانون‌های خودت، با پیام‌های قابل ترجمه.
@@ -465,6 +481,20 @@ Money(2500000, Currency.irt).toWords();
 
 مقایسه (`<`، `>=`، `compareTo`) و `+`، `-`، `* int` فقط بین یک ارز مجازند؛
 برای ارزهای مختلف اول `convertTo` را بزنید، وگرنه خطا می‌دهد.
+
+### جمع مبالغ
+
+برای فاکتور و سبد خرید. `total` یک لیست `Money` رو جمع می‌زنه. ارزهای دیگه با
+`ExchangeRate` خودت تبدیل می‌شن (تومان و ریال نرخ نمی‌خوان) و اگه نرخی نباشه،
+به جای جمع‌زدن دلار با یورو خطا می‌ده.
+
+<p align="center"><img src="https://raw.githubusercontent.com/Sureiamdiamond/amountly/main/doc/screenshots/total_fa.gif" alt="اضافه‌شدن قلم‌ها و بزرگ‌شدن جمع" width="360"></p>
+
+```dart
+final sum = items.total(Currency.irt);          // Money
+MoneyText(sum, showWords: true);                // عدد و حروف
+[Money(50000, Currency.irr)].total(Currency.irt); // ۵٬۰۰۰ تومان
+```
 
 ### حروف زیر فیلد خودت
 

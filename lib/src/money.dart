@@ -243,3 +243,36 @@ class Money implements Comparable<Money> {
   @override
   String toString() => '${format()} ${currency.code}';
 }
+
+/// Adding up a list of amounts.
+extension MoneyTotal on Iterable<Money> {
+  /// The sum of these amounts, in [currency]. An empty list gives zero.
+  ///
+  /// Amounts in another currency are converted with [rate]; Toman and Rial
+  /// need none. The amounts of each currency are added first, so a rounding
+  /// happens once per currency. Without a rate for a currency this throws an
+  /// [ArgumentError], like `+` does, instead of adding dollars to euros.
+  ///
+  /// ```dart
+  /// final sum = [Money(1200, Currency.usd), Money(350, Currency.usd)]
+  ///     .total(Currency.usd);       // $15.50
+  /// sum.toWords();                  // پانزده دلار و پنجاه سنت
+  /// ```
+  Money total(Currency currency, {ExchangeRate? rate}) {
+    final sums = <Currency, Money>{};
+    for (final money in this) {
+      final sum = sums[money.currency];
+      sums[money.currency] = sum == null ? money : sum + money;
+    }
+    var result = Money.zero(currency);
+    for (final sum in sums.values) {
+      if (!canConvert(sum.currency, currency, rate: rate)) {
+        throw ArgumentError(
+          'No rate from ${sum.currency.code} to ${currency.code}.',
+        );
+      }
+      result = result + sum.convertTo(currency, rate: rate);
+    }
+    return result;
+  }
+}

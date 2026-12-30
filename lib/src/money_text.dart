@@ -105,8 +105,10 @@ class MoneyText extends StatelessWidget {
             decimalSeparator: decimalSeparator,
             trimZeros: trimZeros,
           );
+    // The left-to-right mark keeps a minus on the left of Persian digits.
+    final signed = fa && money.isNegative ? '\u200E$number' : number;
     final label =
-        showCurrency ? '$number ${money.currency.label(persian: fa)}' : number;
+        showCurrency ? '$signed ${money.currency.label(persian: fa)}' : signed;
 
     return Directionality(
       textDirection: fa ? TextDirection.rtl : TextDirection.ltr,

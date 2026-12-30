@@ -396,6 +396,86 @@ void main() {
     await f.type('1500000', pace: 360, then: 2200);
   });
 
+  film('negative', 'Negative amounts', 'مبلغ منفی', (f) async {
+    final c = MoneyFieldController(
+      currency: f.currency,
+      allowNegative: true,
+    );
+    f.note(Icons.remove_circle_outline, f.say('Type a minus', 'منفی تایپ کن'));
+    await f.open(
+      MoneyWordsField(
+        language: f.language,
+        controller: c,
+        smartInput: true,
+        quickAmounts: const [],
+      ),
+    );
+    await f.hold(500);
+    await f.type(f.say('-1250', '-2500000'), pace: 260, then: 1800);
+    await f.leave();
+    c.clear();
+    f.note(Icons.keyboard_outlined, f.say('Or say it', 'یا با حروف'));
+    await f.type(
+      f.say('minus five thousand', 'منفی پنج هزار'),
+      pace: f.say(120, 110),
+      then: 2200,
+    );
+  });
+
+  film('total', 'Add up amounts', 'جمع مبالغ', (f) async {
+    final amounts = f.fa
+        ? const [
+            Money(1250000, Currency.irt),
+            Money(480000, Currency.irt),
+            Money(2000000, Currency.irt),
+          ]
+        : const [
+            Money(120000, Currency.usd),
+            Money(48000, Currency.usd),
+            Money(200000, Currency.usd),
+          ];
+    final count = ValueNotifier(1);
+    final add = f.say('Add item', 'قلم جدید');
+    await f.open(
+      ValueListenableBuilder(
+        valueListenable: count,
+        builder: (context, shown, _) {
+          final items = amounts.take(shown).toList();
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final money in items)
+                MoneyText(
+                  money,
+                  language: f.language,
+                  showWords: false,
+                ),
+              const Divider(height: 14),
+              MoneyText(
+                items.total(f.currency),
+                language: f.language,
+                showWords: true,
+                style: const TextStyle(
+                  color: green,
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              FilledButton.tonal(
+                onPressed: () => count.value = shown % amounts.length + 1,
+                child: Text(add),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    await f.hold(1200);
+    await f.tap(find.text(add), then: 1600);
+    await f.tap(find.text(add), then: 2600);
+  });
+
   film('cheque', 'Cheque style', 'سبک چک', (f) async {
     final c = MoneyFieldController(currency: f.currency);
     await f.open(
